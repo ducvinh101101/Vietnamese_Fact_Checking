@@ -317,6 +317,16 @@ Bản ghi web cũ (70 và 300 claim) không đi qua RSS
 nên số cũ không đổi. Còn lỗi ở verifier: đổi chỗ người thắng và người thua ("Fury thắng Joshua") và "12 năm tù" thay cho 20 năm
 vẫn được xác nhận; cờ "Cần kiểm tra thêm" không bắt được cả hai.
 
+## 1m. Rà soát báo cáo theo nhận xét của một AI độc lập (16/12)
+
+* **W4-05 không phải "xếp hạng lại theo siêu dữ liệu".** `configs/reranked_end_to_end.yaml` đặt `authority_weight: 0`, không lọc gì, nhưng bật
+  `aggregation_model_path` (AGG-V1). So `e11_rank_aware_local_end_to_end_test.csv` với `reranked_e2e_test.csv`: 1.050/1.076 claim nhận
+  đúng ba đoạn, cùng thứ tự; riêng trên 1.050 claim đó Macro-F1 63,3% → 70,2%. Mức +7 điểm đến từ AGG-V1. Báo cáo đã sửa tên và giải thích.
+* **256 token:** cặp vượt giới hạn 1/5.076 (train), 6/3.240 (dev, top-3 BM25), 58/3.228 (test, top-3 BM25), 0/6.799 (kiểm tra nguồn, tập 300).
+* **Bảng Gemma 4:** Macro-F1 90,0% > Accuracy 85,7% là đúng trên đủ 84 ca (lỗi API làm giảm recall, không giảm precision).
+* Tập 300, so ghép cặp RT-V2 và RT-V4 (bootstrap 2.000 lần, seed 42): Accuracy +28,7 [+22,3; +35,3], Macro-F1 +27,5 [+20,9; +34,7]. Phát lại, không
+  đổi cấu hình, 0 credit.
+
 ## 2. Lỗi còn mở – recall tin thật thấp (~29%)
 
 112 tin thật bị trượt (lần chạy web thật lần 2), phân theo tầng chặn của đoạn tốt nhất:
