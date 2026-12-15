@@ -80,7 +80,7 @@ chọn checkpoint trên dev **gốc**.
 ## 1c. Ngưỡng riêng cho web (22/11)
 
 Tập dev thực tế `PHIEU_DEV_THUC_TE.xlsx`: 70 claim (25 recent_real, 15 paraphrase, 15 perturbed, 15 fabricated),
-0 bài trùng V1, kiểm tra chéo 24/24 đồng ý. Web thật 1 lần: 70/70 `ok`, 144 credit (key hiện tại 758/900).
+0 bài trùng V1, người biên soạn tự rà lại 24 claim. Web thật 1 lần: 70/70 `ok`, 144 credit (key hiện tại 758/900).
 Dò lưới `--replay --sweep` (relevance 0,45–0,70 × support 0,60–0,80), chọn TB nhóm cao nhất với báo nhầm ≤ 5%.
 Đoạn kho cục bộ giữ ngưỡng cũ → ViFactCheck không đổi.
 

@@ -243,7 +243,7 @@ So sánh có/không web là con số chính để báo cáo phần retrieval m�
 
 **Kết quả (21/11/2026, chạy một lần, ngưỡng giữ nguyên từ dev).** Phiếu `data/evaluation/PHIEU_GAN_NHAN_NGUON_V1.xlsx`:
 300 claim (100 `recent_real`, 60 `paraphrase`, 70 `fabricated`, 70 `perturbed`), tin 2024–2026 trên 8 báo; cả 100 URL
-nguồn đã kiểm tra mở được và khớp nội dung; 80 claim được kiểm tra chéo (đồng ý 100%). Kết quả:
+nguồn đã kiểm tra mở được và khớp nội dung; 80 claim được chính người biên soạn rà lại (chưa có người thứ hai kiểm tra). Kết quả:
 `outputs/metrics/source_attribution_realworld_{local,web}.json`.
 
 | | Chỉ kho cục bộ | Kho cục bộ + web |
