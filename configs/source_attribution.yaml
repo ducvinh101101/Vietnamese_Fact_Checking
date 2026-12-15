@@ -63,6 +63,11 @@ decision:
   # Số của claim không có trong đoạn lẫn các đoạn khác của CÙNG bài → đoạn không được "xác nhận".
   # Dev 1.252 claim: TB 5 nhóm 83,2% → 83,6%, báo nhầm 5,8% → 4,9%, recall "có nguồn" 77,0% → 76,7%.
   require_claim_numbers: true
+  # Đoạn chỉ được "xác nhận" khi bài có ngày (thiếu → "related") và tên riêng (thiếu ở cả bài → "conflicts") của claim.
+  # TẮT: tốt trên dev và bộ thử tự tạo nhưng tập 300 claim không xác nhận (85,7% → 84,3%, báo nhầm vẫn 8/140) –
+  # docs/GHI_CHU_LOI_VA_CAI_TIEN.md mục 1g.
+  require_claim_dates: false
+  require_claim_entities: false
   # Chọn trên dev (1.252 claim) bằng scripts/evaluate_source_attribution.py --sweep cho reranker
   # "verifier" blend 0.5 + verifier RT-V4 (RT-V3: relevance 0.7). Đổi reranker/verifier phải dò lại.
   # RT-V4 0.75/0.8: TB 84,3%, báo nhầm 5,1%, recall 80%. Sweep chọn support 0.7 (84,4%, báo nhầm 5,4%) –
@@ -170,6 +175,7 @@ web_retrieval:
     maximum_passage_chars: 600
     max_passages_per_page: 4     # chọn 4 đoạn LIÊN QUAN NHẤT của mỗi trang
     max_pages: 10                # dev thực tế (tóm tắt cả bài): 6 trang 81,3% → 10 trang 84,7%; không tốn thêm credit
+    fetch_workers: 6             # tải trang song song (thứ tự xử lý và kết quả không đổi)
     max_article_passages: 60     # số đoạn tối đa giữ cho bản tóm tắt cả bài
     main_content_extractor: trafilatura
   secrets:

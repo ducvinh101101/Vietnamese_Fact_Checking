@@ -1,0 +1,98 @@
+{
+  "experiment": "RT-V7",
+  "train_file": "train.parquet",
+  "smoke_only": false,
+  "train_rows": 12521,
+  "dev_rows": 1196,
+  "before_dev": {
+    "before_dev_loss": 0.6751533150672913,
+    "before_dev_model_preparation_time": 0.0048,
+    "before_dev_accuracy": 0.8160535117056856,
+    "before_dev_macro_f1": 0.8101631865781979,
+    "before_dev_runtime": 4.274,
+    "before_dev_samples_per_second": 279.83,
+    "before_dev_steps_per_second": 17.548
+  },
+  "after_dev": {
+    "dev_loss": 0.5828337073326111,
+    "dev_model_preparation_time": 0.0048,
+    "dev_accuracy": 0.8285953177257525,
+    "dev_macro_f1": 0.8226609077684945,
+    "dev_runtime": 2.3331,
+    "dev_samples_per_second": 512.628,
+    "dev_steps_per_second": 32.146
+  },
+  "dev_per_label": {
+    "SUPPORTED": {
+      "precision": 0.818639798488665,
+      "recall": 0.8689839572192514,
+      "f1-score": 0.8430609597924773,
+      "support": 374.0
+    },
+    "REFUTED": {
+      "precision": 0.7901234567901234,
+      "recall": 0.7252124645892352,
+      "f1-score": 0.7562776957163959,
+      "support": 353.0
+    },
+    "NOT_ENOUGH_INFO": {
+      "precision": 0.8631578947368421,
+      "recall": 0.8742004264392325,
+      "f1-score": 0.8686440677966102,
+      "support": 469.0
+    },
+    "accuracy": 0.8285953177257525,
+    "macro avg": {
+      "precision": 0.8239737166718769,
+      "recall": 0.8227989494159064,
+      "f1-score": 0.8226609077684945,
+      "support": 1196.0
+    },
+    "weighted avg": {
+      "precision": 0.8276805330378372,
+      "recall": 0.8285953177257525,
+      "f1-score": 0.8274790078151207,
+      "support": 1196.0
+    }
+  },
+  "truncated_pairs": {
+    "train": 2,
+    "dev": 0
+  },
+  "selection": "gold-evidence DEV Macro-F1; end-to-end promotion NOT evaluated",
+  "training": {
+    "lr": 1e-05,
+    "epochs_max": 2,
+    "batch": 8,
+    "gradient_accumulation": 2,
+    "max_length": 256,
+    "seed": 42,
+    "ai_weight": 0.5
+  },
+  "versions": {
+    "torch": "2.14.0+cu130",
+    "transformers": "4.46.3"
+  },
+  "bundle_manifest_sha256": "a5751122a7c5cd1b201e6bc6015fa03dd2063f59df804428d5687ce13b0d26f4",
+  "initial_model_files": {
+    "added_tokens.json": "6887f87ac991379ea91aedb4dd5e1af4f6ee38693ec0ca1c2b6209559ce283d8",
+    "bpe.codes": "952d890231f68a19a40aa0896559a2d449cf8e7a0253aae903549486d6e0eb3c",
+    "config.json": "617a6ff9880ccb157794d0d7d59d8b321bf0d4712fbd3e7f95d8760c1f435adf",
+    "model.safetensors": "edd6dbddda43a2bdc8815f142026a0c86ae448fbf45c8dc2f0b13b4acfe13c30",
+    "special_tokens_map.json": "edd71739099fe63dc2f70815facad5253c70ded0e0d4df49ef883ce4511af365",
+    "tokenizer_config.json": "1831a4ad4d2026800aad7814fcf48e65c74f71a2ebaac7dadda330e66d8a4d40",
+    "training_args.bin": "4715473409b858aff67d0b7ac5b4d4011e4b7ba2754d9c39f0a14f9433e24538",
+    "vocab.txt": "88f702cb8597e9510c6e414014242762368263be2cf8ea094619d969f64a99b9"
+  },
+  "best_model_files": {
+    "added_tokens.json": "6887f87ac991379ea91aedb4dd5e1af4f6ee38693ec0ca1c2b6209559ce283d8",
+    "bpe.codes": "952d890231f68a19a40aa0896559a2d449cf8e7a0253aae903549486d6e0eb3c",
+    "config.json": "2eff03bf6c0a90b3519980cd6d5beda5b3ef318f9fb21d6db059d18ef0324522",
+    "model.safetensors": "e64e4cb8ff9e3419a686d1c44a006d844ec8cfe237304941d7eab4f6c0983a3e",
+    "special_tokens_map.json": "edd71739099fe63dc2f70815facad5253c70ded0e0d4df49ef883ce4511af365",
+    "tokenizer_config.json": "1831a4ad4d2026800aad7814fcf48e65c74f71a2ebaac7dadda330e66d8a4d40",
+    "training_args.bin": "4a413eeab18f7e9838f7ad302daca6eeb73362bfb378a3ddf9f34a423014754a",
+    "vocab.txt": "88f702cb8597e9510c6e414014242762368263be2cf8ea094619d969f64a99b9"
+  },
+  "warning": "AI silver is not human gold; no test read, no claim of real-world 80%; recalibrate and rebuild aggregator for new logits"
+}

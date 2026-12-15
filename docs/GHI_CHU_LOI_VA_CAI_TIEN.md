@@ -182,6 +182,77 @@ Chưa so web với web.
 
 ---
 
+## 1g. Thử quy tắc chống báo nhầm – KHÔNG dùng (15/12)
+
+Phiếu dev có 0 báo nhầm nên tạo bộ thử từ 40 tin thật của dev: tự động sửa số / ngày / tên, phát lại web của claim gốc
+(`scripts/build_dev_stress_set.py`, 115 claim, 0 credit). Hai quy tắc (`decision.require_claim_dates`,
+`decision.require_claim_entities`): bài phải có ngày / tên riêng của claim thì mới được "xác nhận".
+
+| | Tắt (đang dùng) | Bật |
+|---|---:|---:|
+| Bộ thử: báo nhầm khi sửa số / ngày / tên | 4/73 · 5/21 · 13/21 | 4/73 · 0/21 · 1/21 |
+| Dev thực tế 70 claim | 94,3% | 94,3% |
+| ViFactCheck dev, TB 5 nhóm / báo nhầm (tính lại từ điểm đã lưu) | 84,3% / 5,1% | 84,7% / 4,6% |
+| **300 claim**: độ chính xác / báo nhầm | **85,7%** / 8/140 | 84,3% / 8/140 |
+
+Bật lên mất 4 tin thật (rw011, rw041, rw187, rw189; rw041 là claim nghi sai nhãn) mà không sửa được báo nhầm nào trong
+8 claim. Điều kiện đặt trước khi thử là "không hơn rõ thì quay lại", nên để tắt. Bộ thử tự tạo dễ hơn lỗi thật – không
+dùng số của nó làm kết quả.
+
+**Hạn chế cần nêu trong báo cáo:** khi chỉ thay tên riêng trong một tin thật, hệ thống vẫn báo "có nguồn" 13/21 lần.
+
+## 1h. Verifier RT-V6 – KHÔNG dùng (15/12)
+
+Dữ liệu RT-V4 + 1.670 mẫu từ train ViFactCheck (`scripts/build_verifier_v6_data.py`): thay tên riêng, thay bằng số khác
+có trong cùng đoạn, ghép hai claim cùng bài, số gần đúng. Train từ RT-V3, 3 epoch, chọn checkpoint trên dev gốc.
+
+| Verifier, dev | RT-V4 | RT-V6 |
+|---|---:|---:|
+| Dev gốc / dev đổi định dạng, Macro-F1 | 81,6 / 83,7% | 81,8 / 85,8% |
+| Thay tên riêng, bị chấm nhầm "xác nhận" (80 mẫu) | 35,0% | **15,0%** |
+| Số khác trong cùng đoạn, bị chấm nhầm "xác nhận" (62 mẫu) | 53,2% | **19,4%** |
+| Hai claim đúng ghép lại, chấm đúng (90 mẫu) | 75,6% | 77,8% |
+| Số gần đúng, chấm đúng (6 mẫu) | 0/6 | 0/6 |
+
+Cả pipeline, RT-V6 + hai quy tắc ở mục 1g (bỏ yêu cầu bài phải nhắc lại năm – sửa sau khi soi lỗi trên tập 300):
+
+| | Đang dùng (RT-V4) | RT-V6 + quy tắc |
+|---|---:|---:|
+| Dev thực tế 70 claim / báo nhầm | 94,3% / 0 | 95,7% / 0 |
+| Bộ thử sửa chi tiết, báo nhầm | 22/115 | 6/115 |
+| ViFactCheck dev, TB 5 nhóm / báo nhầm | 84,3% / 5,1% | 84,9% / 4,9% |
+| **300 claim**: độ chính xác / Macro-F1 | **85,7%** / 84,3% | 85,3% / 84,3% |
+| – tìm được nguồn cho tin thật / báo nhầm | **86,9%** / 8/140 | 84,4% / 7/140 |
+
+Trên 300 claim: sửa đúng 9, làm hỏng 10 – không khác biệt. Điều kiện đặt trước là kém 85,7% thì quay lại, nên giữ RT-V4.
+Tập 300 đã được chấm 4 cấu hình trong ngày 15/12; **không chấm thêm để chọn cấu hình**. Muốn cải thiện tiếp cần tập dev
+thực tế lớn hơn và một tập kiểm tra mới.
+
+## 1i. RT-V7 (thêm ViANLI) và tra web ổn định hơn cho demo (15/12)
+
+**RT-V7 – không dùng.** RT-V4 + 5.162/8.012 mẫu train ViANLI (UIT, Expert Systems with Applications 2025; CC BY-NC-SA 4.0),
+trọng số 0,5, lọc trùng bằng `scripts/build_verifier_v7_data.py`. Train 5 phút 49 giây trên RTX 5060.
+
+| | RT-V4 | RT-V7 |
+|---|---:|---:|
+| ViFactCheck dev (bằng chứng gold), Macro-F1 | 81,7% | 82,3% |
+| – precision SUPPORTED | 85,8% | 81,9% |
+| Phiếu dev 70 claim, số đúng | 66 | 66 |
+| – báo nhầm "có nguồn" | 0/30 | 1/30 |
+| Bộ thử 115 claim sửa số/ngày/tên, báo nhầm | 22 | 20 |
+
+Không hơn trên phiếu dev và báo nhầm thêm → giữ RT-V4, không chấm tập 300. Chỉ giữ `finetune_metrics.json`.
+
+**Tra web** (`src/web_retriever.py`, cấu hình `extraction.fetch_workers: 6`):
+
+* giữ cookie trong một lần tải trang: `www.qdnd.vn` đặt cookie rồi chuyển hướng về chính nó, trước đây gần như luôn lỗi;
+* `limits.max_retries` / `retry_statuses` trước chỉ có trong config, nay mới có tác dụng: thử lại 1 lần khi lỗi mạng tạm
+  thời, mỗi lần gọi Tavily (kể cả thử lại) đều trừ vào hạn mức;
+* tải trang song song, xử lý vẫn theo thứ tự cũ nên kết quả không đổi.
+
+Đọc lại trang thật cho 70 claim dev (0 credit, danh sách URL Tavily đã ghi): trung vị 1,9 giây/claim (tuần tự: ~11 giây
+trên 35 claim), trang lỗi 18 → 3, 70/70 nhãn giữ nguyên (94,3%, báo nhầm 0/30). Chưa đo: độ lặp lại của chính Tavily.
+
 ## 2. Lỗi còn mở – recall tin thật thấp (~29%)
 
 112 tin thật bị trượt (lần chạy web thật lần 2), phân theo tầng chặn của đoạn tốt nhất:

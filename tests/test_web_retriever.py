@@ -1,3 +1,4 @@
+import json
 from copy import deepcopy
 import gzip
 from pathlib import Path
@@ -363,7 +364,7 @@ def test_fetch_page_wraps_incomplete_read(monkeypatch, tmp_path):
         def read(self, amount):
             raise IncompleteRead(b"partial")
 
-    monkeypatch.setattr(wr, "_opener", lambda: type("O", (), {"open": lambda self, req, timeout: _Response()})())
+    monkeypatch.setattr(wr, "_opener", lambda *_: type("O", (), {"open": lambda self, req, timeout: _Response()})())
     monkeypatch.setattr(wr, "assert_public_dns", lambda host: None)
     web = wr.WebRetriever(config(tmp_path), api_key="test")
     with pytest.raises(wr.WebRetrievalError):
@@ -386,3 +387,51 @@ def test_query_overrides_apply_per_query_and_only_safe_keys(tmp_path):
     assert "time_range" not in payloads[0]
     assert payloads[1]["time_range"] == "month"
     assert payloads[1]["search_depth"] == cfg["provider"]["search_depth"]  # không cho đổi sang advanced (2 credit)
+
+
+def test_parallel_fetch_matches_sequential_and_retries_transient_errors(tmp_path, monkeypatch):
+    import src.web_retriever as module
+
+    monkeypatch.setattr(module.time, "sleep", lambda *_: None)
+    urls = [f"https://vnexpress.net/{i}" for i in range(6)]
+    outputs = []
+    for workers in (1, 4):
+        cfg = config(tmp_path)
+        cfg["limits"] = dict(cfg["limits"], max_retries=1)
+        cfg["extraction"] = dict(cfg["extraction"], max_pages=4, fetch_workers=workers)
+        calls: dict[str, int] = {}
+
+        def fetch(url, timeout):
+            calls[url] = calls.get(url, 0) + 1
+            if url.endswith("/1") and calls[url] == 1:
+                raise module.WebTransientError("đứt mạng")
+            if url.endswith("/2"):
+                raise module.WebRetrievalError("404")
+            return url, f"<article><p>{'Giá vàng hôm nay tăng mạnh tại Hà Nội. ' * 5} Bài {url[-1]}</p></article>"
+
+        web = WebRetriever(cfg, api_key="k", page_fetcher=fetch, robots_fetcher=lambda *_: "",
+                           provider_request=lambda *_: {"results": [{"url": url} for url in urls]})
+        found = web.search("Giá vàng hôm nay tăng mạnh", top_k=10)
+        outputs.append(([(i.evidence.url, i.evidence.content, i.score) for i in found], web.last_trace["pages"]))
+        assert calls[urls[1]] == 2 and calls[urls[2]] == 1
+    assert outputs[0] == outputs[1]
+
+
+def test_provider_retry_counts_every_request(tmp_path, monkeypatch):
+    import src.web_retriever as module
+
+    monkeypatch.setattr(module.time, "sleep", lambda *_: None)
+    cfg = config(tmp_path)
+    cfg["limits"] = dict(cfg["limits"], max_retries=1)
+    calls = []
+
+    def provider(*_):
+        calls.append(1)
+        if len(calls) == 1:
+            raise module.WebTransientError("timeout")
+        return {"results": []}
+
+    web = WebRetriever(cfg, api_key="k", provider_request=provider)
+    web.search("Một phát biểu bất kỳ để tra cứu")
+    assert len(calls) == 2 and web.last_status == "no_eligible_passages"
+    assert sum(a["requests"] for a in json.loads(web.ledger.path.read_text(encoding="utf-8"))["accounts"].values()) == 2

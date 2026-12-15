@@ -18,6 +18,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
 from math import isfinite
+import re
 from typing import Protocol, Sequence
 from urllib.parse import urlparse
 
@@ -48,6 +49,25 @@ def is_web_evidence(evidence: object) -> bool:
     doc_id = str(getattr(evidence, "document_id", "") or "")
     pid = str(getattr(evidence, "passage_id", "") or "")
     return doc_id.startswith("web-") or pid.startswith("web-")
+
+
+ENTITY_PREFIX = "tên riêng "
+
+
+def is_full_name(detail: str) -> bool:
+    """Tên riêng đủ chắc để bắt buộc phải có trong bài: ≥ 2 âm tiết, không phải cụm bắt đầu bằng "TP",
+    không phải "Việt Nam" (báo trong nước thường không viết ra)."""
+    name = detail.removeprefix(ENTITY_PREFIX)
+    return (detail.startswith(ENTITY_PREFIX) and len(name.split()) >= 2 and not name.startswith("TP")
+            and name != "Việt Nam")
+
+
+def name_in_text(name: str, text: str) -> bool:
+    """Các âm tiết của tên đứng liền nhau trong văn bản, bỏ qua dấu câu: "Jack Ma Mã Vân" ↔ "Jack Ma (Mã Vân)"."""
+    def plain(value: str) -> str:
+        return " " + " ".join(re.findall(r"\w+", fold(value))) + " "
+
+    return plain(name) in plain(text)
 
 
 class PairVerifier(Protocol):
@@ -124,6 +144,8 @@ class PassageAssessment:
     verifier_probabilities: list[float] | None
     facets: FacetCheck
     status: str  # "supports" | "conflicts" | "related" | "unrelated"
+    # Chi tiết thiếu trong đoạn nhưng có ở phần khác của CÙNG bài (cả bài, không chỉ các đoạn được chấm).
+    article_matched: frozenset[str] = frozenset()
 
 
 @dataclass(frozen=True)
@@ -174,6 +196,8 @@ class SourceAttributionPipeline:
         require_claim_numbers: bool = False,
         web_thresholds: AttributionThresholds | None = None,
         article_digest: dict | None = None,
+        require_claim_dates: bool = False,
+        require_claim_entities: bool = False,
     ) -> None:
         if candidate_k < 1 or assess_k < 1 or max_citations < 1:
             raise ValueError("candidate_k, assess_k, max_citations phải lớn hơn 0")
@@ -190,6 +214,10 @@ class SourceAttributionPipeline:
         self.max_citations = max_citations
         # Đoạn thiếu một con số của claim → tối đa "related", không "xác nhận" (dev: báo nhầm 5,8% → 5,1%).
         self.require_claim_numbers = require_claim_numbers
+        # Ngày của claim không có trong các đoạn đã chấm của bài → "related". Tên riêng (≥ 2 âm tiết) không có ở bất kỳ
+        # đâu trong bài → "conflicts": bài nói cùng sự việc nhưng về người/nơi/tổ chức khác.
+        self.require_claim_dates = require_claim_dates
+        self.require_claim_entities = require_claim_entities
 
     def thresholds_for(self, evidence: object) -> AttributionThresholds:
         """Ngưỡng áp dụng cho một đoạn: dùng ``web_thresholds`` (nếu có) cho đoạn từ web, ngược lại ``thresholds``."""
@@ -209,15 +237,37 @@ class SourceAttributionPipeline:
 
     def assign_statuses(self, assessed: list[PassageAssessment]) -> list[PassageAssessment]:
         """Gán trạng thái từng đoạn; số của claim được gom theo bài (URL) khi xét ``require_claim_numbers``."""
-        numbers_by_article: dict[str, set[str]] = {}
+        matched_by_article: dict[str, set[str]] = {}
         for a in assessed:
             key = a.item.evidence.url or a.item.evidence.document_id
-            numbers_by_article.setdefault(key, set()).update(m for m in a.facets.matched if m.startswith("số "))
-        return [replace(a, status=self._status(
-            a.relevance, a.verifier_probabilities, a.facets,
-            numbers_by_article[a.item.evidence.url or a.item.evidence.document_id],
-            self.thresholds_for(a.item.evidence),
-        )) for a in assessed]
+            matched_by_article.setdefault(key, set()).update(a.facets.matched)
+        results = []
+        for a in assessed:
+            matched = matched_by_article[a.item.evidence.url or a.item.evidence.document_id]
+            status = self._status(a.relevance, a.verifier_probabilities, a.facets, matched,
+                                  self.thresholds_for(a.item.evidence))
+            if status == "supports":
+                status = self._guard_support(a, matched)
+            results.append(replace(a, status=status))
+        return results
+
+    def _guard_support(self, assessment: PassageAssessment, matched: set[str]) -> str:
+        absent = [m for m in assessment.facets.missing if m not in matched]
+        if self.require_claim_entities and any(
+                is_full_name(m) and m not in assessment.article_matched for m in absent):
+            return "conflicts"
+        if self.require_claim_dates and any(re.match(r"thời gian (?!\d{4}$)", m) for m in absent):
+            return "related"
+        return "supports"
+
+    def _article_matched(self, evidence: Evidence, facets: FacetCheck) -> frozenset[str]:
+        """Tên riêng đoạn không nhắc tới nhưng có trong một đoạn khác của cùng bài."""
+        names = [m for m in facets.missing if m.startswith(ENTITY_PREFIX)]
+        lookup = getattr(self.retriever, "article_passages", None)
+        if not names or not callable(lookup):
+            return frozenset()
+        texts = [*(lookup(evidence.document_id) or []), evidence.content, evidence.title or ""]
+        return frozenset(m for m in names if any(name_in_text(m[len(ENTITY_PREFIX):], text) for text in texts))
 
     def _base_status(self, relevance: float, probabilities: list[float] | None, facets: FacetCheck,
                      thresholds: AttributionThresholds | None = None) -> str:
@@ -261,8 +311,10 @@ class SourceAttributionPipeline:
             for index, value in zip(relevant_indices, scored):
                 probabilities[index] = [float(v) for v in value]
         assessed = self.assign_statuses([
-            PassageAssessment(item, item.score, probabilities[index], check_facets(text, item.evidence.content), "")
-            for index, item in enumerate(reranked)
+            PassageAssessment(item, item.score, probabilities[index], facets, "",
+                              self._article_matched(item.evidence, facets))
+            for index, (item, facets) in enumerate(
+                (item, check_facets(text, item.evidence.content)) for item in reranked)
         ])
         result = self._decide(text, assessed, queries, len(candidates))
         return replace(result, web_status=self._web_status())

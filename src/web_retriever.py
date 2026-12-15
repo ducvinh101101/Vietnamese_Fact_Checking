@@ -7,12 +7,14 @@ remain later retrieval tasks.
 
 from __future__ import annotations
 
+from concurrent.futures import Future, ThreadPoolExecutor
 from contextlib import contextmanager
 from datetime import datetime, timezone
 import gzip
 from hashlib import sha256
 from html.parser import HTMLParser
 from http.client import HTTPException
+from http.cookiejar import CookieJar
 from ipaddress import ip_address
 import json
 import os
@@ -24,7 +26,7 @@ import time
 from typing import Callable
 from urllib.error import HTTPError, URLError
 from urllib.parse import urljoin, urlsplit, urlunsplit
-from urllib.request import HTTPRedirectHandler, HTTPSHandler, Request, build_opener
+from urllib.request import HTTPCookieProcessor, HTTPRedirectHandler, HTTPSHandler, Request, build_opener
 from urllib.robotparser import RobotFileParser
 import zlib
 
@@ -37,6 +39,10 @@ AUTHORITY = {"government": 0.95, "international": 0.95, "fact_check": 0.9, "pres
 
 class WebRetrievalError(RuntimeError):
     """A controlled web-retrieval failure; callers should fall back to local."""
+
+
+class WebTransientError(WebRetrievalError):
+    """Lỗi mạng tạm thời (timeout, đứt kết nối, HTTP 429/5xx) – thử lại ngay có thể thành công."""
 
 
 class WebLimitError(WebRetrievalError):
@@ -84,8 +90,11 @@ def tls_context() -> ssl.SSLContext:
     return _TLS_CONTEXT
 
 
-def _opener():
-    return build_opener(HTTPSHandler(context=tls_context()), _NoRedirect())
+def _opener(cookies: CookieJar | None = None):
+    handlers = [HTTPSHandler(context=tls_context()), _NoRedirect()]
+    if cookies is not None:
+        handlers.append(HTTPCookieProcessor(cookies))
+    return build_opener(*handlers)
 
 
 class _NoRedirect(HTTPRedirectHandler):
@@ -407,7 +416,7 @@ class WebRetriever:
                     continue
                 raise WebRetrievalError("Không tải được robots.txt") from error
             except (URLError, TimeoutError, OSError, HTTPException, UnicodeDecodeError, LookupError) as error:
-                raise WebRetrievalError("Không tải hoặc giải mã được robots.txt") from error
+                raise WebTransientError("Không tải hoặc giải mã được robots.txt") from error
         raise WebRetrievalError("robots.txt chuyển hướng quá nhiều lần")
 
     def _robots_allow(self, page_url: str, timeout: float) -> bool:
@@ -416,7 +425,7 @@ class WebRetriever:
         try:
             host = (urlsplit(page_url).hostname or "").lower()
             if host not in self._robots_cache:
-                self._robots_cache[host] = self.robots_fetcher(page_url, timeout)
+                self._robots_cache[host] = self._with_retry(lambda: self.robots_fetcher(page_url, timeout))
             robots = self._robots_cache[host]
             parser = RobotFileParser()
             parser.parse(robots.splitlines())
@@ -435,18 +444,37 @@ class WebRetriever:
         try:
             with _opener().open(request, timeout=timeout) as response:
                 return json.loads(response.read().decode("utf-8"))
-        except (HTTPError, URLError, TimeoutError, json.JSONDecodeError) as error:
-            raise WebRetrievalError("Search provider không trả kết quả hợp lệ") from error
+        except HTTPError as error:
+            kind = WebTransientError if self._retry_status(error.code) else WebRetrievalError
+            raise kind("Search provider không trả kết quả hợp lệ") from error
+        except (URLError, OSError, HTTPException, json.JSONDecodeError) as error:
+            raise WebTransientError("Search provider không trả kết quả hợp lệ") from error
+
+    def _retry_status(self, code: int) -> bool:
+        return code in self.limits.get("retry_statuses", [])  # type: ignore[union-attr]
+
+    def _with_retry(self, call: Callable[[], object]):
+        """Gọi lại tối đa ``limits.max_retries`` lần khi gặp lỗi tạm thời."""
+        retries = int(self.limits.get("max_retries", 0))  # type: ignore[union-attr]
+        for attempt in range(retries + 1):
+            try:
+                return call()
+            except WebTransientError:
+                if attempt == retries:
+                    raise
+                time.sleep(0.5)
 
     def _fetch_page(self, url: str, timeout: float) -> tuple[str, str]:
         current = canonical_url(url)
+        # Cookie chỉ sống trong một lần tải trang: www.qdnd.vn đặt cookie rồi chuyển hướng về chính nó.
+        cookies = CookieJar()
         for _ in range(int(self.extraction["max_redirects"]) + 1):  # type: ignore[index]
             if not allowed_url(current, set(self.allowed_sources)):
                 raise WebRetrievalError("Redirect đi tới nguồn ngoài allowlist")
             assert_public_dns(urlsplit(current).hostname or "")
             request = Request(current, headers={"User-Agent": "VietnameseFactChecking/1.0", "Accept-Encoding": "gzip, deflate"})
             try:
-                with _opener().open(request, timeout=timeout) as response:
+                with _opener(cookies).open(request, timeout=timeout) as response:
                     if not response.headers.get_content_type().startswith("text/html"):
                         raise WebRetrievalError("Nguồn web không trả HTML")
                     raw = response.read(int(self.extraction["max_page_bytes"]) + 1)  # type: ignore[index]
@@ -459,10 +487,11 @@ class WebRetriever:
                     )
             except HTTPError as error:
                 if error.code not in {301, 302, 303, 307, 308} or not error.headers.get("Location"):
-                    raise WebRetrievalError("Không tải được trang nguồn web") from error
+                    kind = WebTransientError if self._retry_status(error.code) else WebRetrievalError
+                    raise kind("Không tải được trang nguồn web") from error
                 current = canonical_url(urljoin(current, error.headers["Location"]))
             except (URLError, TimeoutError, OSError, HTTPException) as error:  # vd. IncompleteRead, ConnectionReset
-                raise WebRetrievalError("Hết thời gian hoặc không tải được trang nguồn web") from error
+                raise WebTransientError("Hết thời gian hoặc không tải được trang nguồn web") from error
         raise WebRetrievalError("Trang web chuyển hướng quá nhiều lần")
 
     @staticmethod
@@ -511,8 +540,11 @@ class WebRetriever:
             if isinstance(extra, dict):
                 payload.update({key: value for key, value in extra.items() if key in ALLOWED_QUERY_OVERRIDES})
             try:
-                self.ledger.reserve()
-                response = self.provider_request(payload, self.api_key, float(self.limits["timeout_seconds"]))
+                def request_once():
+                    self.ledger.reserve()  # mỗi lần gọi (kể cả thử lại) đều tính vào hạn mức
+                    return self.provider_request(payload, self.api_key, float(self.limits["timeout_seconds"]))
+
+                response = self._with_retry(request_once)
             except WebLimitError as error:
                 provider_failed, limit_status = True, error.status
                 trace["provider_error"] = self._error_text(error)
@@ -540,7 +572,44 @@ class WebRetriever:
             return []
         return self.read_pages(claim, results, top_k)
 
+    def _load_page(self, url: str) -> tuple[str, str] | None:
+        """(URL cuối, HTML) của một trang; None khi robots.txt chặn."""
+        timeout = float(self.limits["timeout_seconds"])  # type: ignore[index]
+        if not self._robots_allow(url, timeout):
+            return None
+        return self._with_retry(lambda: self.page_fetcher(url, timeout))
+
+    def _prefetch(self, pool: ThreadPoolExecutor, results: list[object], max_pages: int) -> dict[str, Future]:
+        """Tải trước song song các trang đầu; read_pages vẫn xử lý theo đúng thứ tự nên kết quả không đổi."""
+        urls: list[str] = []
+        for result in results:
+            if isinstance(result, dict) and isinstance(result.get("url"), str):
+                url = canonical_url(result["url"])
+                if url not in urls and allowed_url(url, set(self.allowed_sources)):
+                    urls.append(url)
+        urls = urls[:max_pages]
+        # robots.txt của từng host trước (mỗi host một lần), rồi mới tới các trang.
+        hosts = {(urlsplit(url).hostname or "").lower(): url for url in urls}
+
+        def warm(url: str) -> None:
+            try:
+                self._robots_allow(url, float(self.limits["timeout_seconds"]))  # type: ignore[index]
+            except WebRetrievalError:
+                pass  # _load_page sẽ thử lại và ghi nhận lỗi
+
+        list(pool.map(warm, hosts.values()))
+        return {url: pool.submit(self._load_page, url) for url in urls}
+
     def read_pages(self, claim: str, results: list[object], top_k: int) -> list[RetrievedEvidence]:
+        workers = int(self.extraction.get("fetch_workers", 1))  # type: ignore[union-attr]
+        if workers <= 1:
+            return self._read_pages(claim, results, top_k, {})
+        max_pages = int(self.extraction.get("max_pages", len(results) or 1))  # type: ignore[union-attr]
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            return self._read_pages(claim, results, top_k, self._prefetch(pool, results, max_pages))
+
+    def _read_pages(self, claim: str, results: list[object], top_k: int,
+                    prefetched: dict[str, Future]) -> list[RetrievedEvidence]:
         """Tải và cắt các trang provider trả (không gọi provider – không tốn credit).
 
         Ghi ``last_documents``: document_id → mọi đoạn của bài theo thứ tự trong trang (cho bản tóm tắt cả bài);
@@ -574,10 +643,11 @@ class WebRetriever:
                 continue
             seen_urls.add(url)
             try:
-                if not self._robots_allow(url, float(self.limits["timeout_seconds"])):
+                loaded = prefetched[url].result() if url in prefetched else self._load_page(url)
+                if loaded is None:
                     page["outcome"] = "robots_blocked"
                     continue  # robots.txt chặn: chính sách của trang, không tính là lỗi tải
-                final_url, html = self.page_fetcher(url, float(self.limits["timeout_seconds"]))
+                final_url, html = loaded
                 final_url = canonical_url(final_url)
                 if not allowed_url(final_url, set(self.allowed_sources)):
                     raise WebRetrievalError("Trang cuối cùng ngoài allowlist")

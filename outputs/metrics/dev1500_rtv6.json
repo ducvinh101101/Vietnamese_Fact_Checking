@@ -1,0 +1,93 @@
+{
+  "split": "dev",
+  "n_claims": 1252,
+  "reranker": "verifier",
+  "verifier": true,
+  "config": "C:/Users/Admin/AppData/Local/Temp/claude/s/042301894273/scratchpad/v6.yaml",
+  "passage_retrieval": {
+    "legacy_bm25_passage": {
+      "hit@1": 0.8317,
+      "hit@3": 0.875,
+      "hit@5": 0.8783
+    },
+    "new_hybrid_window": {
+      "hit@1": 0.8433,
+      "hit@3": 0.8967,
+      "hit@5": 0.9083
+    },
+    "new_hybrid_reranked": {
+      "hit@1": 0.8533,
+      "hit@3": 0.9,
+      "hit@5": 0.91
+    },
+    "n": 600
+  },
+  "seconds_per_claim": 0.232,
+  "new_pipeline": {
+    "thresholds": {
+      "relevance": 0.75,
+      "support": 0.8,
+      "conflict": 0.5,
+      "lexical_support": 0.55
+    },
+    "groups": {
+      "A_in_corpus": {
+        "n": 300,
+        "accuracy": 0.81,
+        "labels": {
+          "SOURCE_FOUND": 243,
+          "SOURCE_CONFLICT": 30,
+          "NO_SOURCE": 27
+        },
+        "expected": "SOURCE_FOUND"
+      },
+      "B_refuted": {
+        "n": 300,
+        "accuracy": 0.71,
+        "labels": {
+          "SOURCE_CONFLICT": 213,
+          "NO_SOURCE": 55,
+          "SOURCE_FOUND": 32
+        },
+        "expected": "SOURCE_CONFLICT"
+      },
+      "C_leave_gold_out": {
+        "n": 187,
+        "accuracy": 0.8824,
+        "labels": {
+          "NO_SOURCE": 165,
+          "SOURCE_FOUND": 14,
+          "SOURCE_CONFLICT": 8
+        },
+        "expected": "NO_SOURCE"
+      },
+      "D_nei": {
+        "n": 300,
+        "accuracy": 0.86,
+        "labels": {
+          "NO_SOURCE": 258,
+          "SOURCE_CONFLICT": 27,
+          "SOURCE_FOUND": 15
+        },
+        "expected": "NO_SOURCE"
+      },
+      "E_perturbed": {
+        "n": 165,
+        "accuracy": 0.9515,
+        "labels": {
+          "NO_SOURCE": 13,
+          "SOURCE_CONFLICT": 144,
+          "SOURCE_FOUND": 8
+        },
+        "expected": "NOT_FOUND"
+      }
+    },
+    "source_found_binary": {
+      "precision": 0.8679,
+      "recall": 0.81,
+      "f1": 0.8379,
+      "false_found_rate": 0.0567
+    },
+    "mean_group_accuracy": 0.8428
+  }
+}

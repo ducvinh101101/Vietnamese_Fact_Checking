@@ -295,7 +295,9 @@ def main() -> None:
             raise SystemExit("--legacy-baseline cần chạy model; không dùng cùng --load-assessments")
         pipeline = SourceAttributionPipeline(object(), None, verifier,
                                              AttributionThresholds(**config["decision"]["thresholds"]),
-                                             require_claim_numbers=bool(config["decision"].get("require_claim_numbers")))
+                                             require_claim_numbers=bool(config["decision"].get("require_claim_numbers")),
+                                             require_claim_dates=bool(config["decision"].get("require_claim_dates")),
+                                             require_claim_entities=bool(config["decision"].get("require_claim_entities")))
     else:
         started = time.perf_counter()
         full_retriever = build_local_retriever(config)
@@ -308,6 +310,8 @@ def main() -> None:
             candidate_k=int(config["decision"]["candidate_k"]), assess_k=int(config["decision"]["assess_k"]),
             require_claim_numbers=bool(config["decision"].get("require_claim_numbers")),
             article_digest=config["decision"].get("article_digest"),
+            require_claim_dates=bool(config["decision"].get("require_claim_dates")),
+            require_claim_entities=bool(config["decision"].get("require_claim_entities")),
         )
         legacy_bm25 = BM25Retriever(load_evidence_jsonl(ROOT / config["local"]["corpus"]))
 
