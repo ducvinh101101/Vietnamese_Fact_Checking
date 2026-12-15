@@ -9,6 +9,7 @@ import yaml
 
 from src.env_loader import load_dotenv
 from src.pipeline import FactCheckingPipeline
+from src.review_flag import opposing_passages, stale_conflict_date
 from src.web_retriever import WEB_FAILURE_MESSAGES, WEB_RETRYABLE_STATUSES
 
 
@@ -33,6 +34,7 @@ VERDICT_STYLE = {
     "SOURCE_FOUND": ("found", "check"),
     "SOURCE_CONFLICT": ("conflict", "alert"),
     "NO_SOURCE": ("none", "x"),
+    "NEEDS_REVIEW": ("conflict", "help"),  # chỉ ở giao diện, xem src/review_flag.py
     "SUPPORTED": ("found", "check"),
     "REFUTED": ("none", "x"),
     "NOT_ENOUGH_INFO": ("neutral", "help"),
@@ -282,6 +284,24 @@ def probabilities_line(probabilities: dict | None) -> str:
     return f'<div class="probs" aria-label="Xác suất RT-V3">{parts}</div>'
 
 
+def passage_card(item: dict, key: str) -> None:
+    with st.container(border=True):
+        relevance = chip(f"Liên quan {item['relevance']:.2f}", "accent")
+        html(source_header(str(item["source"]), str(item.get("domain") or ""), relevance))
+        html(f'<div class="quote">{escape(str(item["content"]))}</div>')
+        facets = ([chip(f"Khớp: {d}", "found", True) for d in item["matched_details"]]
+                  + [chip(f"Lệch: {d}", "conflict", True) for d in item["conflicting_details"]]
+                  + [chip(f"Không nhắc tới: {d}", "muted", True) for d in item["missing_details"]])
+        if facets:
+            html(f'<div class="chips">{"".join(facets)}</div>')
+        html(probabilities_line(item.get("verifier_probabilities")))
+        html(f'<div class="meta">Xuất bản: {format_date(item.get("published_at"))} · '
+             f'Truy xuất: {format_date(item.get("retrieved_at")) if item.get("retrieved_at") else "kho cục bộ"}</div>')
+        if item["url"]:
+            st.link_button("Mở bài gốc", str(item["url"]), icon=":material/open_in_new:",
+                           key=f"{key}-{item['passage_id']}")
+
+
 def show_source_result(claim: str, response: dict, seconds: float) -> None:
     verdict = response["verdict"]
     status = web_status(response)
@@ -293,8 +313,17 @@ def show_source_result(claim: str, response: dict, seconds: float) -> None:
     sources = verdict["independent_sources"]
     assessed = response["retrieval"]["assessed"]
     domains = "".join(chip(domain, "accent") for domain in sources)
+    label, title, explanation = str(verdict["label"]), str(verdict["label_text"]), str(verdict["explanation"])
+    opposing = opposing_passages(response)
+    if opposing:
+        label, title = "NEEDS_REVIEW", "Cần kiểm tra thêm"
+        explanation = ("Chỉ một bài có vẻ khớp với phát biểu, trong khi có đoạn khác mâu thuẫn mạnh hơn. "
+                       "Hệ thống chưa đủ chắc để kết luận; hãy đọc cả hai phía bên dưới.")
+    if stale := stale_conflict_date(response):
+        st.info(f"**Có thể chưa thấy bài mới nhất.** Bài mâu thuẫn mới nhất tìm được đăng ngày {stale:%d/%m/%Y}. "
+                "Nếu sự việc xảy ra sau ngày đó, hãy tìm thêm trước khi kết luận.", icon=":material/schedule:")
     verdict_card(
-        str(verdict["label"]), str(verdict["label_text"]), str(verdict["explanation"]), claim,
+        label, title, explanation, claim,
         [("Điểm khớp", f"{float(verdict['confidence']):.2f}", float(verdict["confidence"])),
          ("Nguồn độc lập", str(len(sources)), None),
          ("Đoạn đã đánh giá", str(len(assessed)), None)],
@@ -308,21 +337,11 @@ def show_source_result(claim: str, response: dict, seconds: float) -> None:
         html('<div class="empty">Không có đoạn nào đủ liên quan và được verifier xác nhận để làm nguồn cho phát biểu này. '
              'Có thể thông tin chưa được báo chí chính thống đăng, hoặc phát biểu đã bị diễn đạt sai lệch.</div>')
     for index, item in enumerate(response["citations"]):
-        with st.container(border=True):
-            relevance = chip(f"Liên quan {item['relevance']:.2f}", "accent")
-            html(source_header(str(item["source"]), str(item.get("domain") or ""), relevance))
-            html(f'<div class="quote">{escape(str(item["content"]))}</div>')
-            facets = ([chip(f"Khớp: {d}", "found", True) for d in item["matched_details"]]
-                      + [chip(f"Lệch: {d}", "conflict", True) for d in item["conflicting_details"]]
-                      + [chip(f"Không nhắc tới: {d}", "muted", True) for d in item["missing_details"]])
-            if facets:
-                html(f'<div class="chips">{"".join(facets)}</div>')
-            html(probabilities_line(item.get("verifier_probabilities")))
-            html(f'<div class="meta">Xuất bản: {format_date(item.get("published_at"))} · '
-                 f'Truy xuất: {format_date(item.get("retrieved_at")) if item.get("retrieved_at") else "kho cục bộ"}</div>')
-            if item["url"]:
-                st.link_button("Mở bài gốc", str(item["url"]), icon=":material/open_in_new:",
-                               key=f"cite-{index}-{item['passage_id']}")
+        passage_card(item, f"cite-{index}")
+    if opposing:
+        section("Phía ngược lại", "Đoạn mâu thuẫn với phát biểu")
+        for index, item in enumerate(opposing[:2]):
+            passage_card(item, f"oppose-{index}")
 
     section("Nhánh retrieval", "Quá trình tìm kiếm")
     with st.expander(f"Nhánh retrieval: {response['retrieval']['retrieved_count']} ứng viên, "

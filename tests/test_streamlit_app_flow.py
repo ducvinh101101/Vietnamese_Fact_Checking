@@ -108,3 +108,51 @@ def test_rate_limit_is_not_retried(monkeypatch):
     check(at, "Giá xăng RON 95 giảm 500 đồng mỗi lít")
     assert web.calls == 1
     assert any("giới hạn số lần tìm web" in warning.value for warning in at.warning)
+
+
+def show_response(monkeypatch, response):
+    """Hiển thị một kết quả dựng sẵn (không chạy pipeline)."""
+    class Fixed:
+        def run_json(self, _claim):
+            return response
+
+    monkeypatch.setattr(factory, "build_pipeline", lambda *_a, **_k: Fixed())
+    monkeypatch.setattr(factory, "build_verifier", lambda *_a, **_k: None)
+    at = AppTest.from_file(APP, default_timeout=60)
+    at.run()
+    check(at, "Bộ Giáo dục quyết định bỏ môn Toán khỏi kỳ thi")
+    return at, " ".join(block.value for block in at.markdown)
+
+
+def fixed_response(label, assessed):
+    return {"verdict": {"label": label, "label_text": "Nhãn gốc", "confidence": 0.6, "explanation": "Giải thích gốc.",
+                        "independent_sources": ["a.vn"]},
+            "queries": ["q"], "citations": assessed[:1],
+            "retrieval": {"retrieved_count": len(assessed), "web_status": "ok", "assessed": assessed}}
+
+
+def fixed_passage(name, status, relevance, supported, refuted, published="2026-01-02"):
+    return {"passage_id": name, "document_id": name, "relevance": relevance, "status": status,
+            "verifier_probabilities": {"SUPPORTED": supported, "REFUTED": refuted, "NOT_ENOUGH_INFO": 0.0},
+            "matched_details": [], "conflicting_details": [], "missing_details": [], "source": name, "domain": "a.vn",
+            "url": f"https://a.vn/{name}", "title": name, "published_at": published, "retrieved_at": None,
+            "source_type": "news", "content": f"Nội dung {name}"}
+
+
+def test_weak_support_with_stronger_conflict_shows_needs_review(monkeypatch):
+    at, text = show_response(monkeypatch, fixed_response("SOURCE_FOUND", [
+        fixed_passage("yeu", "supports", 0.70, 0.85, 0.1), fixed_passage("manh", "conflicts", 0.81, 0.01, 0.98)]))
+    assert "Cần kiểm tra thêm" in text and "Đoạn mâu thuẫn với phát biểu" in text
+    assert at.session_state["result"]["response"]["verdict"]["label"] == "SOURCE_FOUND"  # nhãn gốc không đổi
+
+
+def test_strong_support_keeps_original_verdict(monkeypatch):
+    at, text = show_response(monkeypatch, fixed_response("SOURCE_FOUND", [
+        fixed_passage("manh", "supports", 0.95, 0.95, 0.0), fixed_passage("khac", "conflicts", 0.7, 0.0, 0.9)]))
+    assert "Cần kiểm tra thêm" not in text and "Nhãn gốc" in text and not at.info
+
+
+def test_conflict_from_old_articles_warns_about_missing_news(monkeypatch):
+    at, _text = show_response(monkeypatch, fixed_response("SOURCE_CONFLICT", [
+        fixed_passage("cu", "conflicts", 0.8, 0.0, 0.98)]))
+    assert any("02/01/2026" in info.value for info in at.info)

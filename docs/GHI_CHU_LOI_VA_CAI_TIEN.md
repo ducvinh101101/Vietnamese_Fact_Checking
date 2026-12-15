@@ -253,6 +253,19 @@ Không hơn trên phiếu dev và báo nhầm thêm → giữ RT-V4, không ch�
 Đọc lại trang thật cho 70 claim dev (0 credit, danh sách URL Tavily đã ghi): trung vị 1,9 giây/claim (tuần tự: ~11 giây
 trên 35 claim), trang lỗi 18 → 3, 70/70 nhãn giữ nguyên (94,3%, báo nhầm 0/30). Chưa đo: độ lặp lại của chính Tavily.
 
+## 1j. Diễn tập với Tavily thật và cờ "Cần kiểm tra thêm" (15/12)
+
+10 tin mới (6 thật, 2 sửa số, 2 bịa; nhãn chốt trước khi chạy), mỗi tin 2 lần, 40 credit: 10/10 cùng nhãn giữa hai lần,
+7/10 khớp nhãn chốt trước, 0 lỗi mạng. Mẫu nhỏ, chỉ để kiểm tra độ lặp lại.
+
+**Chỉ đổi giao diện; nhãn SOURCE_* và mọi số liệu đánh giá giữ nguyên** (`src/review_flag.py`, `app.py`):
+
+* "Cần kiểm tra thêm": nhãn SOURCE_FOUND, chỉ một bài xác nhận và có đoạn mâu thuẫn mạnh hơn (relevance × xác suất).
+  Hiện cả hai phía. Dữ liệu đã lưu: dev 70 gắn cờ 1 tin thật; bộ thử 115 claim bắt 3/22 báo nhầm; diễn tập bắt 1/1.
+  Không bắt được phần lớn lỗi thay tên riêng.
+* "Có thể chưa thấy bài mới nhất": nhãn SOURCE_CONFLICT mà bài mâu thuẫn mới nhất đã quá 2 ngày.
+* Bài web nay có ngày đăng (metadata trafilatura): 15/17 bài có ngày trong URL khớp, 2 bài lệch 1 ngày.
+
 ## 2. Lỗi còn mở – recall tin thật thấp (~29%)
 
 112 tin thật bị trượt (lần chạy web thật lần 2), phân theo tầng chặn của đoạn tốt nhất:

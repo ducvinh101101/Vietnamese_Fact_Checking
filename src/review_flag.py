@@ -1,0 +1,46 @@
+"""Cờ "Cần kiểm tra thêm" cho giao diện. Chỉ đổi cách HIỂN THỊ: nhãn SOURCE_* và mọi số liệu đánh giá giữ nguyên.
+
+Gắn cờ khi nhãn là SOURCE_FOUND nhưng chỉ MỘT bài xác nhận và có đoạn mâu thuẫn mạnh hơn đoạn xác nhận
+(độ mạnh = relevance × xác suất verifier). Vd. tin bịa "bỏ môn Toán khỏi kỳ thi tốt nghiệp" (diễn tập 15/12):
+một đoạn xác nhận 0,60, sáu đoạn mâu thuẫn tới 0,80.
+"""
+
+from __future__ import annotations
+
+from datetime import date, timedelta
+
+
+def _strength(item: dict, label: str) -> float:
+    return float(item["relevance"]) * float((item.get("verifier_probabilities") or {}).get(label, 0.0))
+
+
+def opposing_passages(response: dict) -> list[dict]:
+    """Các đoạn mâu thuẫn mạnh hơn mọi đoạn xác nhận (mạnh nhất trước); rỗng = không cần gắn cờ."""
+    if response["verdict"]["label"] != "SOURCE_FOUND":
+        return []
+    assessed = response["retrieval"]["assessed"]
+    supports = [a for a in assessed if a["status"] == "supports"]
+    if not supports or len({a.get("url") or a.get("document_id") for a in supports}) > 1:
+        return []
+    best = max(_strength(a, "SUPPORTED") for a in supports)
+    stronger = [a for a in assessed if a["status"] == "conflicts" and _strength(a, "REFUTED") > best]
+    return sorted(stronger, key=lambda a: -_strength(a, "REFUTED"))
+
+
+def stale_conflict_date(response: dict, today: date | None = None, max_age_days: int = 2) -> date | None:
+    """Nhãn SOURCE_CONFLICT mà bài mâu thuẫn mới nhất đã cũ hơn ``max_age_days`` ngày → ngày của bài đó.
+
+    Tavily có thể chưa trả về bài vừa đăng; khi đó bài cũ cùng chủ đề trông như "mâu thuẫn" với tin mới.
+    """
+    if response["verdict"]["label"] != "SOURCE_CONFLICT":
+        return None
+    dates = []
+    for item in response["retrieval"]["assessed"]:
+        if item["status"] == "conflicts" and item.get("published_at"):
+            try:
+                dates.append(date.fromisoformat(str(item["published_at"])[:10]))
+            except ValueError:
+                continue
+    if not dates or (today or date.today()) - max(dates) <= timedelta(days=max_age_days):
+        return None
+    return max(dates)

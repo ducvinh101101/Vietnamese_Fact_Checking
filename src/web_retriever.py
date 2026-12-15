@@ -241,6 +241,17 @@ def _main_content_paragraphs(html: str) -> list[str] | None:
     return [line.strip() for line in text.splitlines() if line.strip()]
 
 
+def published_date(html: str) -> str | None:
+    """Ngày đăng (YYYY-MM-DD) theo metadata của trang; chỉ để hiển thị, không ảnh hưởng xếp hạng hay nhãn."""
+    try:
+        from trafilatura import extract_metadata
+
+        metadata = extract_metadata(html)
+    except Exception:  # trang hỏng hoặc thiếu thư viện: coi như không rõ ngày
+        return None
+    return (metadata.date or None) if metadata else None
+
+
 def extract_passages(html: str, minimum_chars: int, maximum_chars: int, max_passages: int,
                      query: str | None = None, main_content: bool = False) -> tuple[str, list[str]]:
     """Cắt trang thành passage và trả tối đa ``max_passages`` passage.
@@ -674,6 +685,7 @@ class WebRetriever:
             pages_used += 1
             source = self.allowed_sources[urlsplit(final_url).hostname or ""]
             fetched_at = datetime.now(timezone.utc).isoformat()
+            published_at = published_date(html)
             document_id = f"web-{sha256(final_url.encode('utf-8')).hexdigest()[:16]}"
             from src.source_reranker import LexicalSourceScorer
 
@@ -691,6 +703,7 @@ class WebRetriever:
                     domain=urlsplit(final_url).hostname or "",
                     article_id=document_id,
                     title=title or str(result.get("title") or ""),
+                    published_at=published_at,
                     retrieved_at=fetched_at,
                     source_type=SOURCE_TYPES[str(source["category"])],
                     authority_score=AUTHORITY[str(source["category"])],
