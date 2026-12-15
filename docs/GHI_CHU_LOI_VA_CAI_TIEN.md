@@ -1,9 +1,8 @@
-# Ghi chú lỗi còn lại và hướng cải thiện (cập nhật 21/11/2026, tối)
+# Ghi chú lỗi còn lại và hướng cải thiện (cập nhật 15/12/2026)
 
-> Ghi chú để làm tiếp. Số liệu: `outputs/metrics/source_attribution_realworld_web_v2.json` (lần chạy web thật mới,
-> 300 claim), `outputs/metrics/source_attribution_realworld_replay_final.json` (chấm lại từ bản ghi web với cấu
-> hình hiện tại). Bối cảnh: [SOURCE_ATTRIBUTION.md](SOURCE_ATTRIBUTION.md) §5.4,
-> [NHAT_KY_THAY_DOI_KIEM_TRA_NGUON.md](NHAT_KY_THAY_DOI_KIEM_TRA_NGUON.md).
+> Ghi chú để làm tiếp. Số liệu mới nhất: `outputs/metrics/source_attribution_realworld_1215.json` (300 claim, phát lại
+> bản ghi web 26/11). Mục 2–3 đã cũ một phần; lỗi còn mở xem mục 1e. Bối cảnh:
+> [SOURCE_ATTRIBUTION.md](SOURCE_ATTRIBUTION.md) §5.4, [NHAT_KY_THAY_DOI_KIEM_TRA_NGUON.md](NHAT_KY_THAY_DOI_KIEM_TRA_NGUON.md).
 
 ## 0. Trạng thái hiện tại
 
@@ -13,10 +12,9 @@
 | Dev ViFactCheck (1.252 claim) | RT-V4: **84,29%** (RT-V3 83,64%, trước nữa 83,08%); báo nhầm "có nguồn" 5,06% (RT-V3 4,91%) |
 | Verifier | **RT-V4** `models/rt_v4_augmented` (mục 1b); ngưỡng relevance 0,7 → 0,75 (dò trên dev) |
 | Ngưỡng riêng cho web | `decision.web_thresholds` relevance 0,55 / support 0,6 – dò trên tập dev thực tế (mục 1c) |
-| Tập dev thực tế | `PHIEU_DEV_THUC_TE.xlsx` 70 claim, bản ghi `.cache/realdev_web_snapshot.jsonl` (144 credit) |
-| Tập thực tế 300 claim (kiểm tra độc lập, không chỉnh theo) | **84,0%** (đầu ngày 21/11: 49,3%); tìm được nguồn cho tin thật **81,9%**; báo nhầm "có nguồn" **5/140** (3,6%) |
+| Tập dev thực tế (dùng để chỉnh) | `PHIEU_DEV_THUC_TE.xlsx` 70 claim: **94,3%**, báo nhầm 0/30 (mục 1e) |
+| Tập thực tế 300 claim (không dùng để chọn cấu hình) | **85,7%** (26/11: 84,0%); tìm được nguồn cho tin thật **86,9%**; báo nhầm "có nguồn" **8/140** (5,7%; 26/11: 5/140) |
 | Tập test ViFactCheck | 83,3% (chạy một lần, cấu hình cũ) – **chưa đo lại** với cấu hình mới |
-| Tập thực tế 300 claim | Web thật lần 2: **51,3%**; chấm lại cấu hình mới: **51,0%**; báo nhầm "có nguồn" 1/140 |
 | Credit Tavily (key mới từ 26/11, gói Researcher 1.000/tháng) | **743/900** (hạn mức tự đặt) – còn **157 cho demo** (~2 credit/claim) |
 | Bản ghi web (không commit) | `.cache/realworld_web_snapshot_v2.jsonl`, `.cache/realdev_web_snapshot_v2.jsonl` – tìm kiếm mới; chấm lại bằng `--replay`, 0 credit |
 | Pull Request vào `main` | Chưa – đợi thầy/nhóm xem |
@@ -133,6 +131,54 @@ bằng `--skip-recorded`).
 ```powershell
 .venv\Scripts\python.exe scripts\evaluate_source_attribution_realworld.py data\evaluation\PHIEU_GAN_NHAN_NGUON_V1.xlsx --replay .cache\realworld_web_snapshot_v2.jsonl --output outputs\metrics\source_attribution_realworld_final.json
 ```
+
+---
+
+## 1e. Chuẩn hóa ngày cho verifier + chọn bài để tóm tắt (15/12)
+
+Không gọi Tavily; mọi số web là phát lại bản ghi 26/11.
+
+**Dò lại ngưỡng web** (có tóm tắt cả bài, dev 70 claim): kết quả phẳng – relevance 0,45–0,60 × support 0,60–0,70 đều
+91,4%, báo nhầm 0/30. Giữ 0,55 / 0,6.
+
+**Chẩn đoán lỗi "tin thật ra mâu thuẫn":**
+
+| Nguyên nhân | Sửa |
+|---|---|
+| Verifier lật kết luận chỉ vì cách viết ngày: "1-7-2027" ↔ "1/7/2027", "21.11" ↔ "21/11" (P(SUPPORTED) 0,04 → 0,99 khi viết giống nhau) | `src/verifier_text.py`, `verifier.normalize_dates`: đưa ngày về một cách viết ở đầu vào verifier; đoạn trích giữ nguyên văn |
+| Bài gốc đã tải về nhưng không được tóm tắt: 3 bài để tóm tắt chọn theo điểm từng đoạn, còn bài gốc rải chi tiết ra nhiều câu (dv006, dv010, dv046, dv049) | `article_digest.select_by: digest`: tóm tắt mọi bài ứng viên, giữ 3 bản khớp claim nhất |
+
+| | 26/11 | 15/12 |
+|---|---:|---:|
+| Verifier, 231 mẫu dev đổi định dạng (chỉ chuẩn hóa ngày), độ chính xác | 81,0% | **86,2%** |
+| ViFactCheck dev 1.252, TB 5 nhóm / báo nhầm | 84,29% / 5,06% | 84,29% / 5,06% |
+| Dev thực tế 70 claim (dùng để chỉnh) | 91,4%, 0/30 | **94,3%**, 0/30 |
+| **300 claim**, độ chính xác / Macro-F1 | 84,0% / 83,2% | **85,7%** / 84,3% |
+| – tin thật / viết lại / sửa chi tiết / tin bịa | 81 / 83,3 / 91,4 / 81,4% | **85 / 90** / 87,1 / 81,4% |
+| – tìm được nguồn cho tin thật · trích đúng bài gốc | 81,9% · 67,9% | **86,9% · 73,4%** |
+| – báo nhầm "có nguồn" | 5/140 | **8/140** |
+
+**Đọc số cho đúng:**
+* Trên 300 claim: sửa đúng 8, làm hỏng 3 (kiểm định McNemar p = 0,23) – **chưa đủ để kết luận là tốt hơn**.
+* Lỗi ngày được phát hiện khi soi lỗi trên tập 300 (rw029, rw039), nên mức tăng ở hai claim này không độc lập.
+* Cái giá: thêm 3 báo nhầm, đều là tin bị sửa chi tiết – rw096, rw100, rw108.
+
+**Còn mở:**
+* Báo nhầm 8 claim: rw096, rw100, rw108, rw112, rw148, rw232, rw251, rw257. Dev có 0 báo nhầm nên không chỉnh được
+  trên dev; cần thêm tin bịa / tin sửa chi tiết vào dev (có gọi Tavily, ~2 credit/claim – hỏi trước).
+* 19 tin thật vẫn ra "mâu thuẫn"; 12 tin bịa ra "mâu thuẫn" thay vì "không có nguồn".
+* Verifier vẫn REFUTED đoạn khớp gần nguyên văn khi claim gộp hai câu (dv036, rw013) – cần thêm mẫu train kiểu này.
+
+## 1f. So với nhánh dev (RT-V2)
+
+Cùng kho cục bộ, 1.080 claim, 3 nhãn; đo ngày 26/11, **trước** các thay đổi ở mục 1e.
+
+| | Nhánh dev (RT-V2) | Nhánh này (RT-V4) |
+|---|---:|---:|
+| Macro-F1 | 73,4% | **78,1%** |
+| Chênh lệch độ chính xác | – | +4,5 điểm (KTC 95%: +1,8 đến +7,1) |
+
+Chưa so web với web.
 
 ---
 
