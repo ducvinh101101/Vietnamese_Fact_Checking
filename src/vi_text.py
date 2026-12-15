@@ -50,8 +50,28 @@ NUMBER_WITH_UNIT = re.compile(
 DATE_DMY = re.compile(r"(?<!\d)(\d{1,2})[/\-.](\d{1,2})(?:[/\-.](\d{2,4}))?(?!\d|\s*%)")
 
 
+# "1.5 lần", "10-12 triệu", "2-3 năm", "tỉ số 2-1" là số/khoảng/tỉ số, không phải ngày. Chỉ xét dạng không có năm viết
+# bằng "." hoặc "-", và chỉ loại khi có dấu hiệu rõ: báo hay ghi "21-11", "(21.11)" nên mặc định vẫn là ngày.
+_TIME_BEFORE = re.compile(r"(?<!\w)(?:ngày|sáng|trưa|chiều|tối|đêm|khuya|hôm)\s+$", re.IGNORECASE)
+_SCORE_BEFORE = re.compile(r"(?<!\w)(?:t[ỉỷ] số|thắng|thua|h[òo][aà]|dẫn(?: trước)?|chung cuộc)\s+$", re.IGNORECASE)
+_UNIT_AFTER = re.compile(
+    r"\s*(?:lần|nghìn|ngàn|vạn|triệu|tỷ|tỉ|phần trăm|điểm(?!\s+lại)|độ|tuổi|kg|km|ha|cm|mm|m[²³23]?|tấn|tạ|lít|USD|"
+    r"giờ|phút|giây|ngày|tuần|tháng|năm(?!\s*(?:\d|nay|ngoái|sau|trước|tới)))(?!\w)", re.IGNORECASE)
+
+
+def _number_context(match: re.Match) -> bool:
+    if match.group(3) or "/" in match.group(0):
+        return False
+    before, after = match.string[:match.start()], match.string[match.end():]
+    if _TIME_BEFORE.search(before):
+        return False
+    return bool(_SCORE_BEFORE.search(before) or _UNIT_AFTER.match(after))
+
+
 def _valid_dmy(match: re.Match) -> bool:
-    return 1 <= int(match.group(1)) <= 31 and 1 <= int(match.group(2)) <= 12
+    return 1 <= int(match.group(1)) <= 31 and 1 <= int(match.group(2)) <= 12 and not _number_context(match)
+
+
 DATE_WORDS = re.compile(
     r"ngày\s+(\d{1,2})(?:\s*(?:tháng|/)\s*(\d{1,2}))?(?:\s*(?:năm|/)\s*(\d{4}))?"
     r"|tháng\s+(\d{1,2})(?:\s*(?:năm|/)\s*(\d{4}))?"
@@ -210,6 +230,8 @@ def surface_numbers_dates(text: str) -> list[str]:
     for pattern in (DATE_DMY, DATE_WORDS, NUMBER_WITH_UNIT, NUMBER):
         for match in pattern.finditer(text):
             start, end = match.span()
+            if pattern is DATE_DMY and "." in match.group(0) and _number_context(match):
+                continue  # "1.5 triệu": để mẫu số + đơn vị bắt trọn
             if not any(s < end and start < e for s, e in spans):
                 spans.append((start, end))
     return [text[start:end].strip() for start, end in sorted(spans)]
@@ -239,7 +261,7 @@ def extract_dates(text: str) -> set[str]:
             dates.add(year_only)
     for match in DATE_DMY.finditer(text):
         day, month, year = match.groups()
-        if 1 <= int(day) <= 31 and 1 <= int(month) <= 12:
+        if _valid_dmy(match):
             if year:
                 year = year if len(year) == 4 else f"20{year}"
                 dates.add(f"{int(day):02d}/{int(month):02d}/{year}")

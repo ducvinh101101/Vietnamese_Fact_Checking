@@ -7,6 +7,7 @@ from pathlib import Path
 import os
 import sys
 from math import isfinite
+from threading import RLock
 
 from src.decision_policy import DecisionPolicy
 from src.retrieval_aware_policy import decide_rank_aware
@@ -42,6 +43,8 @@ def prepare_java_runtime() -> None:
 
 
 _VNCORENLP_INSTANCES: dict[str, object] = {}
+# Một JVM dùng chung cho mọi phiên Streamlit (cả hai chế độ) → khởi tạo và tách từ lần lượt.
+_SEGMENTER_LOCK = RLock()
 
 
 def shared_vncorenlp(vncorenlp_dir: str | Path):
@@ -52,18 +55,19 @@ def shared_vncorenlp(vncorenlp_dir: str | Path):
     sẽ lỗi "VM is already running". Mọi nơi cần tách từ dùng hàm này.
     """
     key = str(Path(vncorenlp_dir).resolve())
-    if key not in _VNCORENLP_INSTANCES:
-        prepare_java_runtime()
-        import py_vncorenlp
+    with _SEGMENTER_LOCK:
+        if key not in _VNCORENLP_INSTANCES:
+            prepare_java_runtime()
+            import py_vncorenlp
 
-        # py_vncorenlp chdir vào save_dir khi khởi tạo; khôi phục để đường dẫn
-        # tương đối của chương trình gọi (output, config…) không bị hỏng.
-        working_directory = os.getcwd()
-        try:
-            _VNCORENLP_INSTANCES[key] = py_vncorenlp.VnCoreNLP(annotators=["wseg"], save_dir=key)
-        finally:
-            os.chdir(working_directory)
-    return _VNCORENLP_INSTANCES[key]
+            # py_vncorenlp chdir vào save_dir khi khởi tạo; khôi phục để đường dẫn
+            # tương đối của chương trình gọi (output, config…) không bị hỏng.
+            working_directory = os.getcwd()
+            try:
+                _VNCORENLP_INSTANCES[key] = py_vncorenlp.VnCoreNLP(annotators=["wseg"], save_dir=key)
+            finally:
+                os.chdir(working_directory)
+        return _VNCORENLP_INSTANCES[key]
 
 
 class PhoBERTFactChecker:
@@ -93,7 +97,8 @@ class PhoBERTFactChecker:
 
     @lru_cache(maxsize=2_048)
     def _segment(self, text: str) -> str:
-        return " ".join(self.segmenter.word_segment(text))
+        with _SEGMENTER_LOCK:
+            return " ".join(self.segmenter.word_segment(text))
 
     def predict_logits(self, claim: str, evidence: str) -> list[float]:
         return self.predict_logits_batch(claim, [evidence])[0]

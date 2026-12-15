@@ -390,6 +390,9 @@ class WebRetriever:
             account=key_fingerprint(self.api_key),
         )
         self.last_status = "not_run"
+        # Truy vấn sau lỗi/hết lượt nhưng truy vấn trước đã có kết quả: last_status vẫn theo kết quả đọc trang,
+        # lý do lỗi nằm ở đây để giao diện báo "chỉ tra được một phần".
+        self.last_warning: str | None = None
         # Vết lần search gần nhất (truy vấn, URL provider trả, kết quả tải từng trang) – để phân tích lỗi sau,
         # không chứa key; xem _new_trace().
         self.last_trace: dict[str, object] = self._new_trace()
@@ -519,6 +522,7 @@ class WebRetriever:
         if top_k < 1:
             raise ValueError("top_k phải lớn hơn 0")
         self.last_trace = trace = self._new_trace()
+        self.last_warning = None
         if not self.enabled:
             self.last_status = "disabled"
             return []
@@ -581,6 +585,8 @@ class WebRetriever:
         if provider_failed and not results:
             self.last_status = limit_status or "local_only"
             return []
+        if provider_failed:
+            self.last_warning = limit_status or "local_only"
         return self.read_pages(claim, results, top_k)
 
     def _load_page(self, url: str) -> tuple[str, str] | None:

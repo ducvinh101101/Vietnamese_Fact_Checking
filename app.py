@@ -2,6 +2,7 @@ from datetime import datetime
 from html import escape
 import os
 from pathlib import Path
+import re
 import time
 
 import streamlit as st
@@ -9,7 +10,7 @@ import yaml
 
 from src.env_loader import load_dotenv
 from src.pipeline import FactCheckingPipeline
-from src.review_flag import opposing_passages, stale_conflict_date
+from src.review_flag import opposing_passages, stale_conflict_date, stale_support
 from src.web_retriever import WEB_FAILURE_MESSAGES, WEB_RETRYABLE_STATUSES
 
 
@@ -194,8 +195,8 @@ def web_status(response: dict[str, object]) -> str | None:
 @st.cache_data(show_spinner=False)
 def run_source_cached(claim: str) -> dict[str, object]:
     response = get_source_pipeline().run_json(claim)
-    if web_status(response) in WEB_FAILURE_MESSAGES:
-        raise WebUnavailable(response)
+    if web_status(response) in WEB_FAILURE_MESSAGES or response["retrieval"].get("web_warning"):
+        raise WebUnavailable(response)  # kể cả khi chỉ một phần truy vấn lỗi: hiển thị nhưng không cache
     return response
 
 
@@ -215,9 +216,28 @@ def run_source(claim: str) -> dict[str, object]:
 
 def web_enabled() -> bool:
     try:
-        return bool(load_yaml("source_attribution.yaml")["web"].get("enabled")) and bool(os.environ.get("TAVILY_API_KEY"))
+        config = load_yaml("source_attribution.yaml")
+        return bool(config["web"].get("enabled") and config["web_retrieval"].get("enabled")
+                    and os.environ.get("TAVILY_API_KEY"))
     except (OSError, KeyError):
         return False
+
+
+def model_name(model_path: str) -> str:
+    """"models/rt_v4_augmented/best_model" → "RT-V4"."""
+    match = re.search(r"rt_v(\d+)", model_path)
+    return f"RT-V{match.group(1)}" if match else Path(model_path).parent.name
+
+
+def source_count() -> int:
+    """Số nguồn được duyệt; hai địa chỉ của cùng một báo (qdnd.vn, www.qdnd.vn) tính là một."""
+    allowlist = load_yaml("source_attribution.yaml")["web_retrieval"]["source_policy"]["allowlist"]
+    return len({entry["name"] for entry in allowlist})
+
+
+SOURCE_MODEL = model_name(load_yaml("source_attribution.yaml")["verifier"]["model_path"])
+LEGACY_MODEL = model_name(load_yaml("config.yaml")["verification"]["model_path"])
+SOURCE_COUNT = source_count()
 
 
 # ---------- Thành phần hiển thị ----------
@@ -242,6 +262,12 @@ def format_date(value) -> str:
         return datetime.fromisoformat(str(value).replace("Z", "+00:00")).strftime("%d/%m/%Y")
     except ValueError:
         return escape(str(value))
+
+
+def link_button(label: str, url: object, **options) -> None:
+    """Chỉ tạo nút cho liên kết http(s)."""
+    if str(url or "").lower().startswith(("https://", "http://")):
+        st.link_button(label, str(url), icon=":material/open_in_new:", **options)
 
 
 def section(eyebrow: str, title: str) -> None:
@@ -281,7 +307,7 @@ def probabilities_line(probabilities: dict | None) -> str:
         return ""
     names = {"SUPPORTED": "Xác nhận", "REFUTED": "Mâu thuẫn", "NOT_ENOUGH_INFO": "Chưa đủ"}
     parts = "".join(f"<span>{names.get(k, k)} <b>{v:.2f}</b></span>" for k, v in probabilities.items())
-    return f'<div class="probs" aria-label="Xác suất RT-V4">{parts}</div>'
+    return f'<div class="probs" aria-label="Xác suất của verifier">{parts}</div>'
 
 
 def passage_card(item: dict, key: str) -> None:
@@ -297,9 +323,7 @@ def passage_card(item: dict, key: str) -> None:
         html(probabilities_line(item.get("verifier_probabilities")))
         html(f'<div class="meta">Xuất bản: {format_date(item.get("published_at"))} · '
              f'Truy xuất: {format_date(item.get("retrieved_at")) if item.get("retrieved_at") else "kho cục bộ"}</div>')
-        if item["url"]:
-            st.link_button("Mở bài gốc", str(item["url"]), icon=":material/open_in_new:",
-                           key=f"{key}-{item['passage_id']}")
+        link_button("Mở bài gốc", item["url"], key=f"{key}-{item['passage_id']}")
 
 
 def show_source_result(claim: str, response: dict, seconds: float) -> None:
@@ -310,6 +334,9 @@ def show_source_result(claim: str, response: dict, seconds: float) -> None:
         st.warning(f"**Lần này chưa tra được web – kết quả chỉ dựa trên kho dữ liệu cục bộ**, nên có thể báo "
                    f"“Không tìm thấy nguồn” dù tin có thật. {WEB_FAILURE_MESSAGES[status]}{retry}",
                    icon=":material/wifi_off:")
+    elif warning := response["retrieval"].get("web_warning"):
+        st.warning(f"**Lần này web chỉ tra được một phần**, kết quả có thể thiếu nguồn. "
+                   f"{WEB_FAILURE_MESSAGES.get(warning, '')}", icon=":material/wifi_off:")
     sources = verdict["independent_sources"]
     assessed = response["retrieval"]["assessed"]
     domains = "".join(chip(domain, "accent") for domain in sources)
@@ -319,6 +346,12 @@ def show_source_result(claim: str, response: dict, seconds: float) -> None:
         label, title = "NEEDS_REVIEW", "Cần kiểm tra thêm"
         explanation = ("Chỉ một bài có vẻ khớp với phát biểu, trong khi có đoạn khác mâu thuẫn mạnh hơn. "
                        "Hệ thống chưa đủ chắc để kết luận; hãy đọc cả hai phía bên dưới.")
+    old_support, newest = stale_support(claim, response)
+    if old_support:
+        label, title = "NEEDS_REVIEW", "Cần kiểm tra thêm"
+        when = f"bài mới nhất đăng ngày {newest:%d/%m/%Y}" if newest else "các bài đó không ghi ngày đăng"
+        explanation = (f"Có bài khớp nội dung, nhưng phát biểu nói về thời điểm hiện tại còn {when}. "
+                       "Đó có thể là một sự việc cũ; hãy kiểm tra ngày của bài gốc.")
     if stale := stale_conflict_date(response):
         st.info(f"**Có thể chưa thấy bài mới nhất.** Bài mâu thuẫn mới nhất tìm được đăng ngày {stale:%d/%m/%Y}. "
                 "Nếu sự việc xảy ra sau ngày đó, hãy tìm thêm trước khi kết luận.", icon=":material/schedule:")
@@ -353,9 +386,7 @@ def show_source_result(claim: str, response: dict, seconds: float) -> None:
                                head + " " + chip(f"Liên quan {item['relevance']:.2f}")))
             html(probabilities_line(item.get("verifier_probabilities")))
             html(f'<div class="passage">{escape(str(item["content"]))}</div>')
-            if item["url"]:
-                st.link_button("Mở URL nguồn", str(item["url"]), icon=":material/open_in_new:", type="tertiary",
-                               key=f"url-{index}-{item['passage_id']}")
+            link_button("Mở URL nguồn", item["url"], type="tertiary", key=f"url-{index}-{item['passage_id']}")
             if index < len(assessed) - 1:
                 st.divider()
     with st.expander("Truy vấn đã dùng", icon=":material/search:"):
@@ -386,8 +417,7 @@ def show_legacy_result(claim: str, response: dict, seconds: float) -> None:
                                chip(f"Retrieval {float(item['score']):.2f}", "accent")))
             html(f'<div class="quote">{escape(str(item["content"]))}</div>')
             html(f'<div class="meta">Truy xuất: {format_date(item.get("retrieved_at"))}</div>')
-            if item["url"]:
-                st.link_button("Mở nguồn", str(item["url"]), icon=":material/open_in_new:", key=f"lcite-{index}")
+            link_button("Mở nguồn", item["url"], key=f"lcite-{index}")
 
     section("Nhánh retrieval", "Các passage đã tìm thấy")
     with st.expander(f"Nhánh retrieval: {retrieval['retrieved_count']} passage đã tìm thấy", icon=":material/manage_search:"):
@@ -398,9 +428,7 @@ def show_legacy_result(claim: str, response: dict, seconds: float) -> None:
                                marker + " " + chip(f"Score {float(item['score']):.2f}")))
             html(f'<div class="passage">{escape(str(item["content"]))}</div>')
             html(f'<div class="meta">{escape(str(item.get("source_type") or ""))} · xuất bản: {format_date(item.get("published_at"))}</div>')
-            if item["url"]:
-                st.link_button("Mở URL nguồn", str(item["url"]), icon=":material/open_in_new:", type="tertiary",
-                               key=f"lurl-{index}")
+            link_button("Mở URL nguồn", item["url"], type="tertiary", key=f"lurl-{index}")
             if index < len(retrieval["evidence"]) - 1:
                 st.divider()
 
@@ -428,11 +456,11 @@ with st.sidebar:
   <span class="meta" style="margin:0">Không có đoạn nào đủ liên quan và được xác nhận. Không có nghĩa là chắc chắn sai.</span>
 </div>""")
     st.markdown("### Nguồn tra cứu")
-    st.caption("Kho ViFactCheck (1.041 bài báo) và, khi có `TAVILY_API_KEY`, web giới hạn trong 25 tên miền: "
-               "cơ quan nhà nước, TTXVN, báo chí chính thống, tingia.gov.vn.")
+    st.caption("Kho ViFactCheck (1.041 bài báo) và, khi có `TAVILY_API_KEY`, web giới hạn trong "
+               f"{SOURCE_COUNT} nguồn: cơ quan nhà nước, TTXVN, báo chí chính thống, tingia.gov.vn.")
     st.markdown("### Mô hình")
-    st.caption("PhoBERT RT-V4 (xác nhận / mâu thuẫn / chưa đủ) và VnCoreNLP tách từ. "
-               "Chế độ cũ dùng RT-V2 với nhãn SUPPORTED / REFUTED / NEI.")
+    st.caption(f"PhoBERT {SOURCE_MODEL} (xác nhận / mâu thuẫn / chưa đủ) và VnCoreNLP tách từ. "
+               f"Chế độ cũ dùng {LEGACY_MODEL} với nhãn SUPPORTED / REFUTED / NEI.")
 
 html("""
 <header class="masthead">
@@ -444,12 +472,12 @@ html("""
 
 mode = st.segmented_control("Chế độ", [SOURCE_MODE, LEGACY_MODE], default=SOURCE_MODE, required=True,
                             label_visibility="collapsed", key="mode")
-status_chips = (chip("Web: 25 nguồn chính thống", "found", True) if web_enabled()
+status_chips = (chip(f"Web: {SOURCE_COUNT} nguồn chính thống", "found", True) if web_enabled()
                 else chip("Chỉ kho cục bộ (chưa có TAVILY_API_KEY)", "muted", True))
 if mode == SOURCE_MODE:
-    html(f'<div class="chips">{status_chips}{chip("Verifier: PhoBERT RT-V4")}</div>')
+    html(f'<div class="chips">{status_chips}{chip(f"Verifier: PhoBERT {SOURCE_MODEL}")}</div>')
 else:
-    html(f'<div class="chips">{chip("Kho cục bộ · BM25 top-3")}{chip("Verifier: PhoBERT RT-V2")}</div>')
+    html(f'<div class="chips">{chip("Kho cục bộ · BM25 top-3")}{chip(f"Verifier: PhoBERT {LEGACY_MODEL}")}</div>')
 
 # Liên kết chia sẻ được: ?q=<phát biểu> tự điền và tự kiểm tra một lần mỗi phiên.
 auto_run = False

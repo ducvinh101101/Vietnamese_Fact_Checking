@@ -19,6 +19,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 from math import isfinite
 import re
+from threading import RLock
 from typing import Protocol, Sequence
 from urllib.parse import urlparse
 
@@ -160,6 +161,8 @@ class SourceAttributionResult:
     # Trạng thái tra web: None = pipeline không có web; "ok"/"no_eligible_passages" = đã tra được;
     # giá trị khác (xem web_retriever.WEB_FAILURE_MESSAGES) = web lỗi, kết quả chỉ dựa trên kho cục bộ.
     web_status: str | None = None
+    # Lý do một phần truy vấn web lỗi dù phần còn lại vẫn có kết quả (khóa của WEB_FAILURE_MESSAGES); None = không lỗi.
+    web_warning: str | None = None
 
     @property
     def independent_domains(self) -> list[str]:
@@ -201,6 +204,9 @@ class SourceAttributionPipeline:
     ) -> None:
         if candidate_k < 1 or assess_k < 1 or max_citations < 1:
             raise ValueError("candidate_k, assess_k, max_citations phải lớn hơn 0")
+        # Retriever giữ trạng thái của lần tra gần nhất (last_status, last_documents…) trong khi Streamlit dùng chung
+        # một pipeline cho mọi phiên → mỗi lúc chỉ xử lý một phát biểu.
+        self._lock = RLock()
         self.retriever = retriever
         self.scorer = scorer or LexicalSourceScorer()
         self.verifier = verifier
@@ -288,6 +294,10 @@ class SourceAttributionPipeline:
         return "supports" if relevance >= t.lexical_support else "related"
 
     def run(self, claim: str) -> SourceAttributionResult:
+        with self._lock:
+            return self._run(claim)
+
+    def _run(self, claim: str) -> SourceAttributionResult:
         text = normalize_text(claim)
         if not text:
             raise ValueError("Phát biểu không được để trống")
@@ -317,7 +327,7 @@ class SourceAttributionPipeline:
                 (item, check_facets(text, item.evidence.content)) for item in reranked)
         ])
         result = self._decide(text, assessed, queries, len(candidates))
-        return replace(result, web_status=self._web_status())
+        return replace(result, web_status=self._web_status(), web_warning=self._web_warning())
 
     def _with_article_digests(self, claim: str, candidates: list[RetrievedEvidence],
                               reranked: list[RetrievedEvidence]) -> list[RetrievedEvidence]:
@@ -371,6 +381,10 @@ class SourceAttributionPipeline:
         if any(error.startswith(f"{type(web[0]).__name__}:") for error in errors):
             return "error"  # ngoại lệ ngoài dự kiến đã bị FusedRetriever nuốt
         return str(getattr(web[0], "last_status", "error"))
+
+    def _web_warning(self) -> str | None:
+        retrievers = getattr(self.retriever, "retrievers", [self.retriever])
+        return next((getattr(r, "last_warning", None) for r in retrievers if is_web_retriever(r)), None)
 
     def _decide(self, claim: str, assessed: list[PassageAssessment], queries: list[str], retrieved: int) -> SourceAttributionResult:
         supports = [a for a in assessed if a.status == "supports"]
@@ -458,6 +472,7 @@ def build_source_output(result: SourceAttributionResult) -> dict[str, object]:
         "retrieval": {
             "retrieved_count": result.retrieved_count,
             "web_status": result.web_status,
+            "web_warning": result.web_warning,
             "assessed": [_assessment_record(a) for a in result.assessed],
         },
         "citations": [_assessment_record(a) for a in result.citations],

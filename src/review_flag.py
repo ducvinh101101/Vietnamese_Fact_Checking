@@ -8,6 +8,11 @@ một đoạn xác nhận 0,60, sáu đoạn mâu thuẫn tới 0,80.
 from __future__ import annotations
 
 from datetime import date, timedelta
+import re
+
+# Mốc tương đối trong phát biểu → bài xác nhận được phép cũ tối đa bao nhiêu ngày. Chỉ dùng để hiển thị cảnh báo.
+_DAY_WORDS = re.compile(r"(?<!\w)(?:hôm nay|hôm qua|(?:sáng|trưa|chiều|tối|đêm) (?:nay|qua))(?!\w)", re.IGNORECASE)
+_RECENT_WORDS = re.compile(r"(?<!\w)(?:hiện nay|hiện tại|tuần (?:này|qua)|tháng này|mới đây|vừa qua)(?!\w)", re.IGNORECASE)
 
 
 def _strength(item: dict, label: str) -> float:
@@ -25,6 +30,31 @@ def opposing_passages(response: dict) -> list[dict]:
     best = max(_strength(a, "SUPPORTED") for a in supports)
     stronger = [a for a in assessed if a["status"] == "conflicts" and _strength(a, "REFUTED") > best]
     return sorted(stronger, key=lambda a: -_strength(a, "REFUTED"))
+
+
+def _published(item: dict) -> date | None:
+    try:
+        return date.fromisoformat(str(item.get("published_at") or "")[:10])
+    except ValueError:
+        return None
+
+
+def stale_support(claim: str, response: dict, today: date | None = None) -> tuple[bool, date | None]:
+    """Phát biểu có mốc "hôm nay"/"hiện nay" mà mọi bài xác nhận đều cũ hoặc không rõ ngày.
+
+    Trả (có cần cảnh báo, ngày của bài xác nhận mới nhất – None nếu không bài nào ghi ngày). Ngưỡng: 2 ngày với
+    "hôm nay/chiều nay…", 31 ngày với "hiện nay/tháng này…". Nhãn gốc không đổi.
+    """
+    if response["verdict"]["label"] != "SOURCE_FOUND":
+        return False, None
+    max_age = 2 if _DAY_WORDS.search(claim) else 31 if _RECENT_WORDS.search(claim) else None
+    if max_age is None:
+        return False, None
+    dates = [d for a in response["retrieval"]["assessed"] if a["status"] == "supports" and (d := _published(a))]
+    newest = max(dates, default=None)
+    if newest and (today or date.today()) - newest <= timedelta(days=max_age):
+        return False, None
+    return True, newest
 
 
 def stale_conflict_date(response: dict, today: date | None = None, max_age_days: int = 2) -> date | None:

@@ -1,5 +1,7 @@
 # Backlog chung
 
+> Bảng này dừng ở tháng 9–10/2026. Trạng thái mới của nhánh kiểm tra nguồn: [GHI_CHU_LOI_VA_CAI_TIEN.md](GHI_CHU_LOI_VA_CAI_TIEN.md).
+
 | ID | Việc cần làm | Người phụ trách | Trạng thái | Điều kiện hoàn thành |
 |---|---|---|---|---|
 | D1 | Tải và audit ViFactCheck | Vinh | Hoàn thành | 7.232 mẫu; không thiếu trường bắt buộc; có audit và split theo URL |

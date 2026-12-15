@@ -266,6 +266,25 @@ trên 35 claim), trang lỗi 18 → 3, 70/70 nhãn giữ nguyên (94,3%, báo nh
 * "Có thể chưa thấy bài mới nhất": nhãn SOURCE_CONFLICT mà bài mâu thuẫn mới nhất đã quá 2 ngày.
 * Bài web nay có ngày đăng (metadata trafilatura): 15/17 bài có ngày trong URL khớp, 2 bài lệch 1 ngày.
 
+## 1k. Rà soát mã trước demo (16/12)
+
+| Lỗi | Cách sửa |
+|---|---|
+| "1.5 lần", "10-12 triệu", "tỉ số 2-1" bị đọc thành ngày, mất con số | `vi_text._number_context`: loại dạng `.`/`-` không có năm khi đứng sau từ chỉ tỉ số hoặc trước đơn vị; "sáng 21-11", "(21.11)", "2/9" vẫn là ngày |
+| Bài cũ vẫn "xác nhận" phát biểu có "hôm nay", "hiện nay" | Giao diện hiện "Cần kiểm tra thêm" khi mọi bài xác nhận cũ hơn 2 ngày ("hôm nay") hoặc 31 ngày ("hiện nay"), hay không ghi ngày. Nhãn gốc không đổi |
+| Truy vấn web thứ hai lỗi/hết lượt mà không báo | Thêm `retrieval.web_warning`; giao diện cảnh báo và không cache kết quả đó |
+| Nhiều phiên Streamlit dùng chung trạng thái | Khóa trong `SourceAttributionPipeline.run` và quanh VnCoreNLP: các phát biểu được xử lý lần lượt |
+| `RuleBasedFactChecker` trả NEI kèm citation; nhãn model và số nguồn viết cứng; `pytest.exe` không tìm thấy `src` | Đã sửa; thêm `pytest.ini` |
+
+Phát lại bản ghi web (0 credit), trước và sau khi sửa: 70 phát biểu dev và 300 phát biểu thực tế không đổi nhãn nào
+(94,3% và 85,7%). Trong kho ViFactCheck có 76 chỗ bị đọc nhầm thành ngày, và 2/1.080 phát biểu dev bị ảnh hưởng;
+chưa chạy lại phép đo 1.252 claim.
+
+**Phiếu `PHIEU_HAI_NGUOI_GAN_NHAN_V1.xlsx`:** bản trong repo do công cụ AI điền, không phải hai người gán nhãn độc lập.
+Không dùng để tính Kappa hay báo cáo độ đồng thuận giữa người.
+
+**Chưa sửa:** nhánh này và `dev` là hai hệ thống tách riêng (neo thời gian, Gradio và `final_*_test.json` chỉ có ở `dev`).
+
 ## 2. Lỗi còn mở – recall tin thật thấp (~29%)
 
 112 tin thật bị trượt (lần chạy web thật lần 2), phân theo tầng chặn của đoạn tốt nhất:

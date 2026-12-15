@@ -435,3 +435,15 @@ def test_provider_retry_counts_every_request(tmp_path, monkeypatch):
     web.search("Một phát biểu bất kỳ để tra cứu")
     assert len(calls) == 2 and web.last_status == "no_eligible_passages"
     assert sum(a["requests"] for a in json.loads(web.ledger.path.read_text(encoding="utf-8"))["accounts"].values()) == 2
+
+
+def test_limit_on_second_query_keeps_results_but_warns(tmp_path):
+    configured = config(tmp_path)
+    configured["limits"]["requests_per_minute"] = 1
+    configured["limits"]["requests_per_claim"] = 2
+    html = "<html><body><p>" + "Giá xăng RON 95 giảm 500 đồng mỗi lít từ chiều nay theo liên Bộ. " * 3 + "</p></body></html>"
+    retriever = WebRetriever(
+        configured, api_key="key", provider_request=lambda *_: {"results": [{"url": "https://vnexpress.net/a"}]},
+        page_fetcher=lambda url, timeout: (url, html), robots_fetcher=lambda *_: "User-agent: *\nAllow: /")
+    assert retriever.search("Bộ Công Thương công bố giá xăng RON 95 giảm 500 đồng mỗi lít từ chiều nay")
+    assert retriever.last_status == "ok" and retriever.last_warning == "rate_limited"

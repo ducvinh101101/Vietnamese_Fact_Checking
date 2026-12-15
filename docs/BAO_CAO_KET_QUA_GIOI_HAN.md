@@ -1,5 +1,7 @@
 # Báo cáo kết quả, ablation và giới hạn khoa học (W6-02)
 
+> Bản ngày 29/09/2026, giữ làm lịch sử. Kết quả cuối nằm trong `Bao_Cao_XLNNTN_Nhom2_N05_chinh_sua.docx` (Chương 5); kết quả nhánh kiểm tra nguồn ở [GHI_CHU_LOI_VA_CAI_TIEN.md](GHI_CHU_LOI_VA_CAI_TIEN.md).
+
 Ngày: 2026-09-29. Phạm vi: tổng hợp toàn bộ thí nghiệm đã chạy, các quyết định thiết kế có căn cứ số liệu, phân tích lỗi và giới hạn. Đây là bản báo cáo phương pháp/kết quả cho phần của Vinh; phần retrieval/UI/release do Quang bổ sung.
 
 Nguyên tắc xuyên suốt: **mọi con số được ghi kèm điều kiện đo**. Không trộn metric khác giao thức, không trình bày số dev như accuracy thực tế, không coi proxy URL-level là bằng chứng passage đủ entail.

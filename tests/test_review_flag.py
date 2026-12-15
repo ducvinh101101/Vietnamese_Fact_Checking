@@ -1,6 +1,6 @@
 from datetime import date
 
-from src.review_flag import opposing_passages, stale_conflict_date
+from src.review_flag import opposing_passages, stale_conflict_date, stale_support
 
 
 def passage(status, relevance, supported, refuted, url="https://a.vn/1"):
@@ -39,3 +39,16 @@ def test_stale_conflict_uses_newest_conflicting_article():
     assert stale_conflict_date(response("SOURCE_CONFLICT", old, dict(STRONG, published_at="2026-12-14")), today) is None
     assert stale_conflict_date(response("SOURCE_CONFLICT", dict(STRONG, published_at=None)), today) is None
     assert stale_conflict_date(response("SOURCE_FOUND", old), today) is None
+
+
+def test_stale_support_only_for_relative_time_claims():
+    today = date(2026, 12, 16)
+    old = dict(WEAK, published_at="2023-03-01")
+    undated = dict(WEAK, published_at=None)
+    fresh = dict(WEAK, published_at="2026-12-15")
+    assert stale_support("Giá xăng giảm từ chiều nay", response("SOURCE_FOUND", old), today) == (True, date(2023, 3, 1))
+    assert stale_support("Giá xăng giảm hôm nay", response("SOURCE_FOUND", undated), today) == (True, None)
+    assert stale_support("Giá xăng giảm hôm nay", response("SOURCE_FOUND", old, fresh), today) == (False, None)
+    assert stale_support("Ông A hiện nay là chủ tịch", response("SOURCE_FOUND", dict(WEAK, published_at="2026-12-01")), today) == (False, None)
+    assert stale_support("Từ 1/7/2025 còn 34 tỉnh", response("SOURCE_FOUND", old), today) == (False, None)
+    assert stale_support("Giá xăng giảm hôm nay", response("SOURCE_CONFLICT", old), today) == (False, None)

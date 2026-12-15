@@ -23,9 +23,9 @@ Config hiện tại (`configs/config.yaml`) dùng corpus `data/evidence/vifactch
 
 Đề tài chuyển từ phán **thật/giả** sang **kiểm tra phát biểu có nguồn ngoài thực tế hay không**
 (`SOURCE_FOUND` / `SOURCE_CONFLICT` / `NO_SOURCE`). Pipeline RT-V2 cũ giữ nguyên; pipeline mới tái sử dụng
-RT-V2 và VnCoreNLP, thêm retrieval mở (web allowlist 25 nguồn), reranker và kiểm tra khớp số/ngày/tên riêng.
+RT-V2 và VnCoreNLP, thêm retrieval mở (web allowlist 23 nguồn, 26 tên miền), reranker và kiểm tra khớp số/ngày/tên riêng.
 Trên dev (1.252 claim, 5 nhóm): độ chính xác trung bình 70,5% (pipeline cũ) → 83,1%, báo nhầm "có nguồn"
-19,5% → 5,8%, với verifier RT-V3 train lại trên cửa sổ câu và cửa sổ cắt trên toàn bài (ngưỡng dò trên dev, chưa chạy test). Điền `TAVILY_API_KEY` vào `.env` để bật tìm kiếm web.
+19,5% → 5,8% với verifier RT-V3 train lại trên cửa sổ câu. Cấu hình đang chạy dùng **RT-V4**: 84,3%, báo nhầm 5,1% (ngưỡng dò trên dev). Điền `TAVILY_API_KEY` vào `.env` để bật tìm kiếm web.
 Chi tiết, cách train reranker/bi-encoder và giới hạn: [docs/SOURCE_ATTRIBUTION.md](docs/SOURCE_ATTRIBUTION.md).
 
 ## Kết quả chính (dev/test, dữ liệu ViFactCheck)
@@ -72,7 +72,7 @@ Kế hoạch triển khai hiện hành nằm trong [workbook phân công Vinh–
 
 ## Web retrieval và rerank
 
-Web retriever qua allowlist (`src/web_retriever.py`), corpus v2 có metadata nguồn/thời gian, và rerank theo nguồn/authority (`src/reranked_retriever.py`, W3-08) **đã được hiện thực và test riêng**. Pipeline chạy mặc định vẫn dùng kho cục bộ + rerank; bước **hợp nhất local + web (fusion) chưa triển khai**, nên tầng hybrid end-to-end chưa đo được. Xem [kế hoạch web retrieval](docs/WEB_RETRIEVAL_PLAN.md).
+Web retriever qua allowlist (`src/web_retriever.py`), corpus v2 có metadata nguồn/thời gian, và rerank theo nguồn/authority (`src/reranked_retriever.py`, W3-08) **đã được hiện thực và test riêng**. Chế độ **Kiểm tra nguồn** (mặc định của `app.py`) đã hợp nhất kho cục bộ và web bằng `FusedRetriever` (`src/hybrid_retriever.py`) khi có `TAVILY_API_KEY`; chế độ RT-V2 cũ chỉ dùng kho cục bộ. Xem [kế hoạch web retrieval](docs/WEB_RETRIEVAL_PLAN.md).
 
 ## Kế hoạch phạm vi đầy đủ
 

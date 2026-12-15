@@ -156,3 +156,20 @@ def test_conflict_from_old_articles_warns_about_missing_news(monkeypatch):
     at, _text = show_response(monkeypatch, fixed_response("SOURCE_CONFLICT", [
         fixed_passage("cu", "conflicts", 0.8, 0.0, 0.98)]))
     assert any("02/01/2026" in info.value for info in at.info)
+
+
+def test_old_source_for_today_claim_shows_needs_review(monkeypatch):
+    at, _text = show_response(monkeypatch, fixed_response("SOURCE_FOUND", [
+        fixed_passage("cu", "supports", 0.95, 0.95, 0.0, "2023-03-01")]))
+    check(at, "Bộ Giáo dục công bố lịch thi ngay trong hôm nay")
+    text = " ".join(block.value for block in at.markdown)
+    assert "Cần kiểm tra thêm" in text and "01/03/2023" in text
+
+
+def test_partial_web_failure_warns_and_is_not_cached(monkeypatch):
+    at, web = start_app(monkeypatch, ["ok"])
+    web.last_warning = "rate_limited"
+    check(at, "Giá xăng RON 95 giảm 500 đồng mỗi lít")
+    assert web.calls == 1 and any("chỉ tra được một phần" in item.value for item in at.warning)
+    check(at, "Giá xăng RON 95 giảm 500 đồng mỗi lít")
+    assert web.calls == 2

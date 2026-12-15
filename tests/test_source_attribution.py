@@ -308,3 +308,31 @@ def test_web_thresholds_apply_only_to_web_evidence():
                                       thresholds=local_t, web_thresholds=web_t)
     assert p_local.run("Giá xăng RON 95 giảm 500 đồng mỗi lít").label == "NO_SOURCE"
     assert p_web.run("Giá xăng RON 95 giảm 500 đồng mỗi lít").label == "SOURCE_FOUND"
+
+
+def test_decimals_ranges_and_scores_are_not_dates():
+    from src.vi_text import extract_dates, extract_numbers, surface_numbers_dates
+
+    for text, numbers in (("Lượng khách tăng 1.5 lần", {"1.5"}), ("Có 1.5 triệu người", {"1500000"}),
+                          ("Đội chủ nhà thắng với tỉ số 2-1", {"2", "1"}), ("Đội khách dẫn trước 3-1", {"3", "1"}),
+                          ("Dự án kéo dài 2-3 năm", {"2", "3"}), ("Lãi suất 7.5 phần trăm", {"7.5"})):
+        assert extract_dates(text) == set(), text
+        assert extract_numbers(text) == numbers, text
+    assert "1.5 triệu" in surface_numbers_dates("Có 1.5 triệu người")
+    for text, date in (("Sáng 21.11 tại Hà Nội", "21/11"), ("Áp dụng từ 1-7", "01/07"), ("Nghỉ lễ 2/9", "02/09"),
+                       ("Ngày 1.5 triệu người xuống phố", "01/05"), ("Từ 1-7 năm 2026 áp dụng", "01/07"),
+                       ("Từ 1-7 năm nay", "01/07"), ("Sự việc xảy ra (21-11)", "21/11")):
+        assert date in extract_dates(text), text
+
+
+def test_web_warning_reaches_output():
+    class WebRetriever:
+        last_status, last_warning = "ok", "rate_limited"
+
+        def search(self, claim, top_k=3):
+            return []
+
+    fused = FusedRetriever([HybridSourceRetriever(CORPUS, window=1), WebRetriever()])
+    source = SourceAttributionPipeline(fused, LexicalSourceScorer(), None, AttributionThresholds(relevance=0.4))
+    retrieval = source.run_json("Giá xăng RON 95 giảm 500 đồng mỗi lít")["retrieval"]
+    assert retrieval["web_status"] == "ok" and retrieval["web_warning"] == "rate_limited"

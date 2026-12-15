@@ -22,7 +22,7 @@ và chi tiết khớp / lệch / không được nhắc tới cho từng đoạn
 | Thành phần | Vai trò trong pipeline mới |
 |---|---|
 | PhoBERT **RT-V2** (đã train) | Điểm khởi tạo cho RT-V3 và RR-V2; vẫn là verifier của pipeline cũ. |
-| PhoBERT **RT-V3** (train mới, §5.3) | RT-V2 fine-tune tiếp trên cửa sổ câu. **Verifier mặc định** (SUPPORTED→xác nhận, REFUTED→mâu thuẫn, NEI→không đủ) **và reranker mặc định** (P(SUP)+P(REF), trộn 0,5 điểm lexical). |
+| PhoBERT **RT-V3** (train mới, §5.3) | RT-V2 fine-tune tiếp trên cửa sổ câu. Điểm khởi tạo của **RT-V4, verifier mặc định hiện nay** (`models/rt_v4_augmented`, [ghi chú](GHI_CHU_LOI_VA_CAI_TIEN.md) mục 1b) (SUPPORTED→xác nhận, REFUTED→mâu thuẫn, NEI→không đủ) **và reranker mặc định** (P(SUP)+P(REF), trộn 0,5 điểm lexical). |
 | **VnCoreNLP** | Tách từ cho PhoBERT (verifier, reranker, bi-encoder). Một instance dùng chung mỗi tiến trình (`shared_vncorenlp`). |
 | Claim decomposition, content-risk, E1 | Giữ nguyên. |
 | PhoBERT **RR-V2** (train mới, §5.3) | Cross-encoder liên quan/không liên quan, khởi tạo từ RT-V2. Tùy chọn (xếp hạng tốt hơn, nhận NEI kém hơn). |
@@ -35,11 +35,11 @@ claim
  → vi_text: chuẩn hóa, tách câu, rút số / ngày / tên riêng
  → query_generation: claim gốc + truy vấn từ khóa/thực thể
  → HybridSourceRetriever (kho cục bộ): cửa sổ 3 câu cắt trên TOÀN BÀI, BM25 bỏ stopword + bigram âm tiết, (+dense), RRF
-   WebRetriever (Tavily, allowlist 25 tên miền, 2 truy vấn, đọc ≤6 trang, chọn đoạn theo độ liên quan)
+   WebRetriever (Tavily, allowlist 23 nguồn / 26 tên miền, 2 truy vấn, đọc ≤10 trang, chọn đoạn theo độ liên quan)
    FusedRetriever: gộp local + web bằng RRF (web lỗi → chỉ dùng local)
- → reranker: lexical | RT-V3 relevance + lexical (mặc định) | RR-V2 tự train | cross-encoder ngoài
+ → reranker: lexical | RT-V4 relevance + lexical (mặc định) | RR-V2 tự train | cross-encoder ngoài
  → ngưỡng liên quan tuyệt đối  ⟶ nếu không đoạn nào qua: NO_SOURCE
- → RT-V3 verifier + kiểm tra số/ngày/tên riêng (check_facets)
+ → RT-V4 verifier + kiểm tra số/ngày/tên riêng (check_facets)
  → SOURCE_FOUND / SOURCE_CONFLICT / NO_SOURCE + citation
 ```
 
@@ -65,7 +65,7 @@ claim
    Nay có điểm liên quan tuyệt đối [0,1] và ngưỡng chọn trên dev.
 4. **Tokenizer BM25** không bỏ stopword, không có từ ghép. Nay bỏ stopword (giữ từ phủ định) và thêm
    bigram âm tiết (xấp xỉ tách từ, không cần Java).
-5. **Allowlist chỉ 3 tên miền** → 25 tên miền theo tầng (nhà nước, TTXVN, báo chí chính thống, tingia.gov.vn).
+5. **Allowlist chỉ 3 tên miền** → 26 tên miền (23 nguồn) theo tầng (nhà nước, TTXVN, báo chí chính thống, tingia.gov.vn).
 6. **VnCoreNLP khởi tạo hai lần** trong một tiến trình làm lỗi JVM → dùng instance chung.
 7. **Cửa sổ câu không vượt ranh giới passage** (lỗi xử lý dữ liệu, xem §5.3): kho chia sẵn passage ≤700 ký tự;
    Evidence nhiều câu nằm vắt qua hai passage không bao giờ vào trọn một cửa sổ. Nay `window_scope: document`
