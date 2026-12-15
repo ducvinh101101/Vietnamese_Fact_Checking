@@ -11,6 +11,7 @@ from concurrent.futures import Future, ThreadPoolExecutor
 from contextlib import contextmanager
 from datetime import datetime, timezone
 import gzip
+from io import BytesIO
 from hashlib import sha256
 from html.parser import HTMLParser
 from http.client import HTTPException
@@ -35,6 +36,9 @@ from src.schemas import Evidence, RetrievedEvidence
 
 SOURCE_TYPES = {"government": "government", "international": "international_org", "press": "news", "fact_check": "fact_check"}
 AUTHORITY = {"government": 0.95, "international": 0.95, "fact_check": 0.9, "press": 0.7}
+
+
+MAX_FEED_BYTES = 8_000_000
 
 
 class WebRetrievalError(RuntimeError):
@@ -252,6 +256,17 @@ def published_date(html: str) -> str | None:
     return (metadata.date or None) if metadata else None
 
 
+def lead_paragraph(html: str) -> str:
+    """Sapo của bài theo thẻ mô tả của chính trang gốc (bước tách thân bài thường bỏ mất đoạn này)."""
+    try:
+        from trafilatura import extract_metadata
+
+        metadata = extract_metadata(html)
+    except Exception:
+        return ""
+    return re.sub(r"\s+", " ", (metadata.description or "") if metadata else "").strip()
+
+
 def extract_passages(html: str, minimum_chars: int, maximum_chars: int, max_passages: int,
                      query: str | None = None, main_content: bool = False) -> tuple[str, list[str]]:
     """Cắt trang thành passage và trả tối đa ``max_passages`` passage.
@@ -399,6 +414,39 @@ class WebRetriever:
         # robots.txt theo host, chỉ lưu khi tải THÀNH CÔNG (lỗi tạm thời được thử lại lần sau).
         self._robots_cache: dict[str, str] = {}
         self.last_documents: dict[str, list[str]] = {}
+
+        feeds = config.get("news_feeds") or {}
+        self.news_feeds = None
+        if feeds.get("enabled"):  # type: ignore[union-attr]
+            from src.news_feeds import NewsFeeds
+
+            self.news_feeds = NewsFeeds(feeds, self._fetch_feed)  # type: ignore[arg-type]
+
+    def _fetch_feed(self, url: str) -> bytes:
+        """Tải một RSS: cùng allowlist, robots.txt và kiểm tra DNS như trang báo; không theo chuyển hướng."""
+        timeout = min(8.0, float(self.limits["timeout_seconds"]))  # type: ignore[index]
+        if not allowed_url(url, set(self.allowed_sources)) or not self._robots_allow(url, timeout):
+            raise WebRetrievalError("RSS ngoài allowlist hoặc bị robots.txt chặn")
+        assert_public_dns(urlsplit(url).hostname or "")
+        request = Request(url, headers={"User-Agent": "VietnameseFactChecking/1.0", "Accept-Encoding": "gzip"})
+        try:
+            with _opener().open(request, timeout=timeout) as response:
+                raw = response.read(MAX_FEED_BYTES + 1)
+            if raw[:2] == b"\x1f\x8b":
+                with gzip.GzipFile(fileobj=BytesIO(raw)) as packed:
+                    raw = packed.read(MAX_FEED_BYTES + 1)
+        except (HTTPError, URLError, OSError, HTTPException, EOFError) as error:
+            raise WebRetrievalError("Không tải được RSS") from error
+        if len(raw) > MAX_FEED_BYTES:
+            raise WebRetrievalError("RSS vượt giới hạn kích thước")
+        return raw
+
+    def _fresh_results(self, claim: str) -> list[dict[str, object]]:
+        """Bài mới khớp claim lấy từ RSS, cùng dạng với kết quả của provider."""
+        if self.news_feeds is None:
+            return []
+        return [{"url": item.url, "title": item.title, "published": item.published.isoformat(), "from_feed": True}
+                for item in self.news_feeds.search(claim)]
 
     def article_passages(self, document_id: str) -> list[str]:
         """Mọi đoạn của bài (lần search gần nhất), theo thứ tự trong trang."""
@@ -582,6 +630,10 @@ class WebRetriever:
             batches.append(batch)
         # Xen kẽ kết quả các truy vấn để trang của truy vấn từ khóa cũng được đọc.
         results = [batch[i] for i in range(max((len(b) for b in batches), default=0)) for batch in batches if i < len(batch)]
+        # Bài mới (RSS) đọc trước, rồi mới tới kết quả tìm kiếm. Vẫn có ích khi provider lỗi/hết lượt.
+        fresh = self._fresh_results(claim)
+        trace["feed_results"] = [{"url": item["url"], "title": item["title"], "published": item["published"]} for item in fresh]
+        results = [*fresh, *results]
         if provider_failed and not results:
             self.last_status = limit_status or "local_only"
             return []
@@ -617,11 +669,16 @@ class WebRetriever:
         list(pool.map(warm, hosts.values()))
         return {url: pool.submit(self._load_page, url) for url in urls}
 
+    def _page_limit(self, results: list[object]) -> int:
+        """Bài từ RSS được đọc THÊM, không chiếm chỗ của kết quả tìm kiếm."""
+        fresh = sum(1 for item in results if isinstance(item, dict) and item.get("from_feed"))
+        return int(self.extraction.get("max_pages", len(results) or 1)) + fresh  # type: ignore[union-attr]
+
     def read_pages(self, claim: str, results: list[object], top_k: int) -> list[RetrievedEvidence]:
         workers = int(self.extraction.get("fetch_workers", 1))  # type: ignore[union-attr]
         if workers <= 1:
             return self._read_pages(claim, results, top_k, {})
-        max_pages = int(self.extraction.get("max_pages", len(results) or 1))  # type: ignore[union-attr]
+        max_pages = self._page_limit(results)
         with ThreadPoolExecutor(max_workers=workers) as pool:
             return self._read_pages(claim, results, top_k, self._prefetch(pool, results, max_pages))
 
@@ -636,7 +693,7 @@ class WebRetriever:
         self.last_documents = {}
         # Lấy passage từ NHIỀU trang (trước đây dừng ngay sau trang đầu vì
         # top_k = số passage/trang), rồi xếp hạng toàn cục theo độ liên quan.
-        max_pages = int(self.extraction.get("max_pages", len(results) or 1))  # type: ignore[union-attr]
+        max_pages = self._page_limit(results)
         main_content = str(self.extraction.get("main_content_extractor", "")) == "trafilatura"  # type: ignore[union-attr]
         pages_used = 0
         pages_failed = 0  # trang tải lỗi (timeout, robots, redirect) – khác với trang tải được nhưng không có đoạn
@@ -684,6 +741,12 @@ class WebRetriever:
                 pages_failed += 1
                 page.update(outcome="fetch_failed", error=self._error_text(error))
                 continue
+            if result.get("from_feed"):
+                lead = lead_paragraph(html)[: int(self.extraction["maximum_passage_chars"])]  # type: ignore[index]
+                if len(lead) >= int(self.extraction["minimum_passage_chars"]):  # type: ignore[index]
+                    known = lead.casefold()
+                    passages = [lead, *[p for p in passages if p.casefold() != known]]
+                    article = [lead, *[p for p in article if p.casefold() != known]]
             page["final_url"] = final_url
             if not passages:
                 page["outcome"] = "no_passages"

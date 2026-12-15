@@ -285,6 +285,38 @@ Không dùng để tính Kappa hay báo cáo độ đồng thuận giữa ngư�
 
 **Chưa sửa:** nhánh này và `dev` là hai hệ thống tách riêng (neo thời gian, Gradio và `final_*_test.json` chỉ có ở `dev`).
 
+## 1l. Tin mới từ RSS (16/12)
+
+Tavily có thể chưa lập chỉ mục bài vừa đăng. `src/news_feeds.py` đọc 93 RSS của các báo trong allowlist (0 credit, ~5 giây
+lần đầu, sau đó 10 phút tải lại một lần ở luồng nền): 6.100 bài trong 14 ngày. Tối đa 4 bài khớp claim được đọc **trước** kết
+quả Tavily, đọc thêm chứ không chiếm chỗ. RSS chỉ để tìm đường dẫn; bằng chứng vẫn lấy từ trang gốc. Riêng bài từ RSS được
+thêm sapo (thẻ mô tả của trang). Tắt: `web_retrieval.news_feeds.enabled: false`.
+
+Đo 16/12, **chỉ RSS + kho cục bộ, không gọi Tavily**. Claim do AI viết lại từ bài lấy ngẫu nhiên trong chính các RSS này (nên là
+trường hợp thuận lợi), nhãn chốt trước khi chạy, chưa có người kiểm tra:
+
+| Bộ | Đúng | Tin thật được xác nhận | Tin sai bị xác nhận |
+|---|---:|---:|---:|
+| 1 (30 claim, đã dùng để phát hiện thiếu sapo) | 24/30 | 12/16 | 1/14 |
+| 2 (30 claim, chưa xem trước), không sapo | 22/30 | 11/16 | 2/14 |
+| 2, có sapo | 25/30 | 13/16 | 1/14 |
+
+RSS tìm được bài cho 31/32 tin thật.
+
+So với Tavily thật trên bộ 2 (60 credit, hai cấu hình dùng chung phản hồi Tavily đã ghi):
+
+| Cấu hình | Đúng | Tin thật được xác nhận | Tin sai bị xác nhận |
+|---|---:|---:|---:|
+| Chỉ Tavily | 13/30 | 7/16 | 2/14 |
+| Tavily + RSS | 19/30 | 12/16 | 2/14 |
+
+Bộ này nhỏ và thuận lợi cho RSS, không dùng làm số chung của hệ thống. Tavily + RSS thấp hơn chỉ-RSS (25/30): 5/7 tin bịa ra
+`SOURCE_CONFLICT` thay vì `NO_SOURCE`. Không so thời gian chạy vì cấu hình sau có thể hưởng cache.
+
+Bản ghi web cũ (70 và 300 claim) không đi qua RSS
+nên số cũ không đổi. Còn lỗi ở verifier: đổi chỗ người thắng và người thua ("Fury thắng Joshua") và "12 năm tù" thay cho 20 năm
+vẫn được xác nhận; cờ "Cần kiểm tra thêm" không bắt được cả hai.
+
 ## 2. Lỗi còn mở – recall tin thật thấp (~29%)
 
 112 tin thật bị trượt (lần chạy web thật lần 2), phân theo tầng chặn của đoạn tốt nhất:
