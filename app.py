@@ -281,7 +281,7 @@ def probabilities_line(probabilities: dict | None) -> str:
         return ""
     names = {"SUPPORTED": "Xác nhận", "REFUTED": "Mâu thuẫn", "NOT_ENOUGH_INFO": "Chưa đủ"}
     parts = "".join(f"<span>{names.get(k, k)} <b>{v:.2f}</b></span>" for k, v in probabilities.items())
-    return f'<div class="probs" aria-label="Xác suất RT-V3">{parts}</div>'
+    return f'<div class="probs" aria-label="Xác suất RT-V4">{parts}</div>'
 
 
 def passage_card(item: dict, key: str) -> None:
@@ -431,7 +431,7 @@ with st.sidebar:
     st.caption("Kho ViFactCheck (1.041 bài báo) và, khi có `TAVILY_API_KEY`, web giới hạn trong 25 tên miền: "
                "cơ quan nhà nước, TTXVN, báo chí chính thống, tingia.gov.vn.")
     st.markdown("### Mô hình")
-    st.caption("PhoBERT RT-V3 (xác nhận / mâu thuẫn / chưa đủ) và VnCoreNLP tách từ. "
+    st.caption("PhoBERT RT-V4 (xác nhận / mâu thuẫn / chưa đủ) và VnCoreNLP tách từ. "
                "Chế độ cũ dùng RT-V2 với nhãn SUPPORTED / REFUTED / NEI.")
 
 html("""
@@ -447,7 +447,7 @@ mode = st.segmented_control("Chế độ", [SOURCE_MODE, LEGACY_MODE], default=S
 status_chips = (chip("Web: 25 nguồn chính thống", "found", True) if web_enabled()
                 else chip("Chỉ kho cục bộ (chưa có TAVILY_API_KEY)", "muted", True))
 if mode == SOURCE_MODE:
-    html(f'<div class="chips">{status_chips}{chip("Verifier: PhoBERT RT-V3")}</div>')
+    html(f'<div class="chips">{status_chips}{chip("Verifier: PhoBERT RT-V4")}</div>')
 else:
     html(f'<div class="chips">{chip("Kho cục bộ · BM25 top-3")}{chip("Verifier: PhoBERT RT-V2")}</div>')
 

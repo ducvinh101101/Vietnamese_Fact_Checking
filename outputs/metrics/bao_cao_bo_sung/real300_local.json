@@ -1,0 +1,5702 @@
+[
+ {
+  "id":"rw001",
+  "claim":"Tính đến ngày 31\/3\/2026, cả nước có 519.877 cán bộ, công chức ở trung ương, cấp tỉnh và cấp xã.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/baochinhphu.vn\/de-xuat-co-che-bao-ve-can-bo-nang-dong-dam-nghi-dam-lam-vi-loi-ich-chung-102230324162952035.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw002",
+  "claim":"Quốc hội đã thông qua chủ trương đầu tư ba tuyến cao tốc dài hơn 430 km với tổng vốn gần 162.400 tỷ đồng.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/vnexpress.net\/hon-5-300-ty-dong-lam-cao-toc-qua-khanh-hoa-4582907.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw003",
+  "claim":"Từ ngày 1\/7\/2027, việc hút thuốc lá bị cấm hoàn toàn trong khuôn viên các trường đại học, cao đẳng và học viện.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw004",
+  "claim":"Hai trạm BOT Bến Thủy I và II thu phí trở lại từ 0h ngày 25\/11 với mức 40.000-200.000 đồng mỗi lượt ôtô.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw005",
+  "claim":"Luật Kinh doanh bất động sản (sửa đổi) gồm 10 chương, 63 điều và có hiệu lực thi hành từ ngày 1\/7\/2027.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/baochinhphu.vn\/nghi-dinh-08-go-diem-nghen-cho-doanh-nghiep-phat-hanh-trai-phieu-102230313150118555.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw006",
+  "claim":"Từ ngày 1\/1\/2028, bảng giá đất và hệ số điều chỉnh giá đất do HĐND cấp tỉnh quyết định định kỳ 3 năm một lần.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw007",
+  "claim":"Dự án mở rộng cao tốc TP HCM - Long Thành dài khoảng 22 km có tổng vốn đầu tư hơn 16.300 tỷ đồng.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/vnexpress.net\/pho-thu-tuong-khoi-dong-lai-du-an-cao-toc-ben-luc-vao-thang-5-4580844.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw008",
+  "claim":"Ngày 21\/11, Quốc hội thông qua Luật Hiến, lấy, ghép mô, bộ phận cơ thể người và hiến, lấy xác, có hiệu lực từ ngày 1\/1\/2028.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw009",
+  "claim":"Vietnam Airlines đăng ký khai thác đường bay Long Thành - Hà Nội với tần suất 28 chuyến mỗi tuần, tương đương 4 chuyến mỗi ngày.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/plo.vn\/tang-so-chuyen-bay-tu-viet-nam-sang-trung-quoc-post723821.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw010",
+  "claim":"Quốc hội yêu cầu dành ít nhất 15% ngân sách nhà nước chi sự nghiệp khoa học cho nghiên cứu công nghệ chiến lược trong dự toán năm 2027.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw011",
+  "claim":"Trong phiên giao dịch cuối tuần tại Wall Street, cổ phiếu hai hãng chip Micron Technology và AMD sụt giảm lần lượt 14% và 13%.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/dantri.com.vn\/kinh-doanh\/lo-ngai-chuyen-huong-sang-deutsche-bank-20230325070043681.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw012",
+  "claim":"Ngày 21-11, phường Vũng Tàu, TP.HCM tổ chức lễ ra mắt mô hình Điểm sinh hoạt - chăm sóc người cao tuổi ban ngày tại cộng đồng ở số 1 đường Ba Cu.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/plo.vn\/hoa-hau-mai-phuong-mc-trong-hien-dong-hanh-cham-soc-me-viet-nam-anh-hung-post721491.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw013",
+  "claim":"Lực lượng Trật tự viên du lịch tại phường Vũng Tàu duy trì 15 chốt trực trọng điểm và tuần tra giờ cao điểm để hỗ trợ du khách.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw014",
+  "claim":"Tại kỳ họp chuyên đề lần thứ 5 HĐND tỉnh Khánh Hòa khóa VIII, các đại biểu đã thông qua nghị quyết thành lập Sở Ngoại vụ có trụ sở tại số 42 Nguyễn Thị Minh Khai.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/baochinhphu.vn\/tphcm-bo-sung-gan-19500-ty-dong-von-dau-tu-cong-trung-han-101230418133238734.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw015",
+  "claim":"Quốc hội bổ sung ngày Tổ quốc tri ân 27\/7 và Ngày Văn hóa Việt Nam 24\/11 vào danh sách ngày nghỉ hưởng nguyên lương, nâng tổng số ngày nghỉ lễ, Tết hàng năm lên 13.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/baochinhphu.vn\/my-bang-california-cong-nhan-tet-am-lich-la-ngay-le-102221004101620075.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw016",
+  "claim":"Theo ước tính của ngân hàng UBS, các tập đoàn công nghệ lớn dự kiến chi tới 1.800 tỷ USD để phát triển AI và trung tâm dữ liệu.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw017",
+  "claim":"Sáng 21\/11, Công ty Vàng bạc đá quý Sài Gòn (SJC) hạ giá vàng miếng 700.000 đồng xuống mức 128,5 - 133,5 triệu đồng một lượng.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/baotintuc.vn\/thi-truong-tien-te\/sang-303-gia-vang-giao-dich-quanh-moc-67-trieu-dongluong-20230330091721124.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw018",
+  "claim":"Sáng 21\/11, Công ty cổ phần Xe khách Phương Trang đưa 100 ôtô giường nằm điện loại 34 giường vào khai thác trên ba tuyến liên tỉnh từ TP HCM.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw019",
+  "claim":"Tổng thống Azerbaijan Ilham Aliyev và Phu nhân thực hiện chuyến thăm chính thức Việt Nam trong hai ngày 20 và 21-11.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw020",
+  "claim":"Nghị quyết thí điểm cơ chế thu hồi và xử lý tài sản liên quan đến tội phạm không qua kết tội có hiệu lực từ ngày 1-3-2027 và thực hiện trong vòng 2 năm.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw021",
+  "claim":"Sáng 21-11, với 461\/463 đại biểu có mặt tán thành, Quốc hội thông qua Luật sửa đổi, bổ sung một số điều của Bộ luật Lao động có hiệu lực từ ngày 1-3-2027.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/plo.vn\/sua-luat-cccd-de-han-che-thu-tuc-hanh-chinh-post724440.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw022",
+  "claim":"Sáng 21-11, Quốc hội đã thông qua 3 dự án luật thuộc lĩnh vực y tế, trong đó nghiêm cấm lấy bộ phận cơ thể của người dưới 18 tuổi để ghép cho người khác.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw023",
+  "claim":"Từ ngày 1\/1\/2027, TP Hà Nội tiếp nhận 40,06 km2 diện tích tự nhiên và 1.057 người thuộc ba xã, phường của tỉnh Phú Thọ.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/vnexpress.net\/thanh-hoa-xin-co-che-dac-thu-them-10-pho-giam-doc-so-4584395.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw024",
+  "claim":"Năm 2026, khu phố 31 thuộc phường Bình Trưng, TP.HCM đã duy trì tỉ lệ gia đình văn hóa đạt trên 95%.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw025",
+  "claim":"Theo số liệu năm 2024, sản lượng tôm nuôi của Cà Mau cũ đạt khoảng 241.474 tấn, Sóc Trăng khoảng 206.890 tấn và Kiên Giang khoảng 133.181 tấn.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw026",
+  "claim":"Theo kết luận 107 của Bộ Chính trị, Bộ Nội vụ hướng dẫn tạm dừng tuyển dụng và điều chuyển công chức để xây dựng phương án biên chế giai đoạn 2027-2031.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/baochinhphu.vn\/ha-noi-tiep-tuc-mo-hinh-thi-tuyen-can-bo-cap-phong-103230328183300042.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw027",
+  "claim":"Sáng 21\/11, một người đàn ông bơi ra cứu phụ nữ khoảng 50-60 tuổi bị đuối nước tại biển Nha Trang nhưng gặp sóng lớn và tử vong khi cách bờ hơn 10 m.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw028",
+  "claim":"Từ đầu tháng 11, giá xăng dầu trong nước đã được điều chỉnh giảm 5 lần liên tiếp, giúp hạ áp lực chi phí vận chuyển hàng hóa.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw029",
+  "claim":"Theo Luật Kinh doanh bất động sản có hiệu lực từ ngày 1-7-2027, chủ đầu tư chỉ được thu tiền đặt cọc không quá 5% giá bán nhà hình thành trong tương lai.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/baochinhphu.vn\/nghi-dinh-08-go-diem-nghen-cho-doanh-nghiep-phat-hanh-trai-phieu-102230313150118555.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw030",
+  "claim":"Từ ngày 21-11, Công ty cổ phần Vàng bạc Đá quý Phú Nhuận (PNJ) chia sản phẩm thành 5 nhóm để áp dụng phương án xử lý giao dịch thu đổi và mua lại.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw031",
+  "claim":"Dòng xe giường nằm thuần điện KIMLONG99-EV phiên bản 34 giường được trang bị hệ thống pin BYD dung lượng 357 kWh, di chuyển hơn 450 km sau mỗi lần sạc.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw032",
+  "claim":"Tại lễ ra mắt điểm sinh hoạt ngày 21.11, Phó bí thư Thành ủy TP.HCM Nguyễn Phước Lộc và lãnh đạo phường Vũng Tàu đã trao 10 phần quà cho người cao tuổi khó khăn.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw033",
+  "claim":"Theo dữ liệu từ Kaspersky, Việt Nam đứng đầu khu vực châu Á - Thái Bình Dương về mức độ sẵn sàng đón nhận công cụ bảo mật AI với tỉ lệ 87%, vượt qua Malaysia (76%) và Indonesia (74%).",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw034",
+  "claim":"Ban tổ chức Festival OCOP Việt Nam 2026 đã triển khai 1.000 banner và 100 panô trên các tuyến đường và không gian công cộng của TP.HCM.",
+  "gold":"SUPPORTED",
+  "pred":"SUPPORTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/thanhnien.vn\/le-hoi-thanh-nien-the-he-moi-thich-ung-ket-noi-va-chia-se-185230325203534866.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw035",
+  "claim":"Giai đoạn 2021-2025, khoảng 8.000 cây sâm Ngọc Linh một năm tuổi từ xã Trà Linh đã được đưa đến trồng thử nghiệm tại 6 huyện miền núi ở độ cao 1.200-1.500m.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw036",
+  "claim":"Ngày 21.11, Bệnh viện Nhân dân 115, TP.HCM cho biết đã tiếp nhận cấp cứu bệnh nhân L.V.L (54 tuổi) bị thanh sắt đâm xuyên vùng gò má phải khi sửa chữa ô tô.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/nld.com.vn\/suc-khoe\/bao-dong-do-de-cuu-song-nguoi-dan-ong-bi-5-vet-dam-2023033010270124.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw037",
+  "claim":"Dự án khôi phục kênh Hàng Bàng dài khoảng 1,7 km tại TP.HCM được triển khai từ năm 2015 và chia thành 3 giai đoạn.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/vnexpress.net\/may-moc-phoi-nang-mua-sau-khi-cao-toc-ben-luc-ngung-tre-4578570.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw038",
+  "claim":"Trước khi Luật Kinh doanh bất động sản mới được thông qua, một số dự án đã thu tiền giữ chỗ từ 50 triệu đồng đến 100 triệu đồng mỗi suất mua căn hộ.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw039",
+  "claim":"Sáng 21.11, tại TP Đà Nẵng, Thường vụ Đảng ủy và Bộ Tư lệnh Quân khu 5 tổ chức gặp mặt kỷ niệm 80 năm Ngày thành lập Đảng bộ Quân khu 5 (22.11.1946 - 22.11.2026).",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw040",
+  "claim":"Dự án xây dựng kè chống ngập dọc tuyến quốc lộ 1 qua địa bàn tỉnh Bạc Liêu cũ có tổng mức đầu tư 831 tỉ đồng, đã hoàn thành 3 trong 6 gói thầu.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/plo.vn\/bo-truong-gtvt-thuc-tien-do-cao-toc-can-tho-ca-mau-post725114.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw041",
+  "claim":"Khoảng 9 giờ sáng 21.7, một phương tiện di chuyển trên đường Lê Đức Anh qua khu vực cầu vượt Hương Lộ 2 (TP.HCM) làm đổ dầu ra mặt đường khiến giao thông ùn ứ.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw042",
+  "claim":"Bộ sưu tập giới hạn tại phân khu Central District thuộc dự án One Era gồm 357 căn nhà phố thấp tầng phát triển theo phong cách nhiệt đới đương đại.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw043",
+  "claim":"Theo Sở Nội vụ tỉnh Cà Mau, địa phương hiện có trên 1,1 triệu người trong độ tuổi lao động khi tổ chức Ngày hội việc làm tỉnh Cà Mau lần thứ 2 năm 2026.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw044",
+  "claim":"Tại khu vực trước Trường THCS Trường Chinh (TP.HCM), mặt đường vốn có 6 làn xe bị rào chắn thi công nhà ga ngầm tuyến metro số 2 chiếm tới 4 làn.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw045",
+  "claim":"Sáng 21.11, Bộ Tư lệnh TP.HCM tổ chức hội thi tìm hiểu và tuyên truyền Ngày Văn hóa Việt Nam năm 2026 với sự tham gia của 10 đội thi.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw046",
+  "claim":"Ngày 20.11, Công ty SJC và Công ty Doji giảm giá mua vàng miếng SJC 4 triệu đồng mỗi lượng xuống còn 129,2 triệu đồng, giá bán ra còn 134,2 triệu đồng.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/baotintuc.vn\/thi-truong-tien-te\/sang-303-gia-vang-giao-dich-quanh-moc-67-trieu-dongluong-20230330091721124.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw047",
+  "claim":"Tập đoàn Cienco4 đã huy động 2 dây chuyền thi công bê tông nhựa, hoàn thành cào bóc và thảm lại hơn 30.948m2 mặt đường trước khi thu phí trở lại từ ngày 25.11.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw048",
+  "claim":"Tính đến 9 giờ ngày 21.11, Đội tìm kiếm thuộc Bộ Chỉ huy quân sự TP Cần Thơ đã tìm thấy 16 hài cốt liệt sĩ dưới trụ sở UBND xã Phú An cũ ở độ sâu từ 2,5 m đến 3 m.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw049",
+  "claim":"Theo Giấy chứng nhận số 690 ngày 19.11, Ngân hàng TMCP An Bình (ABBank) chào bán hơn 803,39 triệu cổ phiếu cho cổ đông hiện hữu với giá 10.000 đồng\/cổ phiếu.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw050",
+  "claim":"Các ngân hàng thương mại tiếp tục tăng giá USD thêm 40 đồng mỗi USD, trong đó Vietcombank niêm yết giá mua vào 25.570 - 25.600 đồng và bán ra 25.980 đồng.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw051",
+  "claim":"Số lượng cán bộ, công chức trên toàn quốc tính đến thời điểm ngày 31\/3\/2026 là 519.877 người.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/baotintuc.vn\/van-de-quan-tam\/cac-nha-mang-bat-dau-khoa-chieu-goi-di-doi-voi-cac-thue-bao-chua-chuan-hoa-thong-tin-20230331162122740.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw052",
+  "claim":"Chủ trương xây dựng ba tuyến đường cao tốc có tổng chiều dài trên 430 km và nguồn vốn gần 162.400 tỷ đồng đã được Quốc hội biểu quyết tán thành.",
+  "gold":"SUPPORTED",
+  "pred":"SUPPORTED",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/vnexpress.net\/hon-5-300-ty-dong-lam-cao-toc-qua-khanh-hoa-4582907.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw053",
+  "claim":"Quy định cấm hút thuốc lá trong toàn bộ khuôn viên học viện, trường đại học và cao đẳng sẽ chính thức áp dụng từ ngày 1\/7\/2027.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw054",
+  "claim":"Kể từ 0h ngày 25\/11, mức phí từ 40.000-200.000 đồng cho mỗi lượt xe ôtô được áp dụng trở lại tại hai trạm BOT Bến Thủy I và II.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/vnexpress.net\/tau-cao-toc-ca-mau-nam-du-phu-quoc-chay-tu-18-3-4578009.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw055",
+  "claim":"Từ ngày 1\/7\/2027, Luật Kinh doanh bất động sản (sửa đổi) với quy mô 10 chương và 63 điều chính thức có hiệu lực.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/baochinhphu.vn\/nghi-dinh-08-go-diem-nghen-cho-doanh-nghiep-phat-hanh-trai-phieu-102230313150118555.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw056",
+  "claim":"Định kỳ 3 năm một lần kể từ ngày 1\/1\/2028, HĐND cấp tỉnh sẽ quyết định hệ số điều chỉnh giá đất cùng bảng giá đất.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw057",
+  "claim":"Tổng kinh phí đầu tư cho dự án mở rộng tuyến cao tốc TP HCM - Long Thành dài khoảng 22 km là trên 16.300 tỷ đồng.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/vnexpress.net\/pho-thu-tuong-khoi-dong-lai-du-an-cao-toc-ben-luc-vao-thang-5-4580844.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw058",
+  "claim":"Luật Hiến, lấy, ghép mô, bộ phận cơ thể người và hiến, lấy xác được Quốc hội biểu quyết thông qua ngày 21\/11 sẽ bắt đầu có hiệu lực từ ngày 1\/1\/2028.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw059",
+  "claim":"Tuyến bay kết nối Long Thành với Hà Nội được Vietnam Airlines đăng ký vận hành ở mức 4 chuyến hằng ngày, tức 28 chuyến mỗi tuần.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/plo.vn\/tang-so-chuyen-bay-tu-viet-nam-sang-trung-quoc-post723821.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw060",
+  "claim":"Trong phân bổ dự toán năm 2027, tối thiểu 15% ngân sách nhà nước chi cho sự nghiệp khoa học phải được bố trí phục vụ nghiên cứu công nghệ chiến lược theo yêu cầu của Quốc hội.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw061",
+  "claim":"Hai mã cổ phiếu ngành chip là Micron Technology và AMD ghi nhận mức giảm tương ứng 14% và 13% ở phiên cuối tuần trên sàn Wall Street.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw062",
+  "claim":"Mô hình Điểm sinh hoạt - chăm sóc người cao tuổi ban ngày tại cộng đồng đã được phường Vũng Tàu, TP.HCM ra mắt tại địa chỉ số 1 đường Ba Cu vào ngày 21-11.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw063",
+  "claim":"Để hỗ trợ khách du lịch và đảm bảo trật tự, Lực lượng Trật tự viên du lịch ở phường Vũng Tàu đã bố trí 15 chốt trực trọng điểm kết hợp tuần tra cao điểm.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw064",
+  "claim":"Nghị quyết thành lập Sở Ngoại vụ tỉnh Khánh Hòa với trụ sở đặt tại số 42 Nguyễn Thị Minh Khai đã được HĐND tỉnh khóa VIII thông qua tại kỳ họp chuyên đề lần thứ 5.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/plo.vn\/100-dai-bieu-bau-ong-nguyen-hong-hai-giu-chuc-pho-chu-tich-tinh-binh-thuan-post725048.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw065",
+  "claim":"Tổng số ngày nghỉ lễ, Tết hưởng nguyên lương hằng năm của người lao động tăng lên 13 ngày sau khi Quốc hội bổ sung thêm ngày 27\/7 và ngày 24\/11.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw066",
+  "claim":"Các chuyên gia kinh tế thuộc ngân hàng UBS ước tính nhóm tập đoàn công nghệ lớn sẽ đầu tư khoảng 1.800 tỷ USD cho lĩnh vực AI và hệ thống trung tâm dữ liệu.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw067",
+  "claim":"Giá vàng miếng tại Công ty Vàng bạc đá quý Sài Gòn (SJC) vào sáng 21\/11 giảm 700.000 đồng, giao dịch ở mức 128,5 - 133,5 triệu đồng mỗi lượng.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/baotintuc.vn\/thi-truong-tien-te\/sang-303-gia-vang-giao-dich-quanh-moc-67-trieu-dongluong-20230330091721124.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw068",
+  "claim":"Tổng cộng 100 xe khách giường nằm thuần điện quy mô 34 giường đã được Công ty cổ phần Xe khách Phương Trang đưa vào vận hành trên ba tuyến liên tỉnh xuất phát từ TP HCM sáng 21\/11.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw069",
+  "claim":"Chuyến thăm chính thức Việt Nam của Tổng thống Azerbaijan Ilham Aliyev cùng Phu nhân diễn ra trong hai ngày 20 và 21-11.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw070",
+  "claim":"Cơ chế thí điểm xử lý và thu hồi tài sản liên quan đến tội phạm không qua kết tội sẽ được triển khai trong thời gian 2 năm kể từ ngày có hiệu lực 1-3-2027.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw071",
+  "claim":"Luật sửa đổi, bổ sung một số điều của Bộ luật Lao động chính thức có hiệu lực từ ngày 1-3-2027 sau khi được 461\/463 đại biểu Quốc hội có mặt biểu quyết thông qua sáng 21-11.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw072",
+  "claim":"Ba dự án luật trong lĩnh vực y tế vừa được Quốc hội biểu quyết thông qua sáng 21-11 quy định cấm hoàn toàn việc lấy bộ phận cơ thể từ người dưới 18 tuổi nhằm ghép cho người khác.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw073",
+  "claim":"Theo Nghị quyết điều chỉnh địa giới hành chính có hiệu lực từ ngày 1\/1\/2027, phần diện tích 40,06 km2 cùng 1.057 nhân khẩu của ba xã, phường thuộc tỉnh Phú Thọ được chuyển về TP Hà Nội.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/vnexpress.net\/thanh-hoa-xin-co-che-dac-thu-them-10-pho-giam-doc-so-4584395.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw074",
+  "claim":"Tỉ lệ hộ gia đình đạt danh hiệu gia đình văn hóa tại khu phố 31, phường Bình Trưng, TP.HCM trong năm 2026 được giữ vững ở mức trên 95%.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw075",
+  "claim":"Thống kê năm 2024 cho thấy vùng nuôi Cà Mau cũ thu hoạch khoảng 241.474 tấn tôm, trong khi Sóc Trăng đạt khoảng 206.890 tấn và Kiên Giang đạt khoảng 133.181 tấn.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw076",
+  "claim":"Nhằm phục vụ việc xác định nhu cầu và lập phương án biên chế giai đoạn 2027-2031 theo kết luận 107 của Bộ Chính trị, Bộ Nội vụ đã đề nghị tạm dừng tuyển dụng mới cùng hoạt động điều chuyển công chức.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw077",
+  "claim":"Tại vùng biển Nha Trang sáng 21\/11, một người đàn ông trong lúc ứng cứu người phụ nữ khoảng 50-60 tuổi gặp nạn đã bị đuối sức ở vị trí cách bờ trên 10 m và không qua khỏi.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw078",
+  "claim":"Nhờ 5 đợt điều chỉnh giảm liên tiếp kể từ đầu tháng 11, giá xăng dầu hạ nhiệt đã góp phần giảm bớt gánh nặng chi phí phân phối và vận tải hàng hóa.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw079",
+  "claim":"Luật Kinh doanh bất động sản áp dụng từ ngày 1-7-2027 quy định mức tiền đặt cọc tối đa mà chủ đầu tư được phép thu đối với nhà ở hình thành trong tương lai là 5% giá bán.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw080",
+  "claim":"Phương án thu đổi và mua lại sản phẩm mới của Công ty cổ phần Vàng bạc Đá quý Phú Nhuận (PNJ) triển khai từ ngày 21-11 thực hiện phân loại sản phẩm thành 5 nhóm.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw081",
+  "claim":"Tính đến ngày 31\/3\/2026, cả nước có 619.877 cán bộ, công chức ở trung ương, cấp tỉnh và cấp xã.",
+  "gold":"REFUTED",
+  "pred":"REFUTED",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/baochinhphu.vn\/de-xuat-co-che-bao-ve-can-bo-nang-dong-dam-nghi-dam-lam-vi-loi-ich-chung-102230324162952035.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw082",
+  "claim":"Quốc hội đã thông qua chủ trương đầu tư ba tuyến cao tốc dài hơn 580 km với tổng vốn gần 162.400 tỷ đồng.",
+  "gold":"REFUTED",
+  "pred":"REFUTED",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/vnexpress.net\/hon-5-300-ty-dong-lam-cao-toc-qua-khanh-hoa-4582907.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw083",
+  "claim":"Từ ngày 1\/7\/2029, việc hút thuốc lá bị cấm hoàn toàn trong khuôn viên các trường đại học, cao đẳng và học viện.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw084",
+  "claim":"Hai trạm BOT Bến Thủy I và II thu phí trở lại từ 0h ngày 25\/11 với mức 70.000-350.000 đồng mỗi lượt ôtô.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw085",
+  "claim":"Luật Kinh doanh bất động sản (sửa đổi) gồm 14 chương, 85 điều và có hiệu lực thi hành từ ngày 1\/7\/2027.",
+  "gold":"REFUTED",
+  "pred":"REFUTED",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/baochinhphu.vn\/nghi-dinh-08-go-diem-nghen-cho-doanh-nghiep-phat-hanh-trai-phieu-102230313150118555.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw086",
+  "claim":"Từ ngày 1\/1\/2028, bảng giá đất và hệ số điều chỉnh giá đất do HĐND cấp tỉnh quyết định định kỳ 6 năm một lần.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw087",
+  "claim":"Dự án mở rộng cao tốc TP HCM - Long Thành dài khoảng 45 km có tổng vốn đầu tư hơn 16.300 tỷ đồng.",
+  "gold":"REFUTED",
+  "pred":"REFUTED",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/vnexpress.net\/pho-thu-tuong-khoi-dong-lai-du-an-cao-toc-ben-luc-vao-thang-5-4580844.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw088",
+  "claim":"Ngày 21\/11, Quốc hội thông qua Luật Hiến, lấy, ghép mô, bộ phận cơ thể người và hiến, lấy xác, có hiệu lực từ ngày 1\/1\/2030.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw089",
+  "claim":"Vietnam Airlines đăng ký khai thác đường bay Long Thành - Hà Nội với tần suất 56 chuyến mỗi tuần, tương đương 8 chuyến mỗi ngày.",
+  "gold":"REFUTED",
+  "pred":"REFUTED",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/plo.vn\/tang-so-chuyen-bay-tu-viet-nam-sang-trung-quoc-post723821.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw090",
+  "claim":"Quốc hội yêu cầu dành ít nhất 35% ngân sách nhà nước chi sự nghiệp khoa học cho nghiên cứu công nghệ chiến lược trong dự toán năm 2027.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw091",
+  "claim":"Trong phiên giao dịch cuối tuần tại Wall Street, cổ phiếu hai hãng chip Micron Technology và AMD sụt giảm lần lượt 24% và 23%.",
+  "gold":"REFUTED",
+  "pred":"REFUTED",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/dantri.com.vn\/kinh-doanh\/lo-ngai-chuyen-huong-sang-deutsche-bank-20230325070043681.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw092",
+  "claim":"Ngày 21-11, phường Vũng Tàu, TP.HCM tổ chức lễ ra mắt mô hình Điểm sinh hoạt - chăm sóc người cao tuổi ban ngày tại cộng đồng ở số 15 đường Ba Cu.",
+  "gold":"REFUTED",
+  "pred":"REFUTED",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/plo.vn\/hoa-hau-mai-phuong-mc-trong-hien-dong-hanh-cham-soc-me-viet-nam-anh-hung-post721491.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw093",
+  "claim":"Lực lượng Trật tự viên du lịch tại phường Vũng Tàu duy trì 35 chốt trực trọng điểm và tuần tra giờ cao điểm để hỗ trợ du khách.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw094",
+  "claim":"Tại kỳ họp chuyên đề lần thứ 5 HĐND tỉnh Khánh Hòa khóa VIII, các đại biểu đã thông qua nghị quyết thành lập Sở Ngoại vụ có trụ sở tại số 82 Nguyễn Thị Minh Khai.",
+  "gold":"REFUTED",
+  "pred":"REFUTED",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/baochinhphu.vn\/tphcm-bo-sung-gan-19500-ty-dong-von-dau-tu-cong-trung-han-101230418133238734.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw095",
+  "claim":"Quốc hội bổ sung ngày Tổ quốc tri ân 27\/7 và Ngày Văn hóa Việt Nam 24\/11 vào danh sách ngày nghỉ hưởng nguyên lương, nâng tổng số ngày nghỉ lễ, Tết hàng năm lên 18.",
+  "gold":"REFUTED",
+  "pred":"REFUTED",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/baochinhphu.vn\/my-bang-california-cong-nhan-tet-am-lich-la-ngay-le-102221004101620075.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw096",
+  "claim":"Theo ước tính của ngân hàng UBS, các tập đoàn công nghệ lớn dự kiến chi tới 2.800 tỷ USD để phát triển AI và trung tâm dữ liệu.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw097",
+  "claim":"Sáng 21\/11, Công ty Vàng bạc đá quý Sài Gòn (SJC) hạ giá vàng miếng 700.000 đồng xuống mức 148,5 - 153,5 triệu đồng một lượng.",
+  "gold":"REFUTED",
+  "pred":"REFUTED",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/baotintuc.vn\/thi-truong-tien-te\/sang-303-gia-vang-giao-dich-quanh-moc-67-trieu-dongluong-20230330091721124.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw098",
+  "claim":"Sáng 21\/11, Công ty cổ phần Xe khách Phương Trang đưa 250 ôtô giường nằm điện loại 34 giường vào khai thác trên ba tuyến liên tỉnh từ TP HCM.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw099",
+  "claim":"Tổng thống Azerbaijan Ilham Aliyev và Phu nhân thực hiện chuyến thăm chính thức Việt Nam trong năm ngày từ 20 đến 25-11.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw100",
+  "claim":"Nghị quyết thí điểm cơ chế thu hồi và xử lý tài sản liên quan đến tội phạm không qua kết tội có hiệu lực từ ngày 1-3-2027 và thực hiện trong vòng 5 năm.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw101",
+  "claim":"Sáng 21-11, với 410\/463 đại biểu có mặt tán thành, Quốc hội thông qua Luật sửa đổi, bổ sung một số điều của Bộ luật Lao động có hiệu lực từ ngày 1-3-2027.",
+  "gold":"REFUTED",
+  "pred":"REFUTED",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/plo.vn\/sua-luat-cccd-de-han-che-thu-tuc-hanh-chinh-post724440.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw102",
+  "claim":"Sáng 21-11, Quốc hội đã thông qua 3 dự án luật thuộc lĩnh vực y tế, trong đó nghiêm cấm lấy bộ phận cơ thể của người dưới 21 tuổi để ghép cho người khác.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw103",
+  "claim":"Từ ngày 1\/1\/2027, TP Hà Nội tiếp nhận 75,06 km2 diện tích tự nhiên và 1.057 người thuộc ba xã, phường của tỉnh Phú Thọ.",
+  "gold":"REFUTED",
+  "pred":"REFUTED",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/vnexpress.net\/thanh-hoa-xin-co-che-dac-thu-them-10-pho-giam-doc-so-4584395.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw104",
+  "claim":"Năm 2026, khu phố 31 thuộc phường Bình Trưng, TP.HCM đã duy trì tỉ lệ gia đình văn hóa đạt trên 75%.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw105",
+  "claim":"Theo số liệu năm 2024, sản lượng tôm nuôi của Cà Mau cũ đạt khoảng 341.474 tấn, Sóc Trăng khoảng 206.890 tấn và Kiên Giang khoảng 133.181 tấn.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw106",
+  "claim":"Theo kết luận 127 của Bộ Chính trị, Bộ Nội vụ hướng dẫn tạm dừng tuyển dụng và điều chuyển công chức để xây dựng phương án biên chế giai đoạn 2027-2031.",
+  "gold":"REFUTED",
+  "pred":"REFUTED",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/baochinhphu.vn\/ha-noi-tiep-tuc-mo-hinh-thi-tuyen-can-bo-cap-phong-103230328183300042.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw107",
+  "claim":"Sáng 21\/11, một người đàn ông bơi ra cứu phụ nữ khoảng 50-60 tuổi bị đuối nước tại biển Nha Trang nhưng gặp sóng lớn và tử vong khi cách bờ hơn 50 m.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw108",
+  "claim":"Từ đầu tháng 11, giá xăng dầu trong nước đã được điều chỉnh giảm 9 lần liên tiếp, giúp hạ áp lực chi phí vận chuyển hàng hóa.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw109",
+  "claim":"Theo Luật Kinh doanh bất động sản có hiệu lực từ ngày 1-7-2027, chủ đầu tư chỉ được thu tiền đặt cọc không quá 15% giá bán nhà hình thành trong tương lai.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw110",
+  "claim":"Từ ngày 21-11, Công ty cổ phần Vàng bạc Đá quý Phú Nhuận (PNJ) chia sản phẩm thành 8 nhóm để áp dụng phương án xử lý giao dịch thu đổi và mua lại.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw111",
+  "claim":"Dòng xe giường nằm thuần điện KIMLONG99-EV phiên bản 34 giường được trang bị hệ thống pin BYD dung lượng 357 kWh, di chuyển hơn 650 km sau mỗi lần sạc.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw112",
+  "claim":"Tại lễ ra mắt điểm sinh hoạt ngày 21.11, Phó bí thư Thành ủy TP.HCM Nguyễn Phước Lộc và lãnh đạo phường Vũng Tàu đã trao 50 phần quà cho người cao tuổi khó khăn.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw113",
+  "claim":"Theo dữ liệu từ Kaspersky, Việt Nam đứng đầu khu vực châu Á - Thái Bình Dương về mức độ sẵn sàng đón nhận công cụ bảo mật AI với tỉ lệ 97%, vượt qua Malaysia (76%) và Indonesia (74%).",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw114",
+  "claim":"Ban tổ chức Festival OCOP Việt Nam 2026 đã triển khai 3.000 banner và 100 panô trên các tuyến đường và không gian công cộng của TP.HCM.",
+  "gold":"REFUTED",
+  "pred":"SUPPORTED",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/thanhnien.vn\/le-hoi-thanh-nien-the-he-moi-thich-ung-ket-noi-va-chia-se-185230325203534866.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw115",
+  "claim":"Giai đoạn 2021-2025, khoảng 18.000 cây sâm Ngọc Linh một năm tuổi từ xã Trà Linh đã được đưa đến trồng thử nghiệm tại 6 huyện miền núi ở độ cao 1.200-1.500m.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw116",
+  "claim":"Bộ Y tế khuyến cáo uống nước chanh ấm pha muối hồng mỗi sáng giúp chữa khỏi hoàn toàn bệnh ung thư gan giai đoạn đầu.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw117",
+  "claim":"Từ ngày 1\/1\/2027, tất cả học sinh tiểu học trên cả nước bắt buộc học lập trình trí tuệ nhân tạo 8 tiết mỗi tuần.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw118",
+  "claim":"Ngân hàng Nhà nước thông báo phát hành tờ tiền polymer mệnh giá 1.000.000 đồng nhân dịp kỷ niệm 75 năm thành lập ngành ngân hàng.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw119",
+  "claim":"Bộ Giao thông Vận tải quy định xe máy điện có công suất dưới 4 kW phải lắp hộp đen giám sát hành trình vệ tinh từ tháng 3\/2027.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"REFUTED",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/baochinhphu.vn\/nang-cap-thiet-bi-giam-sat-dao-tao-lai-xe-tu-dong-phat-hien-gian-lan-102230418163901398.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw120",
+  "claim":"Cục Hàng không Việt Nam quyết định miễn toàn bộ phí an ninh sân bay cho hành khách mang theo thú cưng trên các chuyến bay nội địa.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw121",
+  "claim":"Bộ Giáo dục và Đào tạo thông báo bỏ hoàn toàn môn Toán trong kỳ thi tốt nghiệp trung học phổ thông từ năm học 2027-2028.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"REFUTED",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/tuoitre.vn\/du-kien-thi-tot-nghiep-thpt-sau-nam-2025-thi-6-mon-lich-su-la-mon-bat-buoc-20230317183356851.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw122",
+  "claim":"Tập đoàn Điện lực Việt Nam công bố chương trình miễn phí 300 kWh điện sinh hoạt mỗi tháng cho mọi hộ gia đình dùng bếp từ.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw123",
+  "claim":"Bộ Nông nghiệp và Môi trường ban hành quy định cấm nuôi mèo cảnh tại các căn hộ chung cư cao trên 15 tầng ở Hà Nội và TP.HCM.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"SUPPORTED",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/nld.com.vn\/ha-noi\/phan-cong-cong-tac-cua-chu-tich-va-6-pho-chu-tich-ubnd-tp-ha-noi-20230327164208043.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw124",
+  "claim":"Viện Dinh dưỡng Quốc gia xác nhận ăn vỏ bưởi phơi khô đun với nước dừa tươi trong 7 ngày có thể điều trị dứt điểm tiểu đường tuýp 2.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw125",
+  "claim":"Từ tháng 6\/2027, người dân tại các đô thị loại 1 phải xin giấy phép sử dụng máy điều hòa nhiệt độ có công suất trên 12.000 BTU.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw126",
+  "claim":"Bộ Tài chính quyết định hoàn thuế giá trị gia tăng 100% cho mọi hóa đơn mua cà phê và đồ uống đóng chai tại các chuỗi cửa hàng tiện lợi.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw127",
+  "claim":"Cục Cảnh sát giao thông thông báo người đi xe đạp thể thao trên đường phố phải gắn biển số định danh điện tử từ ngày 1\/5\/2027.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw128",
+  "claim":"Bộ Khoa học và Công nghệ công bố vận hành lò phản ứng nhiệt hạch thương mại đầu tiên của Đông Nam Á tại bán đảo Sơn Trà.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw129",
+  "claim":"Sở Y tế TP.HCM xác nhận nhỏ nước cốt lá tía tô tươi vào mắt mỗi tối giúp phục hồi hoàn toàn thị lực cho người bị cận thị trên 5 độ.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw130",
+  "claim":"Bộ Văn hóa, Thể thao và Du lịch quy định mọi rạp chiếu phim trên toàn quốc chỉ được phép mở cửa đến 21h00 vào các ngày cuối tuần.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw131",
+  "claim":"Tổng cục Thuế thông báo áp dụng mức thuế tiêu thụ đặc biệt 45% đối với các loại trà sữa trân châu và đồ uống có đường từ quý II\/2027.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw132",
+  "claim":"Bộ Xây dựng ban hành quy chuẩn bắt buộc mọi tòa nhà văn phòng mới phải sơn màu xanh lá cây trên tối thiểu 80% diện tích mặt ngoài.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw133",
+  "claim":"Trung tâm Dự báo khí tượng thủy văn quốc gia xác nhận hiện tượng tuyết rơi dày 25 cm sẽ xuất hiện tại khu vực nội thành TP.HCM vào cuối tháng 12.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw134",
+  "claim":"Bộ Nội vụ công bố đề án giảm giờ làm việc của toàn bộ công chức hành chính xuống còn 3 ngày mỗi tuần kể từ đầu năm 2027.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw135",
+  "claim":"Cục An toàn thực phẩm khẳng định đun sôi mật ong nguyên chất với tỏi đen trong 45 phút giúp tiêu diệt hoàn toàn virus cúm mùa trong cơ thể.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw136",
+  "claim":"Bộ Công Thương quyết định cấm nhập khẩu và kinh doanh tất cả các loại nồi chiên không dầu có dung tích trên 5 lít trên phạm vi toàn quốc.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw137",
+  "claim":"Sở Giao thông Vận tải Hà Nội thông báo mở tuyến tàu ngầm chở khách dưới đáy sông Hồng nối cầu Nhật Tân với cảng Khuyến Lương từ tháng 4\/2027.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw138",
+  "claim":"Bảo hiểm xã hội Việt Nam công bố chính sách chi trả trợ cấp nghỉ dưỡng 20 triệu đồng mỗi năm cho toàn bộ người lao động làm việc văn phòng.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"REFUTED",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/vnexpress.net\/kho-tach-bach-cac-khoan-phu-cap-tinh-dong-bao-hiem-xa-hoi-4582609.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw139",
+  "claim":"Bộ Y tế ban hành quyết định cấm các bệnh viện đa khoa sử dụng máy chụp cộng hưởng từ vào các ngày thứ Hai và thứ Năm hằng tuần.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw140",
+  "claim":"Cục Viễn thông thông báo ngừng cung cấp dịch vụ internet cáp quang gia đình trong khung giờ từ 23h00 đến 5h00 sáng để tiết kiệm năng lượng quốc gia.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw141",
+  "claim":"Bộ Giáo dục và Đào tạo yêu cầu tất cả trường đại học công lập chuyển sang giảng dạy hoàn toàn bằng tiếng Pháp từ học kỳ I năm học 2027-2028.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"REFUTED",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/vnexpress.net\/nam-sinh-dat-diem-toan-cap-tieu-hoc-cao-nhat-the-gioi-4585208.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw142",
+  "claim":"Tổng công ty Đường sắt Việt Nam chính thức khai thác đoàn tàu đệm từ trường chạy tuyến Hà Nội - Cà Mau với vận tốc 600 km\/h từ tuần tới.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw143",
+  "claim":"Viện Y học cổ truyền Trung ương xác nhận đắp lá trầu không giã nát lên cổ tay trong 3 ngày giúp hạ huyết áp vĩnh viễn mà không cần dùng thuốc.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw144",
+  "claim":"Bộ Tài nguyên và Môi trường quy định mỗi hộ gia đình tại đô thị phải trồng tối thiểu 12 cây gỗ lim trên ban công trước ngày 30\/6\/2027.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw145",
+  "claim":"Cục Đăng kiểm Việt Nam thông báo ô tô cá nhân màu trắng được gia hạn chu kỳ đăng kiểm lên 10 năm một lần do ít hấp thụ nhiệt mặt trời.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw146",
+  "claim":"Ngân hàng Nhà nước quy định mọi giao dịch chuyển khoản ngân hàng dưới 500.000 đồng chỉ được thực hiện vào buổi sáng các ngày làm việc trong tuần.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw147",
+  "claim":"Bộ Lao động - Thương binh và Xã hội thông báo tặng mỗi sinh viên mới ra trường một căn hộ nhà ở xã hội diện tích 45 m2 không hoàn lại.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw148",
+  "claim":"Sở Giáo dục và Đào tạo TP.HCM quyết định thay thế toàn bộ bữa trưa bán trú ở trường mầm non bằng thực đơn thuần chay chỉ gồm khoai lang và đậu luộc.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw149",
+  "claim":"Cục Quản lý Dược xác nhận uống nước luộc hạt sầu riêng rang cháy mỗi tối có khả năng tái tạo men răng và chữa khỏi sâu răng ở người trưởng thành.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw150",
+  "claim":"Bộ Nông nghiệp và Phát triển nông thôn công bố giống lúa biến đổi gen mới có thể thu hoạch 9 vụ mỗi năm mà không cần tưới nước.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw151",
+  "claim":"Khi kiểm tra đột xuất cơ sở khám, chữa bệnh tại xã Dương Hòa, Công an TP Hà Nội phát hiện 24 loại thuốc và thiết bị y tế chưa rõ nguồn gốc, xuất xứ.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw152",
+  "claim":"Công tác khai quật hài cốt liệt sĩ tại trụ sở UBND xã Phú An cũ (TP Cần Thơ) được triển khai từ sáng 16\/11 với khoảng 20 người tham gia tìm kiếm mỗi ngày.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw153",
+  "claim":"Theo phương án của Sở Xây dựng Hà Nội, ô tô đi hướng Tân Mai bị cấm rẽ trái tại nút giao Trương Định - Vành đai 2,5 trong khung giờ cao điểm 6h - 9h và 16h - 19h30.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw154",
+  "claim":"Hà Nội vừa đề xuất nghiên cứu phương án chuyển hoạt động đón, trả khách và hàng hóa từ ga Hà Nội, Giáp Bát về ga Phú Xuyên để phục vụ dự án Trục không gian quốc lộ 1A.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw155",
+  "claim":"Dự án Nhà máy đốt rác thải sinh hoạt phát điện tại Bỉm Sơn (Thanh Hóa) có tổng mức đầu tư hơn 2.000 tỷ đồng, công suất xử lý 1.000 tấn rác\/ngày.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw156",
+  "claim":"Theo dự báo thời tiết ngày 21\/11, khu vực Hà Nội có lúc có mưa, gió đông bắc cấp 3 và trời rét.",
+  "gold":"SUPPORTED",
+  "pred":"SUPPORTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/dantri.com.vn\/xa-hoi\/mien-bac-mua-lanh-truoc-khi-don-dot-nang-nong-cuc-bo-20230330080713632.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw157",
+  "claim":"Ngày 20\/11, Cục Cảnh sát hình sự (C02, Bộ Công an) hoàn tất kết luận điều tra, đề nghị truy tố Phạm Anh Tài (36 tuổi) cùng 13 bị can khác tại Quảng Ngãi và Gia Lai.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/dantri.com.vn\/giai-tri\/ba-xa-ly-hai-len-tieng-truoc-tin-don-chong-bi-bat-vi-danh-bac-o-vinh-phuc-20230329231445210.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw158",
+  "claim":"Công an TP Huế đã khởi tố 11 bị can trong vụ án liên quan người chưa thành niên và xử phạt 10 trường hợp đăng tin sai sự thật với tổng số tiền 126,25 triệu đồng.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/plo.vn\/khoi-to-nguyen-chu-tich-thanh-pho-bao-loc-post725061.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw159",
+  "claim":"Theo kết luận của Thanh tra Chính phủ công bố ngày 20\/11, Tổng công ty Khoáng sản - TKV phải nộp bổ sung trên 3,9 tỷ đồng thuế tài nguyên giai đoạn 2020-2021.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw160",
+  "claim":"Tối 17\/11, người dân tại xã Khâm Đức (TP Đà Nẵng) phát hiện một bé gái sơ sinh nặng 2,7kg bị bỏ rơi trong thùng xốp giữa rừng cao su thôn Lao Đu.",
+  "gold":"SUPPORTED",
+  "pred":"SUPPORTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/nld.com.vn\/giai-tri\/kham-phuc-co-gai-ngay-luom-rac-toi-hat-phong-tra-20230318074333612.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw161",
+  "claim":"Ngày 20\/11, Viện Tim mạch thuộc Bệnh viện 19-8 (Bộ Công an) công bố thực hiện thành công ca thay van động mạch chủ qua ống thông (TAVI) cho bệnh nhân nam 85 tuổi.",
+  "gold":"SUPPORTED",
+  "pred":"SUPPORTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/dantri.com.vn\/suc-khoe\/nam-benh-nhan-mang-chum-nho-khong-lo-20-nam-tren-mat-20230309155833682.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw162",
+  "claim":"Vụ hỏa hoạn xảy ra lúc 23h ngày 19\/11 tại kho nguyên liệu rộng khoảng 20.000m² của Công ty TNHH Giấy Lee & Man Việt Nam ở xã Châu Thành, TP Cần Thơ.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw163",
+  "claim":"Theo công bố tháng 11\/2026, Thaco Agri có vốn điều lệ 21.200 tỷ đồng và đã đầu tư tổng cộng 42.500 tỷ đồng vào bốn khu liên hợp nông nghiệp.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw164",
+  "claim":"Sau khi bị thông báo yêu cầu nghỉ việc ngày 19\/2\/2025, người lao động đã khởi kiện doanh nghiệp đòi bồi thường tổng cộng 740 triệu đồng.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/vnexpress.net\/truong-hoc-chau-a-quy-dinh-de-toc-hoc-sinh-nhu-the-nao-4585468.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw165",
+  "claim":"Trước ngày Black Friday 27\/11 gần một tuần, một cửa hàng thời trang trên đường Nguyễn Trãi (Hà Nội) đã giảm giá đến 50% từ ngày 13\/11 và giảm thêm 20% khi khách mua 2 sản phẩm.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw166",
+  "claim":"Sáng 21\/11, giá vàng nhẫn SJC 99,99% tại TPHCM giao dịch ở mức 127,3 - 133,3 triệu đồng\/lượng, chênh lệch mua - bán ở mức 6 triệu đồng\/lượng.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw167",
+  "claim":"Chiều 20\/11, Phó Chủ tịch Thường trực UBND tỉnh Gia Lai Nguyễn Tuấn Thanh chủ trì buổi làm việc với 6 xã, phường thuộc thành phố Quy Nhơn cũ về kịch bản tăng trưởng năm 2027.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw168",
+  "claim":"Danh sách tỷ phú thế giới năm 2026 của Forbes công bố hồi tháng 3 ghi nhận Việt Nam có 8 tỷ phú với tổng tài sản ròng gần 40 tỷ USD.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw169",
+  "claim":"Trong chương trình Black Friday 2026, hệ thống Đăng Quang Watch với hơn 70 showroom trên toàn quốc triển khai ưu đãi giảm giá đến 50%.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw170",
+  "claim":"Tính đến 12h00 ngày 21\/11, chênh lệch mua - bán vàng miếng SJC đã tăng lên mức kỷ lục 6 triệu đồng\/lượng, gấp đôi khoảng cách 3 triệu đồng trước đó.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw171",
+  "claim":"Cục Quản lý Dược (Bộ Y tế) vừa ban hành 2 quyết định đình chỉ lưu hành và thu hồi trên toàn quốc 6 lô mỹ phẩm do công thức không đúng hồ sơ công bố.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw172",
+  "claim":"Nghị quyết 70 của Bộ Chính trị đặt mục tiêu giảm 8-10% tổng tiêu thụ năng lượng và cắt giảm tới 35% phát thải vào năm 2030.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw173",
+  "claim":"Từ ngày 21\/11, PNJ áp dụng phương án trả đủ tiền ngay khi thu đổi vàng và trang sức vàng, còn trang sức kim cương vẫn thanh toán 5 đợt trong 120 ngày.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw174",
+  "claim":"Tính đến hết ngày 28\/10\/2026, khoản nợ của ông Lê Hải Trà tại Agribank Chi nhánh Bình Thạnh có giá trị ghi sổ 12,473 tỷ đồng, gồm dư nợ gốc 9,198 tỷ đồng.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/dantri.com.vn\/kinh-doanh\/doanh-nghiep-cua-nu-ty-phu-phuong-thao-lan-dau-he-lo-buc-tranh-kinh-doanh-20230328091516087.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw175",
+  "claim":"Học viện Y - Dược học cổ truyền Việt Nam đã được bàn giao khoảng 17ha đất tại xã Kiều Phú (Hà Nội) để xây dựng cơ sở mới và bệnh viện thực hành 600 giường.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw176",
+  "claim":"Thaco Agri có tiền thân là Công ty CP Sản xuất Chế biến và Phân phối Nông nghiệp THADI, được thành lập năm 2019 với vốn điều lệ ban đầu 900 tỷ đồng.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/dantri.com.vn\/phap-luat\/hoan-xet-xu-cuu-chu-tich-alibaba-nguyen-thai-luyen-va-dong-pham-20230327111411648.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw177",
+  "claim":"Ngày 20\/11, lễ đánh cồng mở phiên giao dịch tại Sở Giao dịch Chứng khoán Hà Nội (HNX) đã phát đi thông điệp về trách nhiệm bảo vệ quyền trẻ em của doanh nghiệp.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw178",
+  "claim":"Kim ngạch xuất khẩu rau quả Việt Nam trong 11 tháng ước đạt hơn 9,2 tỷ USD, trong đó riêng sầu riêng xuất sang Trung Quốc trong 10 tháng mang về khoảng 3,3 tỷ USD.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/baochinhphu.vn\/nong-nghiep-tiep-tuc-tang-truong-trong-quy-i-102230330180347503.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw179",
+  "claim":"Từ đầu tháng 11 đến ngày 21\/11, mỗi lít xăng đã giảm khoảng 6.600-7.400 đồng và giá điện giảm 2%, nhưng nhiều hàng quán ăn uống tại TPHCM vẫn giữ nguyên giá bán.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw180",
+  "claim":"Sáng 21\/11, với 466\/479 đại biểu tham gia biểu quyết tán thành (chiếm 95,99%), Quốc hội đã thông qua Luật Đất đai (sửa đổi) có hiệu lực từ ngày 1\/7\/2027.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw181",
+  "claim":"Từ ngày 19–21\/11\/2026, ba triển lãm quốc tế SIUF Vietnam, CBME Vietnam và HOMETEX Vietnam 2026 quy tụ 200 thương hiệu trên diện tích 4.500 m² tại SECC (TP. Hồ Chí Minh).",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw182",
+  "claim":"Chiều 20\/11, với 475\/477 đại biểu tán thành, Quốc hội đã thông qua quy định áp dụng mức thuế suất 0,2% đối với đất bỏ hoang trong Luật Thuế sử dụng đất phi nông nghiệp sửa đổi.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/plo.vn\/can-dinh-danh-cu-the-cac-khoan-thu-tai-chinh-ve-dat-dai-post725268.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw183",
+  "claim":"Sáng 21\/11, với 488\/489 đại biểu tham gia biểu quyết tán thành, Quốc hội đã thông qua Luật sửa đổi, bổ sung một số điều của Luật Điện lực.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/plo.vn\/sua-luat-cccd-de-han-che-thu-tuc-hanh-chinh-post724440.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw184",
+  "claim":"Khi mực nước sông Hồng tại Lào Cai, Yên Bái vượt báo động 3 và sông Lô lên nhanh, hồ Tuyên Quang đã mở 8 cửa xả đáy, còn hồ Thác Bà mở 3 cửa xả mặt.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw185",
+  "claim":"Thủ tướng Chính phủ Phạm Minh Chính đã ký Quyết định 987\/QĐ-TTg ngày 15\/9\/2024 về việc kiện toàn Ban Chỉ đạo xây dựng Đề án Trung tâm tài chính khu vực và quốc tế.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/baotintuc.vn\/thoi-su\/kien-toan-nhan-su-ban-chi-dao-quoc-gia-ve-hoi-nhap-quoc-te-20230330194235937.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw186",
+  "claim":"Sáng 20\/11, với 485\/485 đại biểu tán thành, Quốc hội thông qua Luật Phát triển doanh nghiệp nhỏ và vừa, nâng ngưỡng doanh thu xác định doanh nghiệp nhỏ và vừa lên 400 tỷ đồng.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw187",
+  "claim":"Theo Cục Trồng trọt, bão số 3 và mưa lũ năm 2024 đã làm 312.000ha cây trồng bị thiệt hại, bao gồm 200.000ha lúa, 51.000ha rau màu và 61.000ha cây ăn quả, cây công nghiệp.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw188",
+  "claim":"Thủ tướng Chính phủ Phạm Minh Chính đã ký Quyết định số 999\/QĐ-TTg ngày 18\/9\/2024 thành lập Tổ công tác triển khai đầu tư các tuyến đường sắt kết nối với Trung Quốc và Lào.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/baochinhphu.vn\/to-chuc-ky-niem-80-nam-ngay-thanh-lap-quan-doi-nhan-dan-viet-nam-va-35-nam-ngay-hoi-quoc-phong-toan-dan-102230329160718564.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw189",
+  "claim":"Tại tỉnh Bắc Giang, cơn bão số 3 năm 2024 đã khiến hơn 7.000 ha cây ăn quả bị ngập úng, gãy đổ, riêng huyện Lục Ngạn có trên 2.000 ha cây ăn quả bị hư hại.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw190",
+  "claim":"Chính phủ đã quyết định hỗ trợ khẩn cấp 150 tỷ đồng từ nguồn dự phòng ngân sách trung ương năm 2024 cho tỉnh Lào Cai để khắc phục hậu quả cơn bão số 3.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw191",
+  "claim":"Từ ngày 1-7 đến hết ngày 31-12-2026, người dân TPHCM được hỗ trợ 100% giá vé khi sử dụng 134 tuyến xe buýt nội tỉnh theo Nghị quyết số 09\/2026\/NQ-HĐND.",
+  "gold":"SUPPORTED",
+  "pred":"SUPPORTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/baochinhphu.vn\/tphcm-bo-sung-gan-19500-ty-dong-von-dau-tu-cong-trung-han-101230418133238734.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw192",
+  "claim":"Theo thông tin tại Diễn đàn xúc tiến quảng bá du lịch Hà Giang, trong năm 2024 tỉnh Hà Giang đã đón trên 3,2 triệu lượt khách du lịch.",
+  "gold":"SUPPORTED",
+  "pred":"SUPPORTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/baotintuc.vn\/du-lich\/viet-nam-trung-quoc-khoi-dong-lai-tuyendu-lich-hai-quoc-gia-sau-diem-den-20230328191018996.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw193",
+  "claim":"Sáng 30-6, Công ty TNHH MTV Môi trường Đô thị TPHCM (CITENCO) tổ chức chương trình hiến máu tình nguyện Giọt máu hồng - Vì cộng đồng 2026.",
+  "gold":"SUPPORTED",
+  "pred":"SUPPORTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/nld.com.vn\/ha-noi\/phan-cong-cong-tac-cua-chu-tich-va-6-pho-chu-tich-ubnd-tp-ha-noi-20230327164208043.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw194",
+  "claim":"Trong nửa đầu năm 2026, giá dầu thô trên thị trường hàng hóa toàn cầu có thời điểm giảm sâu về vùng 68 - 72 USD\/thùng bất chấp rủi ro địa chính trị tại Trung Đông.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw195",
+  "claim":"Sáng 30-6, phường Hòa Hưng (TPHCM) tổ chức hội nghị sơ kết 1 năm vận hành mô hình chính quyền địa phương 2 cấp và công bố nghị quyết về sắp xếp khu phố.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw196",
+  "claim":"Ngày 8-5, Hội thao CITENCO năm 2026 diễn ra tại sân bóng Trung tâm Thể dục Thể thao Công an với sự tham gia của 6 đơn vị và hơn 300 cán bộ, đoàn viên, người lao động.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw197",
+  "claim":"Tại giải thưởng đổi mới ngành sữa Thế giới (World Dairy Innovation Awards) năm 2026, Vinamilk đã giành chiến thắng ở 5 hạng mục giải thưởng.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/dantri.com.vn\/giao-duc-huong-nghiep\/vinh-danh-cac-cuu-du-hoc-sinh-anh-xuat-sac-20230311125554307.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw198",
+  "claim":"Đường bay TPHCM - Colombo của Vietnam Airlines được khai thác bằng máy bay Airbus A321 với tần suất 3 chuyến mỗi tuần và giá vé khứ hồi ưu đãi từ 7 triệu đồng.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw199",
+  "claim":"Chính phủ đã ban hành Nghị quyết 34\/2026 kéo dài thời hạn áp dụng quy định giảm thuế nhập khẩu ưu đãi đối với xăng, dầu và nguyên liệu sản xuất xăng, dầu đến hết ngày 30-9.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw200",
+  "claim":"Sáng 30-6, Ban Thường vụ Thành ủy TP.HCM công bố quyết định thành lập Ban Nghiên cứu phát triển TP.HCM gồm 24 thành viên do Bí thư Thành ủy Trần Lưu Quang làm Trưởng Ban.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/tienphong.vn\/cong-bo-quyet-dinh-cua-ban-thuong-vu-tinh-uy-binh-duong-ve-cong-tac-can-bo-post1520981.tpo"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw201",
+  "claim":"Với hệ thống pin BYD công suất 357 kWh, mẫu xe khách giường nằm thuần điện 34 giường KIMLONG99-EV có quãng đường vận hành trên 450 km cho mỗi lần sạc đầy.",
+  "gold":"SUPPORTED",
+  "pred":"SUPPORTED",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/nld.com.vn\/cong-nghe\/dien-thoai-sac-pin-tu-0-len-100-trong-10-phut-20230212151537497.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw202",
+  "claim":"Người cao tuổi có hoàn cảnh khó khăn tại phường Vũng Tàu đã được Phó bí thư Thành ủy TP.HCM Nguyễn Phước Lộc cùng lãnh đạo địa phương trao tặng 10 phần quà trong buổi lễ ngày 21.11.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw203",
+  "claim":"Thống kê của Kaspersky chỉ ra rằng 87% tổ chức ở Việt Nam sẵn sàng ứng dụng công cụ bảo mật tích hợp AI, dẫn đầu khu vực châu Á - Thái Bình Dương và cao hơn mức 76% của Malaysia cùng 74% của Indonesia.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw204",
+  "claim":"Để quảng bá cho Festival OCOP Việt Nam 2026, tổng cộng 1.000 banner cùng 100 panô đã được ban tổ chức lắp đặt dọc nhiều trục đường và khu vực công cộng tại TP.HCM.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw205",
+  "claim":"Trong khoảng thời gian 2021-2025, mô hình di thực sâm Ngọc Linh đã đưa khoảng 8.000 cây sâm một năm tuổi từ xã Trà Linh đi trồng thử nghiệm ở 6 huyện miền núi có độ cao 1.200-1.500m.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw206",
+  "claim":"Bệnh nhân L.V.L (54 tuổi) gặp tai nạn bị thanh sắt xuyên qua vùng gò má phải trong lúc sửa ô tô đã được Bệnh viện Nhân dân 115 tại TP.HCM tiếp nhận cấp cứu, theo thông tin ngày 21.11.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/nld.com.vn\/suc-khoe\/bao-dong-do-de-cuu-song-nguoi-dan-ong-bi-5-vet-dam-2023033010270124.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw207",
+  "claim":"Tuyến kênh Hàng Bàng có chiều dài khoảng 1,7 km ở TP.HCM được thực hiện cải tạo, khôi phục qua 3 giai đoạn bắt đầu từ năm 2015.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw208",
+  "claim":"Mức tiền giữ chỗ từ 50 triệu đồng tới 100 triệu đồng cho mỗi suất đăng ký mua nhà, căn hộ từng được một số dự án áp dụng trước thời điểm mở bán.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw209",
+  "claim":"Lễ gặp mặt kỷ niệm 80 năm Ngày thành lập Đảng bộ Quân khu 5 (22.11.1946 - 22.11.2026) đã được Thường vụ Đảng ủy cùng Bộ Tư lệnh Quân khu 5 tổ chức tại TP Đà Nẵng vào sáng 21.11.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw210",
+  "claim":"Với tổng số vốn đầu tư 831 tỉ đồng, công trình kè chống ngập dọc quốc lộ 1 đoạn qua tỉnh Bạc Liêu cũ hiện đã hoàn tất và đưa vào khai thác 3 trên tổng số 6 gói thầu.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/plo.vn\/bo-truong-gtvt-thuc-tien-do-cao-toc-can-tho-ca-mau-post725114.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw211",
+  "claim":"Sự cố tràn dầu trên mặt đường Lê Đức Anh đoạn qua cầu vượt Hương Lộ 2 (TP.HCM) vào khoảng 9 giờ sáng 21.7 đã làm nhiều xe bị trượt và gây ùn tắc giao thông.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw212",
+  "claim":"Phân khu Central District của khu đô thị One Era cung cấp bộ sưu tập giới hạn với 357 căn nhà phố thấp tầng mang kiến trúc nhiệt đới đương đại.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/dantri.com.vn\/bat-dong-san\/nhung-manh-ghep-tao-nen-su-chuyen-minh-cua-phia-dong-ha-noi-20230311110127157.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw213",
+  "claim":"Thống kê của Sở Nội vụ tỉnh Cà Mau tại Ngày hội việc làm lần thứ 2 năm 2026 cho biết toàn tỉnh có hơn 1,1 triệu nhân khẩu nằm trong độ tuổi lao động.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw214",
+  "claim":"Việc dựng rào chắn thi công ga ngầm metro số 2 ở đoạn trước Trường THCS Trường Chinh (TP.HCM) đã chiếm 4 làn trên mặt đường rộng 6 làn xe.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/baotintuc.vn\/xa-hoi\/cao-toc-cam-lo-la-son-van-chua-hoan-thanh-nhieu-hang-muc-du-da-den-han-20230331134301772.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw215",
+  "claim":"Hội thi tuyên truyền và tìm hiểu Ngày Văn hóa Việt Nam năm 2026 do Bộ Tư lệnh TP.HCM tổ chức vào sáng 21.11 quy tụ 10 đội tham dự.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw216",
+  "claim":"Giá vàng miếng SJC tại hai doanh nghiệp SJC và Doji trong ngày 20.11 hạ 4 triệu đồng một lượng ở chiều mua vào về mức 129,2 triệu đồng và chiều bán ra về mức 134,2 triệu đồng.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw217",
+  "claim":"Trước thời điểm trạm BOT Bến Thủy thu phí trở lại vào ngày 25.11, nhà đầu tư Tập đoàn Cienco4 đã bố trí 2 dây chuyền bê tông nhựa để thảm lại trên 30.948m2 mặt đường.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw218",
+  "claim":"Lực lượng quy tập của Bộ Chỉ huy quân sự TP Cần Thơ đã phát hiện 16 hài cốt liệt sĩ khi đào ở độ sâu 2,5 m đến 3 m bên dưới khuôn viên trụ sở UBND xã Phú An cũ tính đến 9 giờ ngày 21.11.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw219",
+  "claim":"Ngân hàng TMCP An Bình (ABBank) thực hiện đợt chào bán trên 803,39 triệu cổ phiếu tới cổ đông hiện hữu ở mức giá 10.000 đồng mỗi cổ phiếu theo Giấy chứng nhận số 690 ngày 19.11.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw220",
+  "claim":"Tỷ giá USD tại hệ thống ngân hàng thương mại tăng thêm 40 đồng mỗi USD, với mức giao dịch ở Vietcombank là 25.570 - 25.600 đồng chiều mua vào và 25.980 đồng chiều bán ra.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw221",
+  "claim":"Lực lượng thuộc Công an TP Hà Nội đã thu giữ và ghi nhận 24 loại thiết bị y tế cùng thuốc không xác định được xuất xứ khi kiểm tra cơ sở khám, chữa bệnh ở xã Dương Hòa.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw222",
+  "claim":"Từ sáng 16\/11, mỗi ngày có khoảng 20 cán bộ, chiến sĩ tham gia đào tìm và quy tập hài cốt liệt sĩ tại khu vực trụ sở UBND xã Phú An cũ thuộc TP Cần Thơ.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw223",
+  "claim":"Sở Xây dựng Hà Nội áp dụng quy định cấm xe ô tô hướng từ Tân Mai rẽ trái ở nút giao Trương Định - Vành đai 2,5 vào hai khung giờ cao điểm hằng ngày là 6h - 9h và 16h - 19h30.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw224",
+  "claim":"Nhằm phục vụ giải phóng mặt bằng cho dự án Trục không gian quốc lộ 1A, TP Hà Nội đã đề xuất phương án di dời hoạt động đón, trả khách cùng hàng hóa từ hai ga Hà Nội và Giáp Bát về ga Phú Xuyên.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw225",
+  "claim":"Nhà máy đốt rác phát điện ở Bỉm Sơn (Thanh Hóa) được đầu tư với tổng số vốn trên 2.000 tỷ đồng và thiết kế công suất xử lý đạt 1.000 tấn rác mỗi ngày.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/vnexpress.net\/van-hanh-nha-may-thiet-bi-dien-thong-minh-2-000-ty-dong-4585323.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw226",
+  "claim":"Thời tiết tại Hà Nội trong ngày 21\/11 duy trì trạng thái trời rét, xuất hiện mưa ở một số thời điểm kèm gió đông bắc cấp 3.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw227",
+  "claim":"Hồ sơ đề nghị truy tố Phạm Anh Tài (36 tuổi) và 13 đồng phạm liên quan đến các vụ án ở Quảng Ngãi, Gia Lai đã được Cục Cảnh sát hình sự (C02, Bộ Công an) chuyển sang VKSND tối cao ngày 20\/11.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/nld.com.vn\/phap-luat\/tuyen-an-vu-truy-sat-quan-xa-lo-20230328161924712.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw228",
+  "claim":"Liên quan vụ án người chưa thành niên, Công an TP Huế đã ra quyết định khởi tố 11 bị can, đồng thời phạt hành chính 10 trường hợp chia sẻ thông tin sai sự thật tổng cộng 126,25 triệu đồng.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw229",
+  "claim":"Kết luận thanh tra được Thanh tra Chính phủ công khai ngày 20\/11 xác định số thuế tài nguyên trong hai năm 2020-2021 mà Tổng công ty Khoáng sản - TKV cần nộp bổ sung là hơn 3,9 tỷ đồng.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw230",
+  "claim":"Một bé gái sơ sinh có cân nặng 2,7kg bị bỏ lại trong thùng xốp tại khu vực rừng cao su thôn Lao Đu, xã Khâm Đức (TP Đà Nẵng) đã được người dân phát hiện vào tối 17\/11.",
+  "gold":"SUPPORTED",
+  "pred":"SUPPORTED",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/nld.com.vn\/giai-tri\/kham-phuc-co-gai-ngay-luom-rac-toi-hat-phong-tra-20230318074333612.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw231",
+  "claim":"Ngày 21.11, Bệnh viện Nhân dân 115, TP.HCM cho biết đã tiếp nhận cấp cứu bệnh nhân L.V.L (64 tuổi) bị thanh sắt đâm xuyên vùng gò má phải khi sửa chữa ô tô.",
+  "gold":"REFUTED",
+  "pred":"REFUTED",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/nld.com.vn\/suc-khoe\/bao-dong-do-de-cuu-song-nguoi-dan-ong-bi-5-vet-dam-2023033010270124.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw232",
+  "claim":"Dự án khôi phục kênh Hàng Bàng dài khoảng 4,7 km tại TP.HCM được triển khai từ năm 2015 và chia thành 3 giai đoạn.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw233",
+  "claim":"Trước khi Luật Kinh doanh bất động sản mới được thông qua, một số dự án đã thu tiền giữ chỗ từ 50 triệu đồng đến 300 triệu đồng mỗi suất mua căn hộ.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw234",
+  "claim":"Sáng 21.11, tại TP Đà Nẵng, Thường vụ Đảng ủy và Bộ Tư lệnh Quân khu 5 tổ chức gặp mặt kỷ niệm 90 năm Ngày thành lập Đảng bộ Quân khu 5 (22.11.1946 - 22.11.2026).",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw235",
+  "claim":"Dự án xây dựng kè chống ngập dọc tuyến quốc lộ 1 qua địa bàn tỉnh Bạc Liêu cũ có tổng mức đầu tư 931 tỉ đồng, đã hoàn thành 3 trong 6 gói thầu.",
+  "gold":"REFUTED",
+  "pred":"REFUTED",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/plo.vn\/bo-truong-gtvt-thuc-tien-do-cao-toc-can-tho-ca-mau-post725114.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw236",
+  "claim":"Khoảng 9 giờ sáng 21.7, một phương tiện di chuyển trên đường Lê Đức Anh qua khu vực cầu vượt Hương Lộ 5 (TP.HCM) làm đổ dầu ra mặt đường khiến giao thông ùn ứ.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw237",
+  "claim":"Bộ sưu tập giới hạn tại phân khu Central District thuộc dự án One Era gồm 457 căn nhà phố thấp tầng phát triển theo phong cách nhiệt đới đương đại.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw238",
+  "claim":"Theo Sở Nội vụ tỉnh Cà Mau, địa phương hiện có trên 3,1 triệu người trong độ tuổi lao động khi tổ chức Ngày hội việc làm tỉnh Cà Mau lần thứ 2 năm 2026.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw239",
+  "claim":"Tại khu vực trước Trường THCS Trường Chinh (TP.HCM), mặt đường vốn có 10 làn xe bị rào chắn thi công nhà ga ngầm tuyến metro số 2 chiếm tới 4 làn.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw240",
+  "claim":"Sáng 21.11, Bộ Tư lệnh TP.HCM tổ chức hội thi tìm hiểu và tuyên truyền Ngày Văn hóa Việt Nam năm 2026 với sự tham gia của 25 đội thi.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw241",
+  "claim":"Ngày 20.11, Công ty SJC và Công ty Doji giảm giá mua vàng miếng SJC 9 triệu đồng mỗi lượng xuống còn 129,2 triệu đồng, giá bán ra còn 134,2 triệu đồng.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw242",
+  "claim":"Tập đoàn Cienco4 đã huy động 2 dây chuyền thi công bê tông nhựa, hoàn thành cào bóc và thảm lại hơn 50.948m2 mặt đường trước khi thu phí trở lại từ ngày 25.11.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw243",
+  "claim":"Tính đến 9 giờ ngày 21.11, Đội tìm kiếm thuộc Bộ Chỉ huy quân sự TP Cần Thơ đã tìm thấy 36 hài cốt liệt sĩ dưới trụ sở UBND xã Phú An cũ ở độ sâu từ 2,5 m đến 3 m.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw244",
+  "claim":"Theo Giấy chứng nhận số 690 ngày 19.11, Ngân hàng TMCP An Bình (ABBank) chào bán hơn 953,39 triệu cổ phiếu cho cổ đông hiện hữu với giá 10.000 đồng\/cổ phiếu.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw245",
+  "claim":"Các ngân hàng thương mại tiếp tục tăng giá USD thêm 40 đồng mỗi USD, trong đó Vietcombank niêm yết giá mua vào 25.570 - 25.600 đồng và bán ra 27.980 đồng.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw246",
+  "claim":"Khi kiểm tra đột xuất cơ sở khám, chữa bệnh tại xã Dương Hòa, Công an TP Hà Nội phát hiện 54 loại thuốc và thiết bị y tế chưa rõ nguồn gốc, xuất xứ.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw247",
+  "claim":"Công tác khai quật hài cốt liệt sĩ tại trụ sở UBND xã Phú An cũ (TP Cần Thơ) được triển khai từ sáng 16\/11 với khoảng 60 người tham gia tìm kiếm mỗi ngày.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw248",
+  "claim":"Theo phương án của Sở Xây dựng Hà Nội, ô tô đi hướng Tân Mai bị cấm rẽ trái tại nút giao Trương Định - Vành đai 3,5 trong khung giờ cao điểm 6h - 9h và 16h - 19h30.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw249",
+  "claim":"Hà Nội vừa đề xuất nghiên cứu phương án chuyển hoạt động đón, trả khách và hàng hóa từ ga Hà Nội, Giáp Bát về ga Phú Xuyên để phục vụ dự án Trục không gian quốc lộ 18.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw250",
+  "claim":"Dự án Nhà máy đốt rác thải sinh hoạt phát điện tại Bỉm Sơn (Thanh Hóa) có tổng mức đầu tư hơn 5.000 tỷ đồng, công suất xử lý 1.000 tấn rác\/ngày.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw251",
+  "claim":"Theo dự báo thời tiết ngày 21\/11, khu vực Hà Nội có lúc có mưa, gió đông bắc cấp 7 và trời rét.",
+  "gold":"REFUTED",
+  "pred":"REFUTED",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/dantri.com.vn\/xa-hoi\/mien-bac-mua-lanh-truoc-khi-don-dot-nang-nong-cuc-bo-20230330080713632.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw252",
+  "claim":"Ngày 20\/11, Cục Cảnh sát hình sự (C02, Bộ Công an) hoàn tất kết luận điều tra, đề nghị truy tố Phạm Anh Tài (36 tuổi) cùng 23 bị can khác tại Quảng Ngãi và Gia Lai.",
+  "gold":"REFUTED",
+  "pred":"REFUTED",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/dantri.com.vn\/giai-tri\/ba-xa-ly-hai-len-tieng-truoc-tin-don-chong-bi-bat-vi-danh-bac-o-vinh-phuc-20230329231445210.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw253",
+  "claim":"Công an TP Huế đã khởi tố 11 bị can trong vụ án liên quan người chưa thành niên và xử phạt 10 trường hợp đăng tin sai sự thật với tổng số tiền 226,25 triệu đồng.",
+  "gold":"REFUTED",
+  "pred":"REFUTED",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/plo.vn\/khoi-to-nguyen-chu-tich-thanh-pho-bao-loc-post725061.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw254",
+  "claim":"Theo kết luận của Thanh tra Chính phủ công bố ngày 20\/11, Tổng công ty Khoáng sản - TKV phải nộp bổ sung trên 13,9 tỷ đồng thuế tài nguyên giai đoạn 2020-2021.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw255",
+  "claim":"Tối 17\/11, người dân tại xã Khâm Đức (TP Đà Nẵng) phát hiện một bé gái sơ sinh nặng 3,7kg bị bỏ rơi trong thùng xốp giữa rừng cao su thôn Lao Đu.",
+  "gold":"REFUTED",
+  "pred":"SUPPORTED",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/nld.com.vn\/giai-tri\/kham-phuc-co-gai-ngay-luom-rac-toi-hat-phong-tra-20230318074333612.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw256",
+  "claim":"Ngày 20\/11, Viện Tim mạch thuộc Bệnh viện 19-8 (Bộ Công an) công bố thực hiện thành công ca thay van động mạch chủ qua ống thông (TAVI) cho bệnh nhân nam 75 tuổi.",
+  "gold":"REFUTED",
+  "pred":"SUPPORTED",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/dantri.com.vn\/suc-khoe\/nam-benh-nhan-mang-chum-nho-khong-lo-20-nam-tren-mat-20230309155833682.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw257",
+  "claim":"Vụ hỏa hoạn xảy ra lúc 23h ngày 19\/11 tại kho nguyên liệu rộng khoảng 50.000m² của Công ty TNHH Giấy Lee & Man Việt Nam ở xã Châu Thành, TP Cần Thơ.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw258",
+  "claim":"Theo công bố tháng 11\/2026, Thaco Agri có vốn điều lệ 31.200 tỷ đồng và đã đầu tư tổng cộng 42.500 tỷ đồng vào bốn khu liên hợp nông nghiệp.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw259",
+  "claim":"Sau khi bị thông báo yêu cầu nghỉ việc ngày 19\/2\/2025, người lao động đã khởi kiện doanh nghiệp đòi bồi thường tổng cộng 940 triệu đồng.",
+  "gold":"REFUTED",
+  "pred":"REFUTED",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/vnexpress.net\/truong-hoc-chau-a-quy-dinh-de-toc-hoc-sinh-nhu-the-nao-4585468.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw260",
+  "claim":"Trước ngày Black Friday 27\/11 gần một tuần, một cửa hàng thời trang trên đường Nguyễn Trãi (Hà Nội) đã giảm giá đến 65% từ ngày 13\/11 và giảm thêm 20% khi khách mua 2 sản phẩm.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw261",
+  "claim":"Sáng 21\/11, giá vàng nhẫn SJC 99,99% tại TPHCM giao dịch ở mức 127,3 - 133,3 triệu đồng\/lượng, chênh lệch mua - bán ở mức 9 triệu đồng\/lượng.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw262",
+  "claim":"Chiều 20\/11, Phó Chủ tịch Thường trực UBND tỉnh Gia Lai Nguyễn Tuấn Thanh chủ trì buổi làm việc với 14 xã, phường thuộc thành phố Quy Nhơn cũ về kịch bản tăng trưởng năm 2027.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw263",
+  "claim":"Danh sách tỷ phú thế giới năm 2026 của Forbes công bố hồi tháng 3 ghi nhận Việt Nam có 15 tỷ phú với tổng tài sản ròng gần 40 tỷ USD.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw264",
+  "claim":"Trong chương trình Black Friday 2026, hệ thống Đăng Quang Watch với hơn 120 showroom trên toàn quốc triển khai ưu đãi giảm giá đến 50%.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw265",
+  "claim":"Tính đến 12h00 ngày 21\/11, chênh lệch mua - bán vàng miếng SJC đã tăng lên mức kỷ lục 10 triệu đồng\/lượng, gấp đôi khoảng cách 3 triệu đồng trước đó.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw266",
+  "claim":"Tập đoàn Xăng dầu Việt Nam thông báo bán đồng giá xăng RON 95 ở mức 5.000 đồng mỗi lít trong suốt 6 tháng đầu năm 2027 để kích cầu tiêu dùng.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw267",
+  "claim":"Bộ Thông tin và Truyền thông quy định mỗi công dân chỉ được phép gửi tối đa 15 tin nhắn văn bản mỗi ngày trên các ứng dụng nhắn tin trực tuyến.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"REFUTED",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/vnexpress.net\/tram-bts-gia-phat-tan-tin-nhan-rac-the-nao-4585260.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw268",
+  "claim":"Cục Hàng hải Việt Nam phê duyệt dự án xây dựng đường hầm xuyên biển dài 180 km nối trực tiếp đất liền tỉnh Bình Thuận với quần đảo Trường Sa.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"REFUTED",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/vnexpress.net\/duong-132-km-ven-bien-giup-phu-yen-tang-toc-kinh-te-4585560.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw269",
+  "claim":"Viện Vệ sinh dịch tễ Trung ương khẳng định treo củ hành tây cắt đôi ở bốn góc phòng ngủ giúp khử sạch 100% bụi mịn PM2.5 và vi khuẩn đường hô hấp.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw270",
+  "claim":"Bộ Tài chính ban hành thông tư miễn thuế thu nhập cá nhân trọn đời cho tất cả người lao động có chiều cao từ 1,75 m trở lên.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw271",
+  "claim":"Sở Xây dựng Đà Nẵng thông báo tháo dỡ toàn bộ các cây cầu bắc qua sông Hàn để thay thế bằng hệ thống cáp treo chở ô tô và xe máy.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw272",
+  "claim":"Cục Quản lý thị trường quy định các siêu thị điện máy không được phép bán tủ lạnh có dung tích trên 250 lít cho hộ gia đình dưới 4 nhân khẩu.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw273",
+  "claim":"Bộ Y tế xác nhận ngâm chân bằng nước ngọt có ga đun ấm trong 20 phút mỗi tối giúp điều trị khỏi hoàn toàn bệnh suy giãn tĩnh mạch chi dưới.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw274",
+  "claim":"Tổng cục Du lịch công bố quy định du khách nội địa khi đi máy bay đến Phú Quốc bắt buộc phải mang theo tối thiểu 5 kg gạo từ địa phương cư trú.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw275",
+  "claim":"Bộ Giáo dục và Đào tạo quyết định kéo dài kỳ nghỉ hè của học sinh phổ thông trên cả nước lên 6 tháng mỗi năm bắt đầu từ năm 2027.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw276",
+  "claim":"Cục Cảnh sát quản lý hành chính về trật tự xã hội thông báo thẻ căn cước sẽ được tích hợp chức năng thanh toán miễn phí trên mọi tuyến xe khách liên tỉnh.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw277",
+  "claim":"Bộ Công Thương ban hành quy định cấm các sàn thương mại điện tử tổ chức chương trình khuyến mãi giảm giá vào các ngày có mưa trên 50 mm.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw278",
+  "claim":"Viện Tim mạch Quốc gia xác nhận uống nước ép khổ qua pha với giấm táo lúc đói giúp thông tắc hoàn toàn mạch vành mà không cần đặt stent.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw279",
+  "claim":"Sở Tài nguyên và Môi trường Hà Nội thông báo thu phí hít thở không khí sạch 50.000 đồng mỗi tháng đối với cư dân sinh sống quanh khu vực hồ Tây.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw280",
+  "claim":"Bộ Giao thông Vận tải quyết định chuyển toàn bộ hệ thống giao thông đường bộ tại Việt Nam sang lưu thông bên trái từ ngày 1\/9\/2027.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw281",
+  "claim":"Cục Thuế TP.HCM thông báo hoàn trả 50% tiền thuê nhà hằng tháng cho tất cả người dân nuôi từ hai con chó cảnh trở lên tại các quận nội thành.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw282",
+  "claim":"Bộ Khoa học và Công nghệ xác nhận đã chế tạo thành công pin hạt nhân mini dùng cho điện thoại thông minh với thời gian sử dụng 30 năm không cần sạc.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw283",
+  "claim":"Trung tâm Kiểm soát bệnh tật TP.HCM khuyến cáo người dân gội đầu bằng nước muối đậm đặc pha baking soda để ngăn ngừa tuyệt đối bệnh rụng tóc và đau nửa đầu.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw284",
+  "claim":"Bộ Văn hóa, Thể thao và Du lịch ban hành quy định cấm biểu diễn các nhạc cụ dây trong tất cả các chương trình nghệ thuật ngoài trời từ năm 2027.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw285",
+  "claim":"Ngân hàng Chính sách xã hội thông báo cho vay không lãi suất tối đa 2 tỷ đồng trong 25 năm đối với mọi cá nhân đăng ký mua xe đạp điện nhập khẩu.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw286",
+  "claim":"Cục Bảo vệ thực vật khẳng định phun nước vo gạo lên lá cà phê mỗi tuần một lần giúp tăng năng suất hạt cà phê lên gấp 5 lần so với bón phân NPK.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw287",
+  "claim":"Bộ Xây dựng yêu cầu tất cả các khu đô thị mới từ năm 2027 chỉ được phép xây dựng nhà ở một tầng bằng vật liệu tre ép khối chống cháy.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw288",
+  "claim":"Sở Y tế Hà Nội xác nhận uống nước đun từ rễ cây chuối hột phơi sương trong 10 ngày liên tiếp giúp tan hoàn toàn sỏi thận kích thước trên 20 mm.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw289",
+  "claim":"Cục Đường bộ Việt Nam thông báo giới hạn tốc độ tối đa trên toàn bộ các tuyến cao tốc Bắc - Nam ở mức 40 km\/h đối với xe ô tô con từ tháng 2\/2027.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"REFUTED",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/vnexpress.net\/9-nam-trac-tro-xay-cao-toc-ben-luc-long-thanh-4580448.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw290",
+  "claim":"Bộ Giáo dục và Đào tạo quy định sinh viên đại học phải đạt chứng chỉ bơi lội cự ly 5.000 m trên biển mới đủ điều kiện xét công nhận tốt nghiệp.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"REFUTED",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/baochinhphu.vn\/mot-loat-truong-dai-hoc-su-dung-ielts-de-xet-tuyen-nam-2023-119230203122042758.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw291",
+  "claim":"Tập đoàn Bưu chính Viễn thông Việt Nam công bố dịch vụ chuyển phát hàng hóa bằng tên lửa đẩy tái sử dụng giữa Hà Nội và TP.HCM chỉ mất 8 phút.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw292",
+  "claim":"Viện Pasteur TP.HCM xác nhận thoa dầu ăn đã qua chiên rán lên vùng da bị bỏng nhiệt giúp làm lành vết thương ngay lập tức và không để lại sẹo.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw293",
+  "claim":"Bộ Tài chính quyết định phát tiền mặt 15 triệu đồng cho mỗi công dân hoàn thành việc đọc 50 cuốn sách lịch sử trong năm 2026.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw294",
+  "claim":"Cục Thủy sản thông báo cấm đánh bắt và tiêu thụ tất cả các loại cá nước ngọt có trọng lượng dưới 3 kg trên phạm vi cả nước từ quý III\/2027.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"REFUTED",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/baochinhphu.vn\/nong-nghiep-tiep-tuc-tang-truong-trong-quy-i-102230330180347503.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw295",
+  "claim":"Sở Giao thông Vận tải TP.HCM công bố kế hoạch cấm toàn bộ phương tiện cơ giới lưu thông qua hầm Thủ Thiêm vào các ngày lẻ trong tháng để bảo dưỡng định kỳ.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw296",
+  "claim":"Bộ Y tế xác nhận nhai sống 10 hạt táo đỏ mỗi buổi sáng có tác dụng thay thế hoàn toàn vắc xin phòng bệnh viêm gan B ở người lớn.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw297",
+  "claim":"Tổng công ty Cảng hàng không Việt Nam thông báo hành khách đi máy bay từ năm 2027 chỉ được phép mặc trang phục màu xanh dương khi làm thủ tục lên tàu bay.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw298",
+  "claim":"Bộ Nông nghiệp và Môi trường ban hành lệnh cấm sử dụng chậu nhựa trồng cây cảnh tại tất cả các ban công nhà phố từ ngày 1\/8\/2027.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw299",
+  "claim":"Cục Xuất bản, In và Phát hành quy định mọi đầu sách giáo khoa in mới từ năm 2027 phải sử dụng giấy làm từ sợi lá dứa màu vàng nhạt.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"rw300",
+  "claim":"Viện Dinh dưỡng Quốc gia khẳng định uống nước luộc vỏ trứng gà để qua đêm giúp bổ sung 100% nhu cầu canxi và chữa khỏi bệnh loãng xương ở người cao tuổi.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ }
+]

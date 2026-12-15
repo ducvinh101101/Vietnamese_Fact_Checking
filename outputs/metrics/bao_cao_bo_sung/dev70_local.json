@@ -1,0 +1,1332 @@
+[
+ {
+  "id":"dv001",
+  "claim":"Chiều 21\/11, Quốc hội thông qua Luật Sở hữu trí tuệ sửa đổi nhằm bãi bỏ 18 thủ tục hành chính và cắt giảm 5 điều kiện kinh doanh từ ngày 1\/3\/2027.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/nld.com.vn\/cong-nghe\/phai-dat-su-tien-ich-xa-hoi-len-tren-20230310193027902.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv002",
+  "claim":"Từ ngày 16\/11, hãng chip Intel triển khai đợt cắt giảm nhân sự bộ phận IT toàn cầu, nâng tổng số người bị sa thải dưới thời CEO Lip-Bu Tan lên khoảng 27.800 người.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv003",
+  "claim":"Mẫu máy tính bảng Pad X9b Max của Honor trang bị màn hình 13 inch, pin 10.100 mAh và được mở bán tại Việt Nam với giá 12,99 triệu đồng cho bản 128 GB.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/nld.com.vn\/kinh-te\/choang-ngop-voi-doan-taxi-dien-cua-ti-phu-pham-nhat-vuong-20230323223312611.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv004",
+  "claim":"Theo Fox News ngày 20\/11, trung bình có khoảng 23 nghị sĩ vắng mặt trong mỗi cuộc bỏ phiếu ở Hạ viện Mỹ, và con số này tăng lên 31 người trong tuần qua.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/vnexpress.net\/cuu-thu-tuong-thaksin-san-sang-ve-thai-lan-chiu-an-tu-4585428.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv005",
+  "claim":"Ngày 20\/11, lực lượng phòng không quân đội Ba Lan đã theo dõi tổng cộng 11 mục tiêu có nguy cơ xâm nhập không phận, trong đó có 3 vật thể bay qua biên giới.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv006",
+  "claim":"Theo thông tin từ Không quân Ukraine, trong đêm 20 rạng sáng 21-11, phía Nga đã phóng 3 tên lửa đạn đạo cùng khoảng 148 máy bay không người lái (drone).",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv007",
+  "claim":"Sau khi Hungary rút lại quyền phủ quyết, các đại sứ EU đã thông qua đánh giá hệ thống pháp luật của Ukraine trong 4 lĩnh vực để chuyển cho 27 nước thành viên xem xét.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv008",
+  "claim":"Cục Cảnh sát hình sự (C02, Bộ Công an) xác định băng nhóm của Phạm Anh Tài (36 tuổi) đã gây ra 9 vụ trọng án làm 4 người thiệt mạng và ít nhất 8 người bị thương.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv009",
+  "claim":"Ngày 17-4, một người dân tại phường Nha Trang (Khánh Hòa) đã sơ suất chuyển nhầm 70 triệu đồng từ tài khoản Ngân hàng Nam Á sang tài khoản người khác tại Techcombank.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv010",
+  "claim":"Theo báo cáo của Văn phòng Ngân sách Quốc hội Mỹ, hải quân Mỹ đặt mục tiêu mở rộng hạm đội từ 286 lên 381 tàu chiến với chi phí đóng tàu bình quân khoảng 54 tỉ USD mỗi năm.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv011",
+  "claim":"Ngày 20.11, Thủ hiến bang Manipur (Ấn Độ) xác nhận có 11 người thiệt mạng trong vòng 48 giờ và hơn 180 bệnh nhân phải nhập viện điều trị do ngộ độc rượu.",
+  "gold":"SUPPORTED",
+  "pred":"SUPPORTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/baotintuc.vn\/y-te\/dong-nai-6-nguoi-nhap-vien-cap-cuu-nghi-do-ngo-doc-chat-gay-nghien-20230323100040526.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv012",
+  "claim":"Tổng thống Mỹ Donald Trump vừa ký đạo luật ngừng đúc đồng 1 xu nhằm giúp ngân sách tiết kiệm khoảng 85 triệu USD mỗi năm do chi phí sản xuất lên tới gần 4 xu.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv013",
+  "claim":"Sau khi giảm 14% trong phiên ngày 20.11 và mất 46% so với đỉnh tháng 10, vốn hóa của hãng chip NVIDIA đã bốc hơi khoảng 2.600 tỉ USD, lùi về mốc 3.000 tỉ USD.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv014",
+  "claim":"Luật Sở hữu trí tuệ sửa đổi có hiệu lực từ ngày 1\/3\/2027 giúp cắt giảm 5 điều kiện kinh doanh cùng 18 thủ tục hành chính sau khi được Quốc hội thông qua chiều 21\/11.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/baochinhphu.vn\/mien-dang-kiem-lan-dau-voi-xe-o-to-moi-tu-22-3-102230322064901545.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv015",
+  "claim":"Đợt tinh gọn bộ phận IT toàn cầu bắt đầu từ ngày 16\/11 đã đưa tổng số nhân viên bị cắt giảm tại hãng chip Intel dưới thời CEO Lip-Bu Tan lên 27.800 người.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv016",
+  "claim":"Tại thị trường Việt Nam, chiếc tablet Honor Pad X9b Max bản bộ nhớ 128 GB có màn hình 13 inch kèm viên pin 10.100 mAh được niêm yết ở mức giá 12,99 triệu đồng.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/nld.com.vn\/cong-nghe\/macbook-giam-gia-ca-chuc-trieu-dong-20221225095932943.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv017",
+  "claim":"Thống kê do Fox News công bố ngày 20\/11 cho thấy số nghị sĩ vắng mặt tại các phiên bỏ phiếu Hạ viện Mỹ tăng từ mức trung bình 23 người lên 31 người trong tuần qua.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv018",
+  "claim":"Tổng cộng 11 mục tiêu có khả năng đi vào không phận đã bị phòng không Ba Lan giám sát trong ngày 20\/11, với 3 vật thể thực sự vượt qua biên giới nước này.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv019",
+  "claim":"Không quân Ukraine cho biết lực lượng Nga đã sử dụng 148 drone kết hợp với 3 tên lửa đạn đạo trong đợt tập kích diễn ra đêm 20 rạng sáng 21-11.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/vnexpress.net\/ukraine-noi-nga-tap-kich-uav-vao-truong-hoc-4584419.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv020",
+  "claim":"Đánh giá về hệ thống pháp luật của Ukraine ở 4 lĩnh vực đã được các đại sứ EU chấp thuận sau khi Hungary bỏ phủ quyết, trước khi trình toàn bộ 27 quốc gia thành viên phê chuẩn.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/plo.vn\/quoc-hoi-thuy-dien-thong-qua-du-luat-gia-nhap-nato-post725200.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv021",
+  "claim":"Theo kết luận điều tra từ Cục Cảnh sát hình sự (C02, Bộ Công an), Phạm Anh Tài (36 tuổi) cùng đồng phạm liên quan tới 9 vụ trọng án khiến 4 người tử vong và tối thiểu 8 người bị thương.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv022",
+  "claim":"Chiều 21\/11, Quốc hội thông qua Luật Sở hữu trí tuệ sửa đổi nhằm bãi bỏ 38 thủ tục hành chính và cắt giảm 5 điều kiện kinh doanh từ ngày 1\/3\/2027.",
+  "gold":"REFUTED",
+  "pred":"REFUTED",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/nld.com.vn\/cong-nghe\/phai-dat-su-tien-ich-xa-hoi-len-tren-20230310193027902.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv023",
+  "claim":"Từ ngày 16\/11, hãng chip Intel triển khai đợt cắt giảm nhân sự bộ phận IT toàn cầu, nâng tổng số người bị sa thải dưới thời CEO Lip-Bu Tan lên khoảng 47.800 người.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv024",
+  "claim":"Mẫu máy tính bảng Pad X9b Max của Honor trang bị màn hình 13 inch, pin 10.100 mAh và được mở bán tại Việt Nam với giá 18,99 triệu đồng cho bản 128 GB.",
+  "gold":"REFUTED",
+  "pred":"REFUTED",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/nld.com.vn\/kinh-te\/choang-ngop-voi-doan-taxi-dien-cua-ti-phu-pham-nhat-vuong-20230323223312611.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv025",
+  "claim":"Theo Fox News ngày 20\/11, trung bình có khoảng 23 nghị sĩ vắng mặt trong mỗi cuộc bỏ phiếu ở Hạ viện Mỹ, và con số này tăng lên 61 người trong tuần qua.",
+  "gold":"REFUTED",
+  "pred":"REFUTED",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/vnexpress.net\/cuu-thu-tuong-thaksin-san-sang-ve-thai-lan-chiu-an-tu-4585428.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv026",
+  "claim":"Ngày 20\/11, lực lượng phòng không quân đội Ba Lan đã theo dõi tổng cộng 25 mục tiêu có nguy cơ xâm nhập không phận, trong đó có 3 vật thể bay qua biên giới.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv027",
+  "claim":"Theo thông tin từ Không quân Ukraine, trong đêm 20 rạng sáng 21-11, phía Nga đã phóng 3 tên lửa đạn đạo cùng khoảng 248 máy bay không người lái (drone).",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv028",
+  "claim":"Sau khi Hungary rút lại quyền phủ quyết, các đại sứ EU đã thông qua đánh giá hệ thống pháp luật của Ukraine trong 9 lĩnh vực để chuyển cho 27 nước thành viên xem xét.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv029",
+  "claim":"Bộ Y tế công bố quy định bắt buộc mọi cơ sở nha khoa phải dùng nước cốt lá bàng non thay cho thuốc gây tê từ tháng 4\/2027.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"SUPPORTED",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/plo.vn\/bo-y-te-gia-han-hon-700-thuoc-vaccine-va-sinh-pham-y-te-post722011.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv030",
+  "claim":"Cục Hàng không Việt Nam thông báo hành khách bay các chặng nội địa dưới 1 giờ không được mang theo hành lý xách tay có màu đỏ từ năm 2027.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv031",
+  "claim":"Ngân hàng Nhà nước ban hành quyết định ngừng hoạt động toàn bộ máy rút tiền tự động ATM vào các ngày Chủ nhật để bảo trì định kỳ hệ thống từ quý II\/2027.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv032",
+  "claim":"Bộ Giáo dục và Đào tạo quy định học sinh trung học cơ sở trên toàn quốc phải học môn cờ vây tối thiểu 5 tiết mỗi tuần bắt đầu từ năm học 2027-2028.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv033",
+  "claim":"Tập đoàn Điện lực Việt Nam thông báo giảm 90% giá điện sinh hoạt ban đêm cho các hộ gia đình lắp đặt bể cá cảnh có dung tích trên 200 lít.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv034",
+  "claim":"Viện Dinh dưỡng Quốc gia khẳng định uống nước luộc vỏ dưa hấu pha đường phèn mỗi trưa giúp chữa khỏi hoàn toàn bệnh xơ gan cổ trướng sau 14 ngày.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv035",
+  "claim":"Bộ Xây dựng ban hành thông tư yêu cầu các chung cư cao tầng mới xây từ năm 2027 phải thiết kế cầu trượt thoát hiểm bằng nhựa xoắn ốc từ tầng mái xuống mặt đất.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv036",
+  "claim":"Tính đến trưa ngày 21.11, giá Bitcoin giảm hơn 9,64% xuống quanh mốc 55.873 USD, khiến vốn hóa thị trường tiền mã hóa bốc hơi khoảng 176 tỉ USD trong 24 giờ.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv037",
+  "claim":"Lũy kế 11 tháng năm 2026, tổng doanh thu du lịch TP.HCM ước đạt 330.416 tỉ đồng, tăng hơn 29,54% so với cùng kỳ và vượt kế hoạch cả năm trước một tháng.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/baochinhphu.vn\/khai-mac-le-hoi-du-lich-ha-noi-nam-2023-103230324223341308.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv038",
+  "claim":"Theo tổ chức JEDEC, bộ nhớ DDR6 RDIMM mới có chiều dài khoảng 74 mm và đạt tốc độ khởi điểm 12.800 MT\/giây, vượt xa mức tối đa 9.200 MT\/giây của DDR5 RDIMM.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv039",
+  "claim":"Giá giao ngay của chip nhớ flash NAND đã giảm trung bình khoảng 20% chỉ trong hai tuần, trong đó dòng chip 512 Gb giảm tới 32% xuống còn 14,30 USD.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv040",
+  "claim":"Theo Cục Du lịch quốc gia Việt Nam, trong 10 tháng năm 2026, Việt Nam đã đón hơn 3,37 triệu lượt khách Hàn Quốc, đứng thứ hai trong các thị trường gửi khách lớn nhất.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/baotintuc.vn\/du-lich\/viet-nam-trung-quoc-khoi-dong-lai-tuyendu-lich-hai-quoc-gia-sau-diem-den-20230328191018996.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv041",
+  "claim":"Lượng du khách Úc đến Việt Nam trong 10 tháng năm 2026 đạt gần 550.000 lượt khách, tăng hơn 21% và vượt qua tổng số hơn 548.000 lượt của cả năm 2025.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/vnexpress.net\/luong-khach-viet-den-nhat-theo-thang-cao-nhat-lich-su-4581750.html"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv042",
+  "claim":"Theo danh sách công khai của UBND xã Lũng Cú (tỉnh Tuyên Quang), khu vực làng du lịch Lô Lô Chải hiện có 73 homestay và 3 nhà nghỉ với tổng cộng 576 phòng và 947 giường.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv043",
+  "claim":"Ngày 20\/11, Thủ tướng Anh Andy Burnham công bố các thỏa thuận mới đạt được với EU tại hội nghị thượng đỉnh ở Brussels giúp nền kinh tế Anh tăng thêm khoảng 17 tỷ Bảng mỗi năm.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/baotintuc.vn\/the-gioi\/cptpp-dong-y-ket-nap-anh-vao-khoi-20230331152630850.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv044",
+  "claim":"Ngày 19\/11, tại Hà Nội, Ngân hàng TMCP Việt Nam Thịnh Vượng (VPBank) đã tổ chức diễn đàn VPBank Wealth Forum 2026 về kinh nghiệm quản lý và chuyển giao gia sản.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv045",
+  "claim":"Theo kết quả xác minh của UBND xã Tam Anh (TP Đà Nẵng), từ năm 2005 đã có 44 phần mộ vô chủ được tổ chức di dời về khu vực Sủng Hộ, thôn Đức Bố 1 để cải táng.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv046",
+  "claim":"Chiều 30-6, ngay khi nhận tin báo cháy rừng tại thôn Châu Sơn Đông, xã Quế Sơn (TP Đà Nẵng), địa phương đã huy động 14 cán bộ, chiến sĩ gồm 7 dân quân và 7 công an xã đi dập lửa.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv047",
+  "claim":"Theo Nghị định 232\/2026 của Chính phủ, bậc nghề nghiệp của vị trí việc làm viên chức được chia thành 5 bậc từ bậc 1 đến bậc 5, với tỉ lệ ở bậc 5 không quá 30% tổng biên chế.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"recent_real",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv048",
+  "claim":"Do nhập sai số tài khoản trong giao dịch ngày 17-4, một khách hàng ở phường Nha Trang (Khánh Hòa) đã chuyển nhầm số tiền 70 triệu đồng từ Ngân hàng Nam Á sang một tài khoản thuộc Techcombank.",
+  "gold":"SUPPORTED",
+  "pred":"REFUTED",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/dantri.com.vn\/phap-luat\/lap-fanpage-ban-xe-may-ao-de-lua-chiem-doat-gan-3-ty-dong-20230330104514671.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv049",
+  "claim":"Kế hoạch nâng quy mô hạm đội từ 286 lên 381 tàu chiến của hải quân Mỹ ước tính tiêu tốn trung bình tới 54 tỉ USD hằng năm theo đánh giá từ Văn phòng Ngân sách Quốc hội Mỹ.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv050",
+  "claim":"Vụ ngộ độc rượu tại bang Manipur (Ấn Độ) đã khiến hơn 180 người phải vào viện cấp cứu và cướp đi sinh mạng của 11 người chỉ trong 48 giờ, theo xác nhận của Thủ hiến bang ngày 20.11.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv051",
+  "claim":"Vì chi phí đúc mỗi đồng 1 xu tốn gần 4 xu, đạo luật chấm dứt sản xuất đồng tiền này vừa được Tổng thống Mỹ Donald Trump ký ban hành ước tính giúp tiết kiệm 85 triệu USD hằng năm.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv052",
+  "claim":"Đà sụt giảm 14% vào ngày 20.11 cùng mức giảm tổng cộng 46% kể từ đỉnh tháng 10 đã khiến giá trị vốn hóa của NVIDIA mất khoảng 2.600 tỉ USD, chỉ còn 3.000 tỉ USD.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv053",
+  "claim":"Cú lao dốc 9,64% đưa giá mỗi Bitcoin về quanh mức 55.873 USD tính đến trưa 21.11 đã làm tổng vốn hóa thị trường tiền mã hóa mất đi khoảng 176 tỉ USD sau 24 giờ.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv054",
+  "claim":"Ngành du lịch TP.HCM đã hoàn thành mục tiêu năm 2026 sớm một tháng khi mang về tổng doanh thu ước tính 330.416 tỉ đồng sau 11 tháng, tăng 29,54% so với cùng kỳ.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"paraphrase",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv055",
+  "claim":"Cục Cảnh sát hình sự (C02, Bộ Công an) xác định băng nhóm của Phạm Anh Tài (36 tuổi) đã gây ra 19 vụ trọng án làm 4 người thiệt mạng và ít nhất 8 người bị thương.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv056",
+  "claim":"Ngày 17-4, một người dân tại phường Nha Trang (Khánh Hòa) đã sơ suất chuyển nhầm 170 triệu đồng từ tài khoản Ngân hàng Nam Á sang tài khoản người khác tại Techcombank.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv057",
+  "claim":"Theo báo cáo của Văn phòng Ngân sách Quốc hội Mỹ, hải quân Mỹ đặt mục tiêu mở rộng hạm đội từ 286 lên 581 tàu chiến với chi phí đóng tàu bình quân khoảng 54 tỉ USD mỗi năm.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv058",
+  "claim":"Ngày 20.11, Thủ hiến bang Manipur (Ấn Độ) xác nhận có 31 người thiệt mạng trong vòng 48 giờ và hơn 180 bệnh nhân phải nhập viện điều trị do ngộ độc rượu.",
+  "gold":"REFUTED",
+  "pred":"SUPPORTED",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/baotintuc.vn\/y-te\/dong-nai-6-nguoi-nhap-vien-cap-cuu-nghi-do-ngo-doc-chat-gay-nghien-20230323100040526.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv059",
+  "claim":"Tổng thống Mỹ Donald Trump vừa ký đạo luật ngừng đúc đồng 1 xu nhằm giúp ngân sách tiết kiệm khoảng 185 triệu USD mỗi năm do chi phí sản xuất lên tới gần 4 xu.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv060",
+  "claim":"Sau khi giảm 34% trong phiên ngày 20.11 và mất 46% so với đỉnh tháng 10, vốn hóa của hãng chip NVIDIA đã bốc hơi khoảng 2.600 tỉ USD, lùi về mốc 3.000 tỉ USD.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv061",
+  "claim":"Tính đến trưa ngày 21.11, giá Bitcoin giảm hơn 9,64% xuống quanh mốc 35.873 USD, khiến vốn hóa thị trường tiền mã hóa bốc hơi khoảng 176 tỉ USD trong 24 giờ.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv062",
+  "claim":"Lũy kế 11 tháng năm 2026, tổng doanh thu du lịch TP.HCM ước đạt 530.416 tỉ đồng, tăng hơn 29,54% so với cùng kỳ và vượt kế hoạch cả năm trước một tháng.",
+  "gold":"REFUTED",
+  "pred":"REFUTED",
+  "extra":"perturbed",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/baochinhphu.vn\/khai-mac-le-hoi-du-lich-ha-noi-nam-2023-103230324223341308.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv063",
+  "claim":"Cục Cảnh sát giao thông thông báo từ ngày 1\/6\/2027, người điều khiển xe máy lưu thông vào ban đêm bắt buộc phải đội mũ bảo hiểm có gắn đèn xoay màu cam.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv064",
+  "claim":"Bộ Nông nghiệp và Môi trường công bố chính sách hỗ trợ 50 triệu đồng mỗi năm cho các hộ dân đô thị nuôi chim bồ câu đưa thư thay vì dùng điện thoại di động.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv065",
+  "claim":"Sở Y tế TP.HCM xác nhận ngậm hạt chanh tươi dưới lưỡi 30 phút trước khi ngủ giúp điều trị dứt điểm chứng mất ngủ kinh niên và hội chứng ngưng thở khi ngủ.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv066",
+  "claim":"Bộ Tài chính thông báo miễn toàn bộ lệ phí trước bạ và thuế nhập khẩu đối với các dòng xe ô tô mui trần hai cửa có sơn màu hồng phấn từ năm 2027.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv067",
+  "claim":"Cục Quản lý thị trường quy định các tiệm bánh ngọt trên toàn quốc không được phép sử dụng kem tươi có hàm lượng béo trên 10% vào các tháng mùa hè.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv068",
+  "claim":"Bộ Khoa học và Công nghệ công bố đưa vào vận hành trạm phát điện năng lượng mặt trời đặt trên khinh khí cầu ở độ cao 20 km phía trên bầu trời Hà Nội.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv069",
+  "claim":"Tổng cục Thủy sản xác nhận thả lá sả khô xuống ao nuôi tôm sú giúp tôm tăng trọng lượng gấp 4 lần chỉ sau 15 ngày mà không cần cho ăn thức ăn công nghiệp.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":3,
+  "web_error":null
+ },
+ {
+  "id":"dv070",
+  "claim":"Bộ Văn hóa, Thể thao và Du lịch quyết định cấm sử dụng trống và kèn đồng trong toàn bộ các lễ hội truyền thống địa phương kể từ tháng 3\/2027.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"SUPPORTED",
+  "extra":"fabricated",
+  "gate":false,
+  "kept":null,
+  "stale":null,
+  "undated":null,
+  "cited":[
+   "https:\/\/baochinhphu.vn\/soi-dong-nhieu-hoat-dong-van-hoa-the-thao-du-lich-trong-quy-i-2023-102230324130038446.htm"
+  ],
+  "cited_dates":[
+   null
+  ],
+  "n_ev":3,
+  "web_error":null
+ }
+]
