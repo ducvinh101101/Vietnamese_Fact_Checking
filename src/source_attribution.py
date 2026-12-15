@@ -183,7 +183,7 @@ class SourceAttributionPipeline:
         self.thresholds = thresholds or AttributionThresholds()
         self.web_thresholds = web_thresholds
         # Bản tóm tắt cả bài (src/article_digest.py): None = tắt. Khóa: max_articles, max_sentences, max_chars,
-        # min_unit_coverage, scope ("all" | "web").
+        # min_unit_coverage, scope ("all" | "web"), select_by ("window" | "digest").
         self.article_digest = dict(article_digest) if article_digest else None
         self.candidate_k = candidate_k
         self.assess_k = assess_k
@@ -284,8 +284,12 @@ class SourceAttributionPipeline:
             if key and key not in first and (not web_only or is_web_evidence(evidence)):
                 first[key] = evidence
         existing = {" ".join(item.evidence.content.casefold().split()) for item in reranked}
+        max_articles = int(settings.get("max_articles", 3))
+        # select_by "digest": tóm tắt mọi bài ứng viên rồi giữ các bản khớp claim nhất. Chọn theo đoạn đơn lẻ
+        # ("window") làm rớt bài gốc khi bài rải chi tiết ra nhiều câu: đoạn nào của nó cũng điểm thấp.
+        by_digest = settings.get("select_by", "window") == "digest"
         digests: list[Evidence] = []
-        for key, evidence in list(first.items())[: int(settings.get("max_articles", 3))]:
+        for key, evidence in list(first.items())[: None if by_digest else max_articles]:
             passages = (lookup(evidence.document_id) if callable(lookup) else None) or [
                 item.evidence.content for item in candidates if (item.evidence.document_id or item.evidence.url) == key]
             digest = build_digest(claim, passages, int(settings.get("max_sentences", 4)),
@@ -294,6 +298,10 @@ class SourceAttributionPipeline:
                 existing.add(" ".join(digest.casefold().split()))
                 digests.append(replace(evidence, passage_id=f"{evidence.passage_id.split('-w')[0]}-digest",
                                        content=digest))
+        if by_digest and len(digests) > max_articles:
+            fit = LexicalSourceScorer().score(claim, [evidence.content for evidence in digests])
+            best = sorted(range(len(digests)), key=lambda i: -fit[i])[:max_articles]
+            digests = [digests[i] for i in best]
         if not digests:
             return reranked
         scores = self.scorer.score(claim, [evidence.content for evidence in digests])

@@ -52,6 +52,9 @@ verifier:
   vncorenlp_dir: models/vncorenlp
   max_length: 256
   temperature: 1.0
+  # Đưa ngày về một cách viết ("21.11", "1-7-2027" → "21/11", "1/7/2027") ở ĐẦU VÀO verifier (src/verifier_text.py);
+  # đoạn trích hiển thị giữ nguyên văn.
+  normalize_dates: true
 
 decision:
   candidate_k: 20            # số ứng viên được rerank (reranker model chậm hơn lexical)
@@ -84,6 +87,7 @@ decision:
     # dev thực tế như nhau (91,4%).
     scope: web
     max_articles: 3
+    select_by: digest          # chọn bài theo điểm bản tóm tắt, không theo đoạn đơn lẻ (bài gốc hay rải chi tiết)
     max_sentences: 4
     max_chars: 700
     min_unit_coverage: 0.4

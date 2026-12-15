@@ -73,3 +73,24 @@ def test_pipeline_digest_turns_partial_windows_into_found():
     result = digest.run(CLAIM)
     assert result.label == "SOURCE_FOUND"
     assert result.citations[0].item.evidence.passage_id.endswith("-digest")
+
+
+def test_digest_articles_are_chosen_by_digest_not_by_single_window():
+    """Bài gốc rải chi tiết ra nhiều câu nên từng đoạn điểm thấp; bài cùng chủ đề không được chiếm suất tóm tắt."""
+    def other(i):
+        text = f"Honor ra mắt mẫu máy tính bảng số {i} với giá 12,99 triệu đồng và màn hình 13 inch."
+        return Evidence(document_id=f"web-other{i}", passage_id=f"web-other{i}-p01", content=text, source="Báo khác",
+                        url=f"https://vnexpress.net/other-{i}.html", domain="vnexpress.net")
+
+    items = [RetrievedEvidence(other(i), 0.9) for i in range(1, 4)]
+    items += [RetrievedEvidence(_evidence("web-honor-p01", ARTICLE[0]), 0.1)]
+
+    def run(**extra):
+        return SourceAttributionPipeline(
+            _Retriever(items, ARTICLE), _Scorer(), _Verifier(), AttributionThresholds(relevance=0.55, support=0.6),
+            article_digest={"max_articles": 3, **extra}).run(CLAIM)
+
+    assert run().label == "SOURCE_CONFLICT"
+    result = run(select_by="digest")
+    assert result.label == "SOURCE_FOUND"
+    assert result.citations[0].item.evidence.document_id == "web-honor"

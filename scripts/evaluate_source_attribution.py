@@ -347,7 +347,7 @@ def main() -> None:
 
     if args.legacy_baseline:
         print("Chạy pipeline cũ để so sánh…")
-        report["legacy_pipeline"] = summarise(legacy_records(cases, config, model if args.verifier else None))
+        report["legacy_pipeline"] = summarise(legacy_records(cases, config, getattr(model, "inner", model) if args.verifier else None))
 
     model_path = Path(str(config["reranker"]["model"]))
     model_name = model_path.parent.name if model_path.name == "best_model" else model_path.name

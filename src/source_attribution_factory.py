@@ -97,8 +97,13 @@ def build_verifier(config: dict[str, Any]):
         return None
     from src.phobert_fact_checker import PhoBERTFactChecker
 
-    return PhoBERTFactChecker(ROOT / verifier["model_path"], ROOT / verifier["vncorenlp_dir"],
-                              int(verifier["max_length"]), float(verifier.get("temperature", 1.0)))
+    checker = PhoBERTFactChecker(ROOT / verifier["model_path"], ROOT / verifier["vncorenlp_dir"],
+                                 int(verifier["max_length"]), float(verifier.get("temperature", 1.0)))
+    if verifier.get("normalize_dates"):
+        from src.verifier_text import NormalizingVerifier
+
+        return NormalizingVerifier(checker)
+    return checker
 
 
 def build_pipeline(config: dict[str, Any] | None = None, *, use_web: bool | None = None,
