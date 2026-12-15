@@ -280,8 +280,8 @@ Phát lại bản ghi web (0 credit), trước và sau khi sửa: 70 phát biể
 (94,3% và 85,7%). Trong kho ViFactCheck có 76 chỗ bị đọc nhầm thành ngày, và 2/1.080 phát biểu dev bị ảnh hưởng;
 chưa chạy lại phép đo 1.252 claim.
 
-**Phiếu `PHIEU_HAI_NGUOI_GAN_NHAN_V1.xlsx`:** bản trong repo do công cụ AI điền, không phải hai người gán nhãn độc lập.
-Không dùng để tính Kappa hay báo cáo độ đồng thuận giữa người.
+**Phiếu `PHIEU_HAI_NGUOI_GAN_NHAN_V1.xlsx`:** từ 16/12, cột Quang là nhãn Quang tự chấm (trùng nhãn bạc 46/50), cột Vinh để
+trống (chưa có người chấm thứ hai), cột J do Gemini 4 Hydrogen chấm (49/50). Bản trước đó do công cụ AI điền.
 
 **Chưa sửa:** nhánh này và `dev` là hai hệ thống tách riêng (neo thời gian, Gradio và `final_*_test.json` chỉ có ở `dev`).
 
