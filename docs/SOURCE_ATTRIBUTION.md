@@ -1,6 +1,6 @@
 # Kiểm tra nguồn (Source Attribution) – định hướng mới của đề tài
 
-> Nhánh: `feature/source-attribution-retrieval`. Pipeline RT-V2 cũ (`configs/config.yaml`)
+> Nhánh: `quang-kiem-tra-nguon`. Pipeline RT-V2 cũ (`configs/config.yaml`)
 > **giữ nguyên**; pipeline mới chạy song song qua `configs/source_attribution.yaml`.
 
 ## 1. Bài toán

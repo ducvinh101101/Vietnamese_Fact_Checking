@@ -19,7 +19,7 @@ Config hiện tại (`configs/config.yaml`) dùng corpus `data/evidence/vifactch
 
 Đây là bản thử nghiệm với kho bằng chứng cục bộ, **chưa được xác nhận đạt accuracy 80% ngoài thực tế**. Xem [tiến độ ưu tiên](docs/PRIORITY_READINESS_PROGRESS.md) và [báo cáo kết quả đầy đủ](docs/BAO_CAO_KET_QUA_GIOI_HAN.md).
 
-## Định hướng mới: kiểm tra nguồn (nhánh `feature/source-attribution-retrieval`)
+## Định hướng mới: kiểm tra nguồn (nhánh `quang-kiem-tra-nguon`)
 
 Đề tài chuyển từ phán **thật/giả** sang **kiểm tra phát biểu có nguồn ngoài thực tế hay không**
 (`SOURCE_FOUND` / `SOURCE_CONFLICT` / `NO_SOURCE`). Pipeline RT-V2 cũ giữ nguyên; pipeline mới tái sử dụng

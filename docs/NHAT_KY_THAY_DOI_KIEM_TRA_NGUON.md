@@ -1,4 +1,4 @@
-# Nhật ký thay đổi – nhánh `feature/source-attribution-retrieval`
+# Nhật ký thay đổi – nhánh `quang-kiem-tra-nguon` (tên cũ: `feature/source-attribution-retrieval`)
 
 > Tổng hợp mọi thay đổi từ lúc tạo nhánh thử hướng mới (19/11/2026) đến 20/11/2026, kèm kết quả đo
 > trước/sau. Pipeline RT-V2 cũ (`configs/config.yaml`) **không bị sửa**; hướng mới chạy song song.
