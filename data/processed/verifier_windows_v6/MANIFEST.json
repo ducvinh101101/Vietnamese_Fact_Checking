@@ -1,0 +1,30 @@
+{
+  "experiment": "RT-V6: RT-V4 data + entity swap, in-text number, merged claims, approximate numbers",
+  "seed": 42,
+  "train_added": {
+    "merged_true": 449,
+    "entity_swap": 447,
+    "number_in_text": 332,
+    "merged_false": 325,
+    "approx_false": 78,
+    "approx_true": 39
+  },
+  "dev_hard": {
+    "merged_true": 90,
+    "entity_swap": 80,
+    "number_in_text": 62,
+    "merged_false": 54,
+    "approx_false": 9,
+    "approx_true": 6
+  },
+  "train_labels": {
+    "1": 3563,
+    "2": 2787,
+    "0": 2679
+  },
+  "files": {
+    "train.parquet": "6b9eddec650f905f233a6557e0a7d7795d2c4c16b13cb48188b038adc70870bf",
+    "dev.parquet": "3be55adadb296c07a644759d5652dba4b56dcba8f5e502bc587bf8634cd5a13b",
+    "dev_hard.parquet": "94ed6009ab07a1266ae6f83584a1ed9295d4001e9c76edc46b9dfa248ad4e0df"
+  }
+}
