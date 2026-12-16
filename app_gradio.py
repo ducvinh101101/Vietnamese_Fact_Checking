@@ -28,7 +28,7 @@ load_dotenv(ROOT / ".env")
 
 MODES = {"Kho local (đã đánh giá)": "local", "Local + web (Tavily)": "hybrid"}
 MODELS = {
-    "PhoBERT Đề tài (Cục bộ CPU, < 0.3s)": "phobert",
+    "PhoBERT Đề tài (Cục bộ CPU)": "phobert",
     "LLM Gemma 4 (Google Cloud, Suy luận sâu)": "gemma",
 }
 VERDICTS = {
@@ -226,7 +226,7 @@ def build_ui() -> gr.Blocks:
                     list(MODELS),
                     value=next(iter(MODELS)),
                     label="Mô hình Phán quyết (Verifier)",
-                    info="PhoBERT chạy offline nhanh tức thì (<0.3s); Gemma 4 là LLM suy luận logic sâu.",
+                    info="PhoBERT chạy offline trên máy; Gemma 4 là LLM suy luận logic sâu.",
                 )
                 mode = gr.Radio(
                     list(MODES),
