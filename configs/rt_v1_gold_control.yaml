@@ -12,6 +12,7 @@ retrieval:
 
 verification:
   engine: phobert
+  # Model đối chứng chỉ dùng nhãn vàng CHƯA được huấn luyện; phải tạo thư mục này trước khi dùng config.
   model_path: models/rt_v1_gold_control/best_model
   vncorenlp_dir: models/vncorenlp
   max_length: 256

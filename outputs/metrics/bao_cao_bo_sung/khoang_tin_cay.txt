@@ -1,0 +1,27 @@
+0 F1 73.38 Δ 0.0 [0.0, 0.0] sai 283 sai&trượt3 6 đổi dự đoán 0 trích đúng bài khi quyết đoán 95.9 trích ngoài 0.0 724 đúng-> sai 0 sai->đúng 0
+50000 F1 73.04 Δ -0.34 [-1.4, 0.7] sai 287 sai&trượt3 15 đổi dự đoán 36 trích đúng bài khi quyết đoán 93.6 trích ngoài 3.9 721 đúng-> sai 17 sai->đúng 13
+200000 F1 72.08 Δ -1.29 [-2.6, -0.1] sai 297 sai&trượt3 31 đổi dự đoán 49 trích đúng bài khi quyết đoán 91.8 trích ngoài 6.1 716 đúng-> sai 29 sai->đúng 15
+dev70_local 23.5 [14.3, 32.3] (18, 70, 16.9, 37.0) {'fabricated': {'NOT_ENOUGH_INFO': 13, 'SUPPORTED': 2}, 'paraphrase': {'NOT_ENOUGH_INFO': 10, 'REFUTED': 5}, 'perturbed': {'NOT_ENOUGH_INFO': 10, 'REFUTED': 4, 'SUPPORTED': 1}, 'recent_real': {'NOT_ENOUGH_INFO': 17, 'REFUTED': 7, 'SUPPORTED': 1}} S/R sai trên tin bịa/sửa -> SUPPORTED 3
+dev70_web_gate 51.1 [37.2, 63.0] (34, 70, 37.2, 60.0) {'fabricated': {'NOT_ENOUGH_INFO': 15}, 'paraphrase': {'NOT_ENOUGH_INFO': 11, 'SUPPORTED': 3, 'REFUTED': 1}, 'perturbed': {'NOT_ENOUGH_INFO': 8, 'REFUTED': 7}, 'recent_real': {'NOT_ENOUGH_INFO': 16, 'SUPPORTED': 9}} S/R sai trên tin bịa/sửa -> SUPPORTED 0
+real300_local 26.8 [21.9, 31.5] (89, 300, 24.8, 35.1) {'fabricated': {'NOT_ENOUGH_INFO': 60, 'REFUTED': 9, 'SUPPORTED': 1}, 'paraphrase': {'NOT_ENOUGH_INFO': 43, 'REFUTED': 14, 'SUPPORTED': 3}, 'perturbed': {'NOT_ENOUGH_INFO': 48, 'REFUTED': 19, 'SUPPORTED': 3}, 'recent_real': {'NOT_ENOUGH_INFO': 63, 'REFUTED': 30, 'SUPPORTED': 7}} S/R sai trên tin bịa/sửa -> SUPPORTED 4
+real300_web_gate 56.8 [50.8, 62.4] (171, 300, 51.3, 62.5) {'fabricated': {'NOT_ENOUGH_INFO': 69, 'REFUTED': 1}, 'paraphrase': {'NOT_ENOUGH_INFO': 28, 'SUPPORTED': 28, 'REFUTED': 4}, 'perturbed': {'REFUTED': 35, 'NOT_ENOUGH_INFO': 32, 'SUPPORTED': 3}, 'recent_real': {'NOT_ENOUGH_INFO': 45, 'SUPPORTED': 39, 'REFUTED': 16}} S/R sai trên tin bịa/sửa -> SUPPORTED 3
+web-local [22.9, 36.8]
+dev70 gate kích hoạt 3 đổi kết luận 0
+       id       gold             pred  kept  stale  undated cited
+11  dv012  SUPPORTED  NOT_ENOUGH_INFO   8.0    1.0     11.0    []
+50  dv051  SUPPORTED  NOT_ENOUGH_INFO   5.0    5.0     10.0    []
+58  dv059    REFUTED  NOT_ENOUGH_INFO  10.0    0.0     10.0    []
+       id             pred cited
+11  dv012  NOT_ENOUGH_INFO    []
+50  dv051  NOT_ENOUGH_INFO    []
+58  dv059  NOT_ENOUGH_INFO    []
+real300 gate kích hoạt 1 đổi kết luận 0
+        id             gold             pred  kept  stale  undated cited
+132  rw133  NOT_ENOUGH_INFO  NOT_ENOUGH_INFO   2.0    1.0     17.0    []
+        id             pred cited
+132  rw133  NOT_ENOUGH_INFO    []
+time_2023_on Δ -10.1 [-20.8, -0.9] S/R đúng 6 S/R 9
+time_2023_on_keepundated Δ 0.0 [0.0, 0.0] S/R đúng 12 S/R 21
+time_2026_on Δ -26.6 [-36.6, -16.2] S/R đúng 0 S/R 0
+time_2026_on_keepundated Δ -9.8 [-18.3, -1.8] S/R đúng 6 S/R 12
+off đúng S/R 12

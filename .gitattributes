@@ -14,3 +14,5 @@ data/evaluation/*.jsonl text eol=lf
 data/evaluation/*.json text eol=lf
 configs/*.yaml text eol=lf
 tests/golden/model_comparison_v1/* text eol=lf
+# JSONL (evidence corpus is hashed in its manifest): keep LF on every machine, core.autocrlf=true broke the hash
+*.jsonl text eol=lf

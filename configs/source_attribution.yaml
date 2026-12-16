@@ -1,0 +1,287 @@
+# Pipeline KIỂM TRA NGUỒN (source attribution) – chạy song song với pipeline
+# RT-V2 cũ trong configs/config.yaml (không thay đổi pipeline đã khóa).
+# Nhãn đầu ra: SOURCE_FOUND / SOURCE_CONFLICT / NO_SOURCE.
+version: 1
+
+local:
+  corpus: data/evidence/vifactcheck_passages_v2.jsonl
+  window_sentences: 3        # cửa sổ 3 câu, chồng lấn 2 câu (chọn trên dev, xem docs/SOURCE_ATTRIBUTION.md)
+  window_stride: 1
+  # "document": nối các passage cùng bài rồi mới cắt cửa sổ (gold nằm trọn 1 cửa sổ 86,0% → 92,8% trên dev).
+  window_scope: document
+  window_max_chars: 700
+  # Multi-query trên kho cục bộ làm GIẢM hit@1 trên ViFactCheck (claim viết sát
+  # câu gốc) nên tắt; web vẫn dùng 2 truy vấn (web_retrieval.limits.requests_per_claim).
+  multi_query: false
+  candidates_per_query: 50
+  rrf_k: 60
+  # Dense tùy chọn (cần sentence-transformers/torch). null = tắt.
+  dense:
+    model: null              # vd. BAAI/bge-m3 hoặc models/bi_encoder_v1 (nhóm tự fine-tune)
+    segment: false           # true cho bi-encoder PhoBERT (kaggle/finetune_bi_encoder.py)
+    query_prefix: ""
+    passage_prefix: ""
+    cache: indexes/source_windows_dense.npy
+    weight: 1.0
+
+web:
+  enabled: true              # cần TAVILY_API_KEY; thiếu key → tự động chỉ dùng kho cục bộ
+  weight: 1.5                # web là nguồn chính cho claim ngoài kho
+
+reranker:
+  # "verifier" = dùng verifier đã train (RT-V3, mục verifier bên dưới): P(SUPPORTED)+P(REFUTED),
+  # trộn lexical_blend điểm lexical.
+  # "lexical"  = không cần model (nhanh hơn ~3 lần trên CPU, báo nhầm thấp hơn, recall thấp hơn).
+  # Reranker nhóm tự train: models/phobert_reranker_v2/best_model, segment: true (RR-V2 – xếp hạng tốt hơn,
+  #   F1 "có nguồn" cao hơn nhưng nhận NEI kém hơn; ngưỡng gợi ý relevance 0.95, support 0.7)
+  # Model có sẵn đa ngữ:  BAAI/bge-reranker-v2-m3, segment: false
+  # So sánh trên dev: docs/SOURCE_ATTRIBUTION.md §5.2.
+  model: verifier
+  lexical_blend: 0.5
+  segment: false
+  max_length: 256
+  batch_size: 16
+
+verifier:
+  # RT-V4 = RT-V3 fine-tune tiếp với mẫu "cùng thông tin, khác cách viết" (ngày 1-3-2027 ↔ 1.3.2027,
+  # "2 năm" ↔ "hai năm", "700.000" ↔ "700 nghìn", "hơn 430" ↔ 430,5) + mẫu tương phản
+  # (scripts/build_verifier_augmented_data.py). Dev ViFactCheck: TB 5 nhóm 83,6% (RT-V3) → 84,3%.
+  # RT-V3: models/rt_v3_windows/best_model (ngưỡng relevance 0.7). SUPPORTED→xác nhận, REFUTED→mâu thuẫn.
+  enabled: true
+  model_path: models/rt_v4_augmented/best_model
+  vncorenlp_dir: models/vncorenlp
+  max_length: 256
+  temperature: 1.0
+  # Đưa ngày về một cách viết ("21.11", "1-7-2027" → "21/11", "1/7/2027") ở ĐẦU VÀO verifier (src/verifier_text.py);
+  # đoạn trích hiển thị giữ nguyên văn.
+  normalize_dates: true
+
+decision:
+  candidate_k: 20            # số ứng viên được rerank (reranker model chậm hơn lexical)
+  assess_k: 8
+  max_citations: 3
+  # Số của claim không có trong đoạn lẫn các đoạn khác của CÙNG bài → đoạn không được "xác nhận".
+  # Dev 1.252 claim: TB 5 nhóm 83,2% → 83,6%, báo nhầm 5,8% → 4,9%, recall "có nguồn" 77,0% → 76,7%.
+  require_claim_numbers: true
+  # Đoạn chỉ được "xác nhận" khi bài có ngày (thiếu → "related") và tên riêng (thiếu ở cả bài → "conflicts") của claim.
+  # TẮT: tốt trên dev và bộ thử tự tạo nhưng tập 300 claim không xác nhận (85,7% → 84,3%, báo nhầm vẫn 8/140) –
+  # docs/GHI_CHU_LOI_VA_CAI_TIEN.md mục 1g.
+  require_claim_dates: false
+  require_claim_entities: false
+  # Chọn trên dev (1.252 claim) bằng scripts/evaluate_source_attribution.py --sweep cho reranker
+  # "verifier" blend 0.5 + verifier RT-V4 (RT-V3: relevance 0.7). Đổi reranker/verifier phải dò lại.
+  # RT-V4 0.75/0.8: TB 84,3%, báo nhầm 5,1%, recall 80%. Sweep chọn support 0.7 (84,4%, báo nhầm 5,4%) –
+  # hơn ~2 claim, báo nhầm cao hơn → giữ 0.8. Gợi ý cho "lexical":
+  # relevance 0.65, support 0.8, lexical_support 0.55 (candidate_k 40).
+  thresholds:
+    relevance: 0.75
+    support: 0.8
+    conflict: 0.5
+    lexical_support: 0.55    # chỉ dùng khi tắt verifier
+  # Ngưỡng riêng cho đoạn lấy từ web (chọn trên PHIEU_DEV_THUC_TE.xlsx, 70 claim, 0% báo nhầm SOURCE_FOUND).
+  # Ngưỡng kho cục bộ ở trên giữ nguyên nên kết quả ViFactCheck không đổi.
+  web_thresholds:
+    relevance: 0.55
+    support: 0.6
+  # Bản tóm tắt cả bài (src/article_digest.py): với 3 bài liên quan nhất, ghép các câu khớp từng ý của claim
+  # thành một đoạn rồi chấm như đoạn thường. Sửa lỗi claim gộp nhiều câu của cùng bài. null = tắt.
+  # Dev thực tế 70 claim: TB nhóm 63,7% (6 trang, chấm từng đoạn) → 81,3% (6 trang + tóm tắt) → 84,7% (10 trang
+  # + tóm tắt), báo nhầm 0%. Tối đa 2 câu: 73,3%; 3 hoặc 5 câu, 5 bài: lệch ±1 claim.
+  article_digest:
+    # web: chỉ đoạn web. ViFactCheck (claim 1 câu, kho cục bộ): "all" làm TB 84,29% → 83,69%, báo nhầm 5,1% → 6,4%;
+    # dev thực tế như nhau (91,4%).
+    scope: web
+    max_articles: 3
+    select_by: digest          # chọn bài theo điểm bản tóm tắt, không theo đoạn đơn lẻ (bài gốc hay rải chi tiết)
+    max_sentences: 4
+    max_chars: 700
+    min_unit_coverage: 0.4
+
+web_retrieval:
+  version: 1
+  enabled: true
+  provider:
+    name: tavily
+    endpoint: https://api.tavily.com/search
+    method: POST
+    api_key_env: TAVILY_API_KEY
+    search_depth: basic
+    topic: general
+    auto_parameters: false
+    include_answer: false
+    include_raw_content: false
+    # 20 kết quả/truy vấn: basic search vẫn 1 credit. Truy vấn 1 (claim) không lọc thời gian; truy vấn 2 (từ khóa)
+    # chỉ lấy tin trong tháng – dev thực tế: 9/13 lỗi còn lại là Tavily trả bài CŨ cùng chủ đề.
+    max_results: 20
+    query_overrides:
+      - {}
+      - {time_range: month}
+  limits:
+    requests_per_claim: 2      # claim gốc + truy vấn từ khóa/thực thể
+    requests_per_minute: 60    # Tavily cho key dev 100/phút; trước là 10 (~5 claim/phút)
+    monthly_credit_budget: 900 # đếm riêng cho từng API key (gói Researcher: 1.000 credit/tháng)
+    timeout_seconds: 15
+    max_retries: 1
+    retry_statuses: [429, 500, 502, 503, 504]
+    fail_to: local_only
+  # Tin mới: RSS chính thức của các báo trong allowlist (src/news_feeds.py), 0 credit. Chỉ để tìm đường dẫn bài mới;
+  # bài khớp được đọc TRƯỚC kết quả Tavily. enabled: false = như trước 16/12/2026.
+  news_feeds:
+    enabled: true
+    refresh_seconds: 600
+    max_age_days: 14
+    max_pages: 4               # số bài mới đọc thêm cho mỗi phát biểu
+    min_coverage: 0.5          # tỷ lệ từ nội dung (có trọng số) của phát biểu có trong tiêu đề + mô tả
+    workers: 12
+    urls:
+      - https://vnexpress.net/rss/tin-moi-nhat.rss
+      - https://vnexpress.net/rss/thoi-su.rss
+      - https://vnexpress.net/rss/the-gioi.rss
+      - https://vnexpress.net/rss/kinh-doanh.rss
+      - https://vnexpress.net/rss/the-thao.rss
+      - https://vnexpress.net/rss/suc-khoe.rss
+      - https://vnexpress.net/rss/giao-duc.rss
+      - https://vnexpress.net/rss/phap-luat.rss
+      - https://vnexpress.net/rss/giai-tri.rss
+      - https://vnexpress.net/rss/khoa-hoc-cong-nghe.rss
+      - https://tuoitre.vn/home.rss
+      - https://tuoitre.vn/thoi-su.rss
+      - https://tuoitre.vn/the-gioi.rss
+      - https://tuoitre.vn/kinh-doanh.rss
+      - https://tuoitre.vn/the-thao.rss
+      - https://tuoitre.vn/suc-khoe.rss
+      - https://tuoitre.vn/giao-duc.rss
+      - https://tuoitre.vn/phap-luat.rss
+      - https://tuoitre.vn/van-hoa.rss
+      - https://tuoitre.vn/giai-tri.rss
+      - https://tuoitre.vn/khoa-hoc.rss
+      - https://tuoitre.vn/nhip-song-so.rss
+      - https://thanhnien.vn/rss/home.rss
+      - https://thanhnien.vn/rss/thoi-su.rss
+      - https://thanhnien.vn/rss/the-gioi.rss
+      - https://thanhnien.vn/rss/kinh-te.rss
+      - https://thanhnien.vn/rss/the-thao.rss
+      - https://thanhnien.vn/rss/suc-khoe.rss
+      - https://thanhnien.vn/rss/giao-duc.rss
+      - https://thanhnien.vn/rss/cong-nghe.rss
+      - https://thanhnien.vn/rss/van-hoa.rss
+      - https://thanhnien.vn/rss/chinh-tri.rss
+      - https://dantri.com.vn/rss/home.rss
+      - https://dantri.com.vn/rss/thoi-su.rss
+      - https://dantri.com.vn/rss/the-gioi.rss
+      - https://dantri.com.vn/rss/kinh-doanh.rss
+      - https://dantri.com.vn/rss/the-thao.rss
+      - https://dantri.com.vn/rss/suc-khoe.rss
+      - https://dantri.com.vn/rss/giao-duc.rss
+      - https://dantri.com.vn/rss/phap-luat.rss
+      - https://dantri.com.vn/rss/cong-nghe.rss
+      - https://vietnamnet.vn/thoi-su.rss
+      - https://vietnamnet.vn/the-gioi.rss
+      - https://vietnamnet.vn/kinh-doanh.rss
+      - https://vietnamnet.vn/the-thao.rss
+      - https://vietnamnet.vn/suc-khoe.rss
+      - https://vietnamnet.vn/giao-duc.rss
+      - https://vietnamnet.vn/phap-luat.rss
+      - https://vietnamnet.vn/chinh-tri.rss
+      - https://vtv.vn/rss/home.rss
+      - https://vtv.vn/rss/the-gioi.rss
+      - https://vtv.vn/rss/kinh-te.rss
+      - https://vtv.vn/rss/the-thao.rss
+      - https://vtv.vn/rss/giao-duc.rss
+      - https://vtv.vn/rss/phap-luat.rss
+      - https://vtv.vn/rss/xa-hoi.rss
+      - https://vtv.vn/rss/chinh-tri.rss
+      - https://vov.vn/rss/the-gioi.rss
+      - https://vov.vn/rss/kinh-te.rss
+      - https://vov.vn/rss/the-thao.rss
+      - https://vov.vn/rss/suc-khoe.rss
+      - https://vov.vn/rss/phap-luat.rss
+      - https://vov.vn/rss/xa-hoi.rss
+      - https://vov.vn/rss/chinh-tri.rss
+      - https://baochinhphu.vn/home.rss
+      - https://baochinhphu.vn/kinh-te.rss
+      - https://baochinhphu.vn/xa-hoi.rss
+      - https://baochinhphu.vn/chinh-tri.rss
+      - https://nhandan.vn/rss/home.rss
+      - https://nhandan.vn/rss/chinhtri-1171.rss
+      - https://nhandan.vn/rss/kinhte-1185.rss
+      - https://nhandan.vn/rss/xahoi-1211.rss
+      - https://nhandan.vn/rss/phapluat-1287.rss
+      - https://nhandan.vn/rss/thegioi-1231.rss
+      - https://nhandan.vn/rss/thethao-1224.rss
+      - https://nhandan.vn/rss/giaoduc-1303.rss
+      - https://nhandan.vn/rss/y-te-1309.rss
+      - https://www.vietnamplus.vn/rss/home.rss
+      - https://www.vietnamplus.vn/rss/chinhtri-291.rss
+      - https://www.vietnamplus.vn/rss/kinhte-311.rss
+      - https://www.vietnamplus.vn/rss/thegioi-209.rss
+      - https://www.vietnamplus.vn/rss/thethao-214.rss
+      - https://www.vietnamplus.vn/rss/congnghe-212.rss
+      - https://www.sggp.org.vn/rss/home.rss
+      - https://www.sggp.org.vn/rss/chinh-tri-24.rss
+      - https://www.sggp.org.vn/rss/kinh-te-89.rss
+      - https://www.sggp.org.vn/rss/phap-luat-112.rss
+      - https://www.sggp.org.vn/rss/giao-duc-71.rss
+      - https://tienphong.vn/rss/home.rss
+      - https://tienphong.vn/rss/kinh-te-3.rss
+      - https://tienphong.vn/rss/giao-duc-71.rss
+      - https://suckhoedoisong.vn/rss/home.rss
+      - https://cand.vn/rss/home.rss
+  source_policy:
+    match: exact_hostname
+    https_only: true
+    revalidate_every_redirect: true
+    reject_private_ips: true
+    require_original_page_passage: true
+    obey_robots_txt: true
+    robots_failure: deny
+    max_robots_bytes: 262144
+    allowlist:
+      # Tầng 1 – cơ quan nhà nước / tổ chức quốc tế
+      - {host: baochinhphu.vn, name: Báo Điện tử Chính phủ, category: government, scope: Chính sách và thông báo của Chính phủ, reference: https://baochinhphu.vn/}
+      - {host: chinhphu.vn, name: Cổng TTĐT Chính phủ, category: government, scope: Văn bản và thông tin Chính phủ, reference: https://chinhphu.vn/}
+      - {host: moh.gov.vn, name: Bộ Y tế, category: government, scope: Y tế, reference: https://moh.gov.vn/}
+      - {host: tingia.gov.vn, name: Trung tâm Xử lý tin giả Việt Nam, category: fact_check, scope: Cải chính tin giả, reference: https://tingia.gov.vn/}
+      - {host: www.who.int, name: World Health Organization, category: international, scope: Y tế công cộng, reference: https://www.who.int/vietnam}
+      # Tầng 2 – báo chí chính thống / cơ quan ngôn luận
+      - {host: nhandan.vn, name: Báo Nhân Dân, category: press, scope: Tin tổng hợp, reference: https://nhandan.vn/}
+      - {host: www.qdnd.vn, name: Báo Quân đội nhân dân, category: press, scope: Tin tổng hợp, reference: https://www.qdnd.vn/}
+      - {host: qdnd.vn, name: Báo Quân đội nhân dân, category: press, scope: Tin tổng hợp, reference: https://qdnd.vn/}
+      - {host: www.vietnamplus.vn, name: VietnamPlus (TTXVN), category: press, scope: Tin tổng hợp, reference: https://www.vietnamplus.vn/}
+      - {host: vietnamplus.vn, name: VietnamPlus (TTXVN), category: press, scope: Tin tổng hợp, reference: https://vietnamplus.vn/}
+      - {host: vov.vn, name: Đài Tiếng nói Việt Nam, category: press, scope: Tin tổng hợp, reference: https://vov.vn/}
+      - {host: vtv.vn, name: Đài Truyền hình Việt Nam, category: press, scope: Tin tổng hợp, reference: https://vtv.vn/}
+      - {host: suckhoedoisong.vn, name: Sức khỏe & Đời sống (Bộ Y tế), category: press, scope: Y tế, reference: https://suckhoedoisong.vn/}
+      - {host: vnexpress.net, name: VnExpress, category: press, scope: Tin tổng hợp, reference: https://vnexpress.net/}
+      - {host: tuoitre.vn, name: Tuổi Trẻ, category: press, scope: Tin tổng hợp, reference: https://tuoitre.vn/}
+      - {host: thanhnien.vn, name: Thanh Niên, category: press, scope: Tin tổng hợp, reference: https://thanhnien.vn/}
+      - {host: dantri.com.vn, name: Dân trí, category: press, scope: Tin tổng hợp, reference: https://dantri.com.vn/}
+      - {host: vietnamnet.vn, name: VietNamNet, category: press, scope: Tin tổng hợp, reference: https://vietnamnet.vn/}
+      - {host: tienphong.vn, name: Tiền Phong, category: press, scope: Tin tổng hợp, reference: https://tienphong.vn/}
+      - {host: laodong.vn, name: Lao Động, category: press, scope: Tin tổng hợp, reference: https://laodong.vn/}
+      - {host: nld.com.vn, name: Người Lao Động, category: press, scope: Tin tổng hợp, reference: https://nld.com.vn/}
+      - {host: plo.vn, name: Pháp Luật TP.HCM, category: press, scope: Pháp luật, reference: https://plo.vn/}
+      - {host: cand.com.vn, name: Công an nhân dân, category: press, scope: An ninh trật tự, reference: https://cand.com.vn/}
+      - {host: cand.vn, name: Công an nhân dân, category: press, scope: An ninh trật tự, reference: https://cand.vn/}  # cand.com.vn đã chuyển sang cand.vn (11/2026)
+      - {host: znews.vn, name: Znews, category: press, scope: Tin tổng hợp, reference: https://znews.vn/}
+      - {host: www.sggp.org.vn, name: Sài Gòn Giải Phóng, category: press, scope: Tin tổng hợp, reference: https://www.sggp.org.vn/}
+  cache:
+    directory: .cache/web_retrieval
+    persist_provider_responses: false
+    persist_page_content: false
+    metadata_ttl_hours: 24
+    commit_to_git: false
+  extraction:
+    max_redirects: 3
+    max_page_bytes: 2000000
+    minimum_passage_chars: 80
+    maximum_passage_chars: 600
+    max_passages_per_page: 4     # chọn 4 đoạn LIÊN QUAN NHẤT của mỗi trang
+    max_pages: 10                # dev thực tế (tóm tắt cả bài): 6 trang 81,3% → 10 trang 84,7%; không tốn thêm credit
+    fetch_workers: 6             # tải trang song song (thứ tự xử lý và kết quả không đổi)
+    max_article_passages: 60     # số đoạn tối đa giữ cho bản tóm tắt cả bài
+    main_content_extractor: trafilatura
+  secrets:
+    log_key: false
+    send_in_query_string: false
+    shared_key_in_repo: false

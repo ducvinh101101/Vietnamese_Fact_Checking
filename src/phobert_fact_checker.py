@@ -67,6 +67,21 @@ def prepare_java_runtime() -> None:
     os.environ["PATH"] = f"{executable.parent}{os.pathsep}{os.environ.get('PATH', '')}"
 
 
+def shared_vncorenlp(vncorenlp_dir: str | Path):
+    """Một instance VnCoreNLP cho mỗi tiến trình (verifier, reranker, hai pipeline Streamlit dùng chung).
+
+    Đi qua ``load_segmenter_once`` để mọi nơi dùng CÙNG một registry: JVM không khởi tạo được lần hai.
+    """
+    with _SEGMENTER_LOCK:
+        cached = _SEGMENTERS.get(str(Path(vncorenlp_dir).resolve()))
+        if cached is not None:
+            return cached
+        prepare_java_runtime()
+        import py_vncorenlp
+
+        return load_segmenter_once(vncorenlp_dir, py_vncorenlp.VnCoreNLP)
+
+
 class PhoBERTFactChecker:
     label_map = {0: "SUPPORTED", 1: "REFUTED", 2: "NOT_ENOUGH_INFO"}
     evidence_view = "passage"   # mặc định cấp lớp: object dựng bằng __new__ (test) vẫn chạy được
@@ -86,7 +101,7 @@ class PhoBERTFactChecker:
         try:
             prepare_torch_dll_path()
             prepare_java_runtime()
-            import py_vncorenlp
+            import py_vncorenlp  # noqa: F401 – kiểm tra phụ thuộc sớm
             import torch
             from transformers import AutoModelForSequenceClassification, AutoTokenizer
         except ModuleNotFoundError as error:
@@ -112,7 +127,7 @@ class PhoBERTFactChecker:
         self.tokenizer = AutoTokenizer.from_pretrained(str(model_dir), use_fast=False)
         self.model = AutoModelForSequenceClassification.from_pretrained(str(model_dir)).to(self.device)
         self.model.eval()
-        self.segmenter = load_segmenter_once(segmenter_dir, py_vncorenlp.VnCoreNLP)
+        self.segmenter = shared_vncorenlp(segmenter_dir)
 
     @lru_cache(maxsize=2_048)
     def _segment(self, text: str) -> str:

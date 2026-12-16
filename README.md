@@ -19,7 +19,7 @@ flowchart LR
 - **Verifier PhoBERT RT-V2.** PhoBERT-base tinh chỉnh trên ViFactCheck, sau đó huấn luyện tiếp trên bằng chứng do hệ thống truy xuất thật.
 - **Ba cải tiến có kiểm định thống kê.** Ensemble cách dựng bằng chứng, luật cặp-tối-thiểu bắt các câu "gần trùng nguồn nhưng sai một chi tiết", và neo thời gian cho phát biểu thời sự.
 - **Luôn trích dẫn nguồn.** Mỗi kết luận đi kèm đoạn bằng chứng và URL gốc.
-- **Có giao diện.** Giao diện Gradio (khuyên dùng) và Streamlit, kèm công cụ dòng lệnh.
+- **Có giao diện.** Streamlit (kiểm tra nguồn) và Gradio (bản nền RT-V2), kèm công cụ dòng lệnh.
 
 ## Kết quả
 
@@ -36,6 +36,16 @@ Mọi lựa chọn cấu hình được quyết định trên tập dev có nhã
 
 > **Giới hạn hiện tại.** Hệ thống là bản thử nghiệm và **chưa được xác nhận đạt 80% ngoài thực tế**. Chế độ local + web chưa có tập phát biểu thời sự có nhãn để đo định lượng. Xem [báo cáo tổng kết](docs/BAO_CAO_TONG_KET.md) và [kết quả & giới hạn](docs/BAO_CAO_KET_QUA_GIOI_HAN.md).
 
+## Kiểm tra nguồn (sản phẩm chính)
+
+Đề tài chuyển từ phán **thật/giả** sang **kiểm tra phát biểu có nguồn ngoài thực tế hay không**
+(`SOURCE_FOUND` / `SOURCE_CONFLICT` / `NO_SOURCE`). Pipeline RT-V2 ở trên giữ nguyên làm bản nền; pipeline mới dùng verifier **RT-V4**,
+thêm truy xuất web theo allowlist, reranker và kiểm tra khớp số/ngày/tên riêng.
+
+Trên 300 phát biểu thời sự (phát lại từ cache): Accuracy **85,7%** (KTC 95%: 81,3–89,3), Macro-F1 **84,3%** (79,6–88,3).
+Điền `TAVILY_API_KEY` vào `.env` để bật tìm kiếm web. Chi tiết: [docs/SOURCE_ATTRIBUTION.md](docs/SOURCE_ATTRIBUTION.md),
+[ghi chú lỗi và cải tiến](docs/GHI_CHU_LOI_VA_CAI_TIEN.md).
+
 ## Cài đặt
 
 Yêu cầu: Python 3.13, Java (cho VnCoreNLP).
@@ -48,7 +58,7 @@ pip install -r requirements.txt
 
 Ngoài thư viện, cần chuẩn bị:
 
-- Checkpoint verifier tại `models/rt_v2_balanced/best_model` (RT-V2).
+- Checkpoint verifier tại `models/rt_v4_augmented` (RT-V4, kiểm tra nguồn) và `models/rt_v2_balanced/best_model` (RT-V2, bản nền).
 - VnCoreNLP tại `models/vncorenlp`.
 
 Kiểm tra môi trường (thư viện, model, Java, hash dữ liệu):
@@ -64,11 +74,11 @@ Hướng dẫn chi tiết: [tái lập kết quả](docs/REPRODUCIBILITY_BASELIN
 ### Giao diện web
 
 ```powershell
-py -3.13 app_gradio.py                  # Gradio (khuyên dùng) → http://127.0.0.1:7860
-py -3.13 -m streamlit run app.py        # Streamlit (bản cũ, cùng kết quả)
+py -3.13 -m streamlit run app.py        # Streamlit: kiểm tra nguồn, RT-V4 (sản phẩm chính) → http://localhost:8501
+py -3.13 app_gradio.py                  # Gradio: bản nền RT-V2 → http://127.0.0.1:7860
 ```
 
-Giao diện có hai chế độ:
+Giao diện Gradio (bản nền) có hai chế độ:
 
 | Chế độ | Bằng chứng | Khi nào dùng | Đã đo |
 |---|---|---|---|
@@ -134,11 +144,13 @@ Script đọc `Context`, `Author`, `Url`, khử trùng theo URL, rồi chia bài
 ├── tests/                  Kiểm thử tự động
 ├── docs/                   Báo cáo, hướng dẫn, quy trình nghiên cứu
 ├── outputs/                Metrics, hình, dự đoán (không đưa artefact lớn lên Git)
-├── app_gradio.py           Giao diện Gradio
-└── app.py                  Giao diện Streamlit
+├── app_gradio.py           Giao diện Gradio (bản nền RT-V2)
+└── app.py                  Giao diện Streamlit (kiểm tra nguồn)
 ```
 
 Các thành phần truy xuất chính: web retriever theo allowlist (`src/web_retriever.py`), fusion RRF local + web (`src/fusion_retriever.py`), neo thời gian (`src/temporal_gate.py`), gộp URL (`src/topical_rerank.py`). Tất cả được dựng chung tại `src/system_builder.py` cho cả giao diện lẫn dòng lệnh.
+
+Chế độ **Kiểm tra nguồn** (mặc định của `app.py`) hợp nhất kho cục bộ và web bằng `FusedRetriever` (`src/hybrid_retriever.py`) khi có `TAVILY_API_KEY`; chế độ RT-V2 cũ trong `app.py` chỉ dùng kho cục bộ.
 
 ## Tài liệu
 
@@ -157,7 +169,7 @@ Các thành phần truy xuất chính: web retriever theo allowlist (`src/web_re
 
 Dự án là bài tập lớn môn **Xử lý ngôn ngữ tự nhiên** (Khoa Công nghệ thông tin, Trường Đại học Giao thông Vận tải, lớp N05), giảng viên hướng dẫn **Nguyễn Quang Trung**.
 
-- Báo cáo: [`docs/BAO_CAO_DE_TAI_XLNNTN_chuan_v3.docx`](docs/BAO_CAO_DE_TAI_XLNNTN_chuan_v3.docx)
+- Báo cáo: [docx](docs/Bao_Cao_XLNNTN_Nhom2_N05_chinh_sua.docx) · [pdf](docs/Bao_Cao_XLNNTN_Nhom2_N05_chinh_sua.pdf) (bản trước: [v3](docs/BAO_CAO_DE_TAI_XLNNTN_chuan_v3.docx))
 - Slide: [pptx](docs/SLIDE_BAO_CAO_DE_TAI.pptx) · [pdf](docs/SLIDE_BAO_CAO_DE_TAI.pdf)
 
 Báo cáo gồm 6 chương: giới thiệu bài toán; tổng quan nghiên cứu; kiến thức nền tảng; giải pháp đề xuất; thực nghiệm và kết quả; kết luận và hướng phát triển.

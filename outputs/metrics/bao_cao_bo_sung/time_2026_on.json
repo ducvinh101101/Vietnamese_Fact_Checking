@@ -1,0 +1,1161 @@
+[
+ {
+  "id":62,
+  "claim":"Những chuyển biến tích cực trong trung bình các vụ án mà TAND Tối cao và TAND cấp cao đã giải quyết đã được tuyên dương bởi Phó thủ tướng.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":8,
+  "undated":12,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":77,
+  "claim":"Hoạt động của Uỷ ban Quản lý vốn Nhà nước tại doanh nghiệp (Uỷ ban) đã đạt được kết quả nhất định, Bộ trưởng Bộ Kế hoạch và Đầu tư Nguyễn Chí Dũng đã nêu lên tại Hội nghị.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":15,
+  "undated":5,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":80,
+  "claim":"Làm việc với Uỷ ban và 19 tập đoàn, tổng công ty Nhà nước trực thuộc Uỷ ban, Bộ trưởng Bộ KH&ĐT Nguyễn Chí Dũng cho biết, trong giai đoạn 2016-2021, đầu tư của các doanh nghiệp nhà nước trong các ngành, lĩnh vực, địa bàn then chốt, quan trọng của nền kinh tế đã giúp giảm bớt gánh nặng từ ngân sách nhà nước trong thực hiện các dự án đầu tư phát triển kinh tế-xã hội quan trọng, góp phần thực hiện tiến trình cơ cấu lại nền kinh tế gắn với đổi mới mô hình tăng trưởng.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":14,
+  "undated":6,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":82,
+  "claim":"Trên trang Twitter 2 triệu lượt theo dõi giám đốc điều hành Công ty tư vấn thị trường vốn Grit Capital ông Genevieve Roch-Decter viết sự sụp đổ của Ngân hàng Silicon Valley \"chỉ là một đốm nhỏ\".",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":0,
+  "undated":20,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":85,
+  "claim":"Tổng thống CH Trung Phi - ông Faustin Archange Touadera phải lên kế hoạch đến Trung Quốc để trấn an các nhà đầu tư nhằm hạn chế thiệt hại lên nền kinh tế nước nhà cũng như mối quan hệ hữu nghị giữa hai quốc gia.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":4,
+  "undated":16,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":89,
+  "claim":"Với 207 triệu người theo dõi, Thủ tướng Ấn Độ Narendra Modi là người được theo dõi nhiều nhất, xếp sau là Tổng thống Indonesia Joko Widodo với hơn 80 triệu người.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":4,
+  "undated":16,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":105,
+  "claim":"Cần xác định giải ngân vốn đầu tư công vì đây là một nhiệm vụ quan trong hàng đầu và được Thủ Tướng Chính phủ nêu rõ trong chỉ thị.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":15,
+  "undated":5,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":117,
+  "claim":"Chuyến thăm Lào của Chủ tịch nước Võ Văn Thành không được chào đón nồng nhiệt.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":14,
+  "undated":6,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":123,
+  "claim":"Thách thức được đặt ra chính là các khu bảo tồng cũng như công viên quốc gia phải được giữ gìn, bảo tồn đa dạng sinh học, chính vì thế Phó Thủ tướng mong muốn Chính phủ Vương quốc Anh cùng các nước trong khối EU có thể giúp Việt Nam đánh giá tổng quan các tác động của chuyển đổi năng lượng.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":18,
+  "undated":2,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":151,
+  "claim":"Dị tật hở môi và hàm ếch là khiếm khuyết bẩm sinh phổ biến nhất xảy ra tại vùng mắt và mũi, hiện nay tất cả các dị tật vùng hàm mặt đều có thể chỉnh sửa được.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":0,
+  "undated":20,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":190,
+  "claim":"Bà xã nam nghệ sĩ quyết định lên tiếng vì sự việc vẫn không ngừng bán tán đến hôm nay, đồng thời cô còn cảnh báo nếu ai còn lan truyền tin đồn thất thiệt thì sẽ đâm đơn kiện ra tòa.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"today",
+  "gate":true,
+  "kept":0,
+  "stale":0,
+  "undated":20,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":194,
+  "claim":"Danh tỏ ra lạnh nhạt và muốn vợ đi về khi cô vừa mới đến, nhưng Tuyết không chịu và quyết định xin việc tại đây để chịu khổ cùng chồng.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":0,
+  "undated":20,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":214,
+  "claim":"Cơ sở vật chất và trang thiết bị dạy học của tỉnh được Bộ trưởng đánh giá là chưa được đầy đủ và đáp ứng được yêu cầu cơ bản do bộ đề ra.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":3,
+  "undated":17,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":225,
+  "claim":"Theo Thông tư 33 của Bộ trưởng Bộ GD&ĐT, tổ chức và hoạt động của Hội đồng thẩm định sách giáo khoa ban hành, thực hiện in sách mới theo quy định.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":11,
+  "undated":9,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":240,
+  "claim":"Ủy ban hiện đang tập trung các kiến nghị sự vụ mà chưa có chiến lược tổng thể đầu tư phát triển cho 19 tập đoàn, tổng công ty trực thuộc trong bối cảnh chuyển đổi số hiện nay.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":10,
+  "undated":10,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":242,
+  "claim":"Tổng thống Brazil Lula da Silva đạt lượng tương tác cao nhất khu vực Châu Mỹ với hơn 80 triệu lượt thích, bình luận, chia sẻ và nhấp vào liên kết, đối với ông Zelensky con số này là là 66 triệu và ông Widodo là gần 41 triệu. ",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":5,
+  "undated":15,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":245,
+  "claim":"Hướng đi đẩy mạnh nghiên cứu đổi mới công tác, áp dụng quản trị hiện đại và ứng dụng khoa học công nghệ để nâng cao năng lực quản trị phù hợp với tình hình thế giới hiện tại khi theo đuổi sự đổi mới trong bối cảnh thời đại công nghệ 4.0.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":14,
+  "undated":6,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":263,
+  "claim":"Vụ tấn công xảy ra chỉ vài ngày sau khi các tay súng bắt cóc 5 công dân Trung Quốc khiến Tổng thống nước này phải lên kế hoạch để trấn an các nhà đầu tư Trung Quốc.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":5,
+  "undated":15,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":289,
+  "claim":"Thủ tướng Phạm Minh Chính đề nghị tỉnh Hòa Bình xây dựng các sản phẩm du lịch chất lượng cao bên cạnh việc đẩy mạnh phát triển kết cấu hạ tầng kinh tế - xã hội.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":5,
+  "undated":15,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":315,
+  "claim":"Theo thực trạng hiện nay thì chỉ có duy nhất một vấn đề cần giải quyết là nhiều gia đình hay khai man là mất giấy khai sinh của con hoặc mượn giấy khai sinh của bé khác thì không còn vấn đề nào khác cần giải quyết",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":2,
+  "undated":18,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":318,
+  "claim":"Các Bộ, cơ quan chủ Chương trình mục tiêu quốc gia hướng dẫn triển khai dự án chuyển đổi công nghệ số sắp tới.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":15,
+  "undated":5,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":323,
+  "claim":"Thị trường chứng khoán gần đây không quá hưng phấn hay giảm sâu quá đà là do các nhà đầi tư đã rút vốn nhanh chóng trước khi giá trái phiếu thay đổi.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":1,
+  "undated":19,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":325,
+  "claim":"Tổng thống thứ 46 của Hoa Kỳ, ông Joe Biden đứng thứ 3, và đáng chú ý là Tổng thống Ukraine Volodymyr Zelensky đứng thứ 5 trong bảng xếp hạng.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":2,
+  "undated":18,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":333,
+  "claim":"Bộ GD-ĐT khẳng định, đến ngày hôm nay, Bộ chưa công bố ngày thi, đã công bố lịch thi chi tiết từng ngày.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"today",
+  "gate":true,
+  "kept":0,
+  "stale":2,
+  "undated":18,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":340,
+  "claim":"Lãnh đạo hai nước bày tỏ quan ngại và không hài lòng về trình độ hợp tác giữa Việt Nam và Lào hiện nay.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":12,
+  "undated":8,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":358,
+  "claim":"Tin tức TV triển khai 2 thể loại trong truyền hình là phóng sự và Talk show nhưng tin tức TV sẽ truyền tải tất cả các thông tin mới nhất và đáng chú ý đến khán giả của mình.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":7,
+  "undated":13,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":393,
+  "claim":"Thống đốc bang Kentucky, Andy Beshear, bày tỏ lo ngại về khả năng thương vong trong vụ tai nạn máy bay trực thăng.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":6,
+  "undated":14,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":400,
+  "claim":"Qua hình ảnh từ camera cho thấy, Dũng chưa xuất hiện tại các khu vực dân cư mà vẫn lẩn trốn sâu trong rừng, ăn trái cây rừng và uống nước suối để sống, đồng thời hắn còn biết săn bắt thú hoang để ăn thịt.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":2,
+  "undated":18,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":418,
+  "claim":"Ông Zelensky là nhà lãnh đạo có số lượt tương tác đứng thứ 2 trong bảng xếp hạng khi số lượt tương tác với các bài đăng trên mạng xã hội của ông chỉ xếp sau tổng thống Canada.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":5,
+  "undated":15,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":447,
+  "claim":"Theo Phó Thủ tướng, chuyến thăm của bà Therese Coffey - Bộ Môi trường, Thực phẩm và Các vấn đề nông thôn Vương quốc Anh có ý nghĩa kỷ niệm 50 năm thành lập mối quan hệ ngoại giao.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":14,
+  "undated":6,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":485,
+  "claim":"Điểm đáng chú ý trong báo cáo kết quả kinh doanh của LPB quý IV vừa qua là việc kiểm soát tốt chi phí hoạt động và sự hiệu quả của mảng dịch vụ, thu nhập từ hoạt động này đạt 1.106 tỷ đồng.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":6,
+  "undated":14,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":529,
+  "claim":"Chủ tịch nước Việt Nam Võ Văn Thành bày tỏ sự vui mừng khi được sang thăm Lào vào dịp Tết cổ truyền Bun Pi May và chuyển lời thăm hỏi nồng nhiệt và lời chúc Tết của Lãnh đạo cấp cao Việt Nam tới Thủ tướng Sonexay Siphandone.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":16,
+  "undated":4,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":620,
+  "claim":"Sự hỗn loạn gần đây trong lĩnh vực ngân hàng đang ảnh hưởng đến thị trường tài chính, thể hiện qua việc đồng Euro giảm giá trị so với đồng đô la Mỹ và chi phí bảo hiểm vỡ nợ ngân hàng tăng đột biến.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":1,
+  "undated":19,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":621,
+  "claim":"Năm nay tiền thưởng được nâng lên cao hơn do số lượng người tham gia dự thi cũng tăng lên rất nhiều.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":3,
+  "undated":17,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":644,
+  "claim":"Mặc dù trước đó Miss Universe Vietnam đã xin phép ban tổ chức Miss Universe để đặc cách cho Á hậu Lê Thảo Nhi tham dự cuộc thi năm nay nhưng cuối cùng cả 2 đơn vị không thể đi đến được thỏa thuận, vì thế cô nàng không còn cơ hội tham dự cuộc thi năm nay.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":0,
+  "undated":20,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":650,
+  "claim":"“Mô hình “Mừng cưới không dùng tiền mặt” đã được thực hiện tại nhiều nơi trên thế giới.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":1,
+  "undated":19,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":654,
+  "claim":"Ông Wang Tao 59 tuổi, Phó thị trưởng Ủy ban nhân dân thành phố Trương Gia giới cho rằng, xúc tiến du lịch, văn hóa tại Thành phố Hồ Chi Minh là cơ sở nền tảng quan trọng vào thời điểm này trong khi thành phố Trương Gia giới là có di sản thiên nhiên thế giới, công viên địa chất thế giới, công viên rừng quốc gia, công trình văn hóa cổ kính, kiến trúc hiện đại.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":7,
+  "undated":13,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":658,
+  "claim":"CLB cưỡi ngựa hiện nay có rất nhiều giá vé trải nghiệm, trong đó gói cưỡi ngựa 45 phút với HLV có mức giá 490.000 đồng.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":1,
+  "undated":19,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":667,
+  "claim":"Bộ trưởng Nguyễn Chí Dũng đã đề xuất 6 giải pháp thúc đẩy các tập đoàn, tổng công ty trên địa bàn TP.HCM phát huy vai trò mở đường, dắt các công ty ở các tỉnh lân cận.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":11,
+  "undated":9,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":707,
+  "claim":"Tổ chức theo dõi kỹ thuật số Digital Observatory đã ông bố bảng xếp hạng 196 nhà lãnh đạo được theo dõi nhiều nhất trên không gian mạng, trong đó Tổng thống Mỹ Joe Biden là nhà lãnh đạo có nhiều người theo dõi trên các mạng xã hội nhất với 207 triệu người.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":0,
+  "undated":20,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":716,
+  "claim":"Trong giai đoạn 2016-2021, đầu tư của các doanh nghiệp nhà nước trong các ngành, lĩnh vực, địa bàn then chốt, góp phần thực hiện tiến trình cơ cấu lại nền kinh tế gắn với đổi mới mô hình tăng trưởng, Bộ trưởng Bộ KH&ĐT Nguyễn Chí Dũng cho biết trong Hội thảo toàn quốc. ",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":13,
+  "undated":7,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":753,
+  "claim":"Về bất động sản và thế chấp theo tỉ phú Musk đây là vấn đề nghiêm trọng nhất hiện nay.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":3,
+  "undated":17,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":769,
+  "claim":"Bí thư Tỉnh ủy Bình Thuận đã tặng hoa chúc mừng và mong muốn ông Võ Thanh Bình sẽ hoàn thành tốt nhiệm vụ của mình sắp tới.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":4,
+  "undated":16,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":808,
+  "claim":"Vụ xả súng xảy ra tại mỏ vàng do người Trung Quốc điều hành khiến Tổng thống CH Trung Phi phải bay sang Trung Quốc để xin lỗi.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":2,
+  "undated":18,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":821,
+  "claim":"HLV Troussier cũng thấy rằng U23 Việt Nam hiện tại vô cùng thất thế về mặt thể hình vì dàn cầu thủ ít người cao trên 1m80.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":0,
+  "undated":20,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":825,
+  "claim":"Việc các cơ quan Chính phủ Việt Nam có các hợp tác liên quan đến giải pháp toàn cầu với Bộ Môi trường, Thực phẩm và Các vấn đề nông thôn Vương quốc Anh được Phó Thủ tướng đánh giá cao.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":19,
+  "undated":1,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":848,
+  "claim":"Thủ tướng đề nghị Hòa Bình xây dựng các sản phẩm du lịch chất lượng cao, độc đáo, đưa đặc sản tré trộn Hòa Bình vươn ra thế giới, giữ gìn và phát huy truyền thống văn hóa, bản sắc, nét đẹp của thiên nhiên, con người Hòa Bình.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":4,
+  "undated":16,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":891,
+  "claim":"Giai đoạn 2018-2022 theo nhận định của Bộ trưởng Bộ KH&ĐT Nguyễn Chí Dũng, tình hình đầu tư của các doanh nghiệp mang lại kết quả ban đầu, với 42 dự án nhóm A, 125 dự án nhóm B được các tập đoàn, tổng công ty thuộc Ủy ban chấp nhận và triển khai, hoàn thành đầu tư.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":10,
+  "undated":10,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":909,
+  "claim":"Vụ việc khiến cả thế giới dậy sóng, tổng thống CH Trung Phi phải lên kế hoạch đến Trung Quốc để trấn an các nhà đầu tư.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":5,
+  "undated":15,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":931,
+  "claim":"Chủ tịch nước vừa ký ban hành Chỉ thị số 08 nhầm đẩy mạnh phân bổ, giải ngân vốn đầu tư công và một số chương trình mang tính quốc gia khác.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":13,
+  "undated":7,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":938,
+  "claim":"Mẫu tai nghe không dây có thể phát hiện các vấn đề về thần kinh vừa mới xuất hiện.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":4,
+  "undated":16,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":939,
+  "claim":"Anh Lê Minh Vũ, 51 tuổi, nhân viên phòng Dịch vụ của trường đã làm việc được 10 năm cho biết trước kia nhiều em lấy xe ra mà yên nóng rực không ngồi lên được nhưng bây giờ có đứa ra dắt xe mặt hớn hở cảm ơn.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":0,
+  "undated":20,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":963,
+  "claim":"Chính phủ đang tính đến phương án thứ 3 và dự tính sẽ trình Quốc hội vào kì phiên họp thứ 2 sắp tới.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":6,
+  "undated":14,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":971,
+  "claim":"ECB tin rằng những xáo trộn gần đây của ngành ngân hàng sẽ ít ảnh hưởng đến tăng trưởng kinh tế và tỷ lệ lạm phát.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":4,
+  "undated":16,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":981,
+  "claim":"Vẫn chưa chắc chắn liệu các ngân hàng trung ương lớn sẽ tăng lãi suất để chống lạm phát hay ưu tiên ổn định tài chính trong bối cảnh căng thẳng hệ thống ngân hàng hiện nay.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":4,
+  "undated":16,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":1017,
+  "claim":"Việc Viện kiểm sát nhân dân huyện Hương Sơn (Hà Tĩnh) mới đây đã phê chuẩn quyết định khởi tố bị can tác động đối với an toàn công cộng và nhận thức của những người thực thi pháp luật ở huyện Hương Sơn",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":2,
+  "undated":18,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":1056,
+  "claim":"Với việc quán triệt chuyên đề “Những vấn đề về người cao tuổi Việt Nam”, Thường trực Ban Bí thư Trương Thị Mai không đề ra được các chủ trương và chính sách đối với người cao tuổi do sự phức tạp và đa dạng của tình hình người cao tuổi trong xã hội hiện nay. Điều này đòi hỏi sự nghiên cứu kỹ lưỡng và sự phối hợp chặt chẽ giữa các cấp ủy, các ngành và các tổ chức chuyên môn để đưa ra những chính sách phù hợp và hiệu quả nhằm đáp ứng đầy đủ nhu cầu và quyền lợi của người cao tuổi.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":14,
+  "undated":6,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":1059,
+  "claim":"Tỉnh Đắk Lắk bị Bộ trưởng Nguyễn Kim Sơn đánh giá là chưa thực hiện tốt trong việc phát triển ngành giáo dục, tỉnh cần phải tập trung hơn trong việc triển khai Chương trình giáo dục phổ thông 2018.",
+  "gold":"REFUTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":2,
+  "undated":18,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":1065,
+  "claim":"Theo Bộ trưởng Bộ KH&ĐT Nguyễn Chí Dũng, đầu tư của các doanh nghiệp nhà nước trong các ngành, kĩnh vực, địa bàn then chốt, thiết yếu trong giai đoạn 2016-2021 đã giúp giảm bớt gánh nặng từ ngân sách nhà nước trong việc thi hành các dự án đầu tư phát triển nền kinh tế-xã hội quan trọng.",
+  "gold":"SUPPORTED",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":10,
+  "undated":10,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":1070,
+  "claim":"Hiện vẫn chưa rõ những yếu tố cụ thể góp phần tạo nên sự bất ổn của ngành ngân hàng trong thời gian gần đây, chẳng hạn như tác động của COVID-19 hay các chính sách điều tiết.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":6,
+  "undated":14,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ },
+ {
+  "id":1077,
+  "claim":"Những tai nghe có khả năng dự đoán bệnh sẽ được ra mắt vào tháng 12 năm nay tại Mỹ.",
+  "gold":"NOT_ENOUGH_INFO",
+  "pred":"NOT_ENOUGH_INFO",
+  "extra":"current",
+  "gate":true,
+  "kept":0,
+  "stale":1,
+  "undated":19,
+  "cited":[
+
+  ],
+  "cited_dates":[
+
+  ],
+  "n_ev":0,
+  "web_error":null
+ }
+]

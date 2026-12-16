@@ -1,0 +1,24 @@
+{
+  "experiment": "RT-V7: RT-V4 data + ViANLI train (deduplicated, weight 0.5)",
+  "seed": 42,
+  "vianli_revision": "0fec8d6ecb043a61c609f9b51f80401fdf1e84d3",
+  "vianli_train_sha256": "666ef81df02f373e969be9902d5e0a57e21af4334d0613cc2c69a735dfa8e470",
+  "vianli_rows": 8012,
+  "vianli_kept": 5162,
+  "vianli_dropped": {
+    "premise_in_vianli_dev_test": 2812,
+    "overlap_realworld": 29,
+    "overlap_realdev": 6,
+    "overlap_vifactcheck_test": 3
+  },
+  "vianli_labels": {
+    "2": 1909,
+    "0": 1665,
+    "1": 1588
+  },
+  "train_rows": 12521,
+  "files": {
+    "train.parquet": "2c4f6f49215a3480203add2d1b833c6d35f8016e71a368f2ca4072e3460d9e64",
+    "dev.parquet": "3be55adadb296c07a644759d5652dba4b56dcba8f5e502bc587bf8634cd5a13b"
+  }
+}

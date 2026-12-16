@@ -8,6 +8,11 @@ def test_streamlit_ui_exposes_cached_branches_and_source_links():
     assert "Nhánh verifier" in app
     assert "Nhánh retrieval" in app
     assert "st.link_button" in app
-    assert "not claim.strip()" in app
+    assert "Kết quả chỉ để tham khảo" in app
+
+
+def test_baseline_gradio_ui_keeps_disclaimer_and_fallback_notice():
+    """app.py nay là giao diện kiểm tra nguồn; cảnh báo của bản nền RT-V2 nằm ở app_gradio.py."""
+    app = (Path(__file__).resolve().parents[1] / "app_gradio.py").read_text(encoding="utf-8")
     assert "chưa xác nhận 80% ngoài thực tế" in app
     assert "demo rule-based" in app

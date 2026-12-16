@@ -76,9 +76,6 @@ class RuleBasedFactChecker:
             explanation = "Các bằng chứng truy xuất chưa đủ liên quan để đưa ra kết luận chắc chắn."
 
         confidence = round(min(0.95, max(0.35, overlap)), 2)
-        # NEI means the retrieved passage was insufficient to decide. It must not
-        # be displayed as a decisive citation.
+        # NEI không kèm citation (hợp đồng trong src/pipeline_output.py).
         evidence_ids = [] if label == "NOT_ENOUGH_INFO" else [best.evidence.passage_id]
-        return VerificationResult(
-            label=label, confidence=confidence, evidence_ids=evidence_ids, explanation=explanation
-        )
+        return VerificationResult(label=label, confidence=confidence, evidence_ids=evidence_ids, explanation=explanation)

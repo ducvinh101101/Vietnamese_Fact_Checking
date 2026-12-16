@@ -33,3 +33,9 @@ models/vncorenlp/outputs/
 
 # Thư mục tạm của pytest khi chạy với --basetemp=.pytest_tmp (Windows chặn %TEMP%)
 .pytest_tmp/
+
+# Kết quả chấm trung gian (pickle) của scripts/evaluate_source_attribution.py --save-assessments
+outputs/assessments/
+
+# Cài đặt cá nhân của editor
+.vscode/

@@ -116,7 +116,7 @@ def test_regression_bug_04_config_missing_keys(tmp_path):
 
 
 def test_regression_bug_05_streamlit_ui():
-    """BUG-05: Streamlit AppTest: (a) disclaimer with 'thử nghiệm' & '80%'; (b) blank input produces warning without crashing."""
+    """BUG-05: Streamlit AppTest: (a) disclaimer 'chỉ để tham khảo'; (b) blank input produces warning without crashing."""
     try:
         from streamlit.testing.v1 import AppTest
     except ImportError:
@@ -137,8 +137,8 @@ def test_regression_bug_05_streamlit_ui():
         [str(c.value) for c in at.caption] + [str(m.value) for m in at.markdown] + [str(i.value) for i in at.info] + [str(w.value) for w in at.warning]
     ).lower()
 
-    has_disclaimer = ("thử nghiệm" in all_text) and ("80%" in all_text)
-    assert has_disclaimer, "BUG-05 (a) VIOLATION: Streamlit UI lacks disclaimer containing 'thử nghiệm' and '80%'"
+    # app.py là giao diện kiểm tra nguồn; câu "80%" của bản nền RT-V2 được kiểm ở test_streamlit_ui_contract.py.
+    assert "chỉ để tham khảo" in all_text, "BUG-05 (a) VIOLATION: Streamlit UI lacks the 'chỉ để tham khảo' disclaimer"
 
     # (b) Enter blank / whitespace and click verify button
     if at.text_area:
