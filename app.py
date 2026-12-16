@@ -1,8 +1,10 @@
 from datetime import datetime
 from html import escape
+import logging
 import os
 from pathlib import Path
 import re
+import threading
 import time
 
 import streamlit as st
@@ -17,9 +19,10 @@ from src.web_retriever import WEB_FAILURE_MESSAGES, WEB_RETRYABLE_STATUSES
 ROOT = Path(__file__).parent
 load_dotenv(ROOT / ".env")
 EXAMPLES = {
-    "Tin thật 2025": "Từ ngày 1/7/2025, cả nước vận hành chính quyền địa phương hai cấp và còn 34 tỉnh, thành phố.",
+    "Khớp nguồn": "Tổng thống Brazil Lula hoãn chuyến thăm 6 ngày tới Trung Quốc do bệnh viêm phổi chưa khỏi hẳn.",
+    "Bị đổi số": "Tổng thống Brazil Lula hoãn chuyến thăm 10 ngày tới Trung Quốc do bệnh viêm phổi chưa khỏi hẳn.",
+    "Tin 2025 (cần web)": "Từ ngày 1/7/2025, cả nước vận hành chính quyền địa phương hai cấp và còn 34 tỉnh, thành phố.",
     "Tin bịa": "Bộ Y tế khuyến cáo uống nước chanh ấm mỗi sáng giúp chữa khỏi ung thư gan.",
-    "Lệch số liệu": "Giá xăng RON 95 giảm 500 đồng mỗi lít từ chiều nay.",
 }
 
 # Lucide icons (stroke, 24×24) – không dùng emoji làm icon.
@@ -40,6 +43,12 @@ VERDICT_STYLE = {
 }
 STATUS_TEXT = {"supports": "Xác nhận", "conflicts": "Lệch / mâu thuẫn", "related": "Liên quan, chưa đủ",
                "unrelated": "Không liên quan"}
+NEXT_STEP = {
+    "SOURCE_FOUND": "Mở bài gốc bên dưới để xem đúng bối cảnh trước khi chia sẻ.",
+    "SOURCE_CONFLICT": "Xem chi tiết bị ghi “Lệch” bên dưới và so với bài gốc. Nếu phát biểu sai số hoặc ngày, sửa lại rồi kiểm tra lần nữa.",
+    "NEEDS_REVIEW": "Đọc cả đoạn xác nhận lẫn đoạn mâu thuẫn, và để ý ngày đăng của từng bài.",
+    "NO_SOURCE": "Chưa thể kết luận là sai. Thử viết gọn thành một ý, ghi rõ tên, số và ngày, rồi kiểm tra lại.",
+}
 STATUS_TONE = {"supports": "found", "conflicts": "conflict", "related": "neutral", "unrelated": "muted"}
 
 CSS = """
@@ -145,11 +154,24 @@ def get_legacy_verifier():
 
 
 @st.cache_resource(show_spinner=False)
-def get_source_pipeline(engine: str = "phobert"):
+def get_source_pipeline(engine: str = "phobert", local_only: bool = False):
     from src.source_service import build_source_pipeline
 
+    options = {"use_web": False} if local_only else {}
     return build_source_pipeline(engine, phobert=get_source_verifier(),
-                                 legacy=get_legacy_verifier() if engine == "rt_v2" else None)
+                                 legacy=get_legacy_verifier() if engine == "rt_v2" else None, **options)
+
+
+@st.cache_resource(show_spinner=False)
+def preload_models() -> None:
+    """Nạp sẵn mô hình ở luồng nền ngay khi mở app, để lần kiểm tra đầu không phải chờ. Chỉ bật từ chay_app.bat."""
+    def load() -> None:
+        try:
+            get_source_pipeline("phobert", False)
+        except Exception:  # lỗi sẽ hiện lại, có thông báo, khi người dùng bấm kiểm tra
+            logging.getLogger(__name__).exception("Không nạp sẵn được mô hình")
+
+    threading.Thread(target=load, daemon=True).start()
 
 
 class WebUnavailable(Exception):
@@ -166,22 +188,22 @@ def web_status(response: dict[str, object]) -> str | None:
 
 
 @st.cache_data(show_spinner=False)
-def run_source_cached(claim: str, engine: str = "phobert") -> dict[str, object]:
-    response = get_source_pipeline(engine).run_json(claim)
+def run_source_cached(claim: str, engine: str = "phobert", local_only: bool = False) -> dict[str, object]:
+    response = get_source_pipeline(engine, local_only).run_json(claim)
     if web_status(response) in WEB_FAILURE_MESSAGES or response["retrieval"].get("web_warning"):
         raise WebUnavailable(response)  # kể cả khi chỉ một phần truy vấn lỗi: hiển thị nhưng không cache
     return response
 
 
-def run_source(claim: str, engine: str = "phobert") -> dict[str, object]:
+def run_source(claim: str, engine: str = "phobert", local_only: bool = False) -> dict[str, object]:
     """Chạy kiểm tra nguồn; web lỗi tạm thời thì tự thử lại một lần, vẫn lỗi thì trả kết quả kèm trạng thái lỗi."""
     try:
-        return run_source_cached(claim, engine)
+        return run_source_cached(claim, engine, local_only)
     except WebUnavailable as failure:
         response = failure.response
     if web_status(response) in WEB_RETRYABLE_STATUSES:
         try:
-            return run_source_cached(claim, engine)
+            return run_source_cached(claim, engine, local_only)
         except WebUnavailable as failure:
             response = failure.response
     return response
@@ -319,20 +341,22 @@ def show_source_result(claim: str, response: dict, seconds: float, engine: str =
     sources, opposing = view["sources"], view["opposing"]
     assessed = response["retrieval"]["assessed"]
     domains = "".join(chip(domain, "accent") for domain in sources)
+    hint = NEXT_STEP.get(view["label"], "")
+    hint_html = f'<p class="verdict-text" style="margin-top:.8rem"><b>Nên làm gì tiếp?</b> {escape(hint)}</p>' if hint else ""
     score_name, score = view["score"]
     verdict_card(
         view["label"], view["title"], view["explanation"], claim,
         [(score_name, f"{score:.2f}", score),
          ("Nguồn độc lập", str(len(sources)), None),
-         ("Đoạn đã đánh giá", str(len(assessed)), None)],
-        footer=f'<div class="chips" style="margin-top:.8rem">{domains}</div>' if domains else "",
+         ("Đoạn đã đối chiếu", str(len(assessed)), None)],
+        footer=f'<div class="chips" style="margin-top:.8rem">{domains}</div>{hint_html}' if domains else hint_html,
     )
     st.caption(f"Xử lý trong {seconds:.1f} giây, chấm bằng {ENGINE_NAMES.get(engine, engine)}. Điểm khớp đo mức độ đoạn trích khớp phát biểu, "
                "không phải xác suất phát biểu đúng; hãy mở nguồn để đọc đối chiếu.")
 
-    section("Nhánh verifier", "Nguồn được dùng để kết luận")
+    section("Bằng chứng", "Nguồn được dùng để kết luận")
     if not response["citations"]:
-        html('<div class="empty">Không có đoạn nào đủ liên quan và được verifier xác nhận để làm nguồn cho phát biểu này. '
+        html('<div class="empty">Không có đoạn nào đủ khớp để làm nguồn cho phát biểu này. '
              'Có thể thông tin chưa được báo chí chính thống đăng, hoặc phát biểu đã bị diễn đạt sai lệch.</div>')
     for index, item in enumerate(response["citations"]):
         passage_card(item, f"cite-{index}", llm)
@@ -341,9 +365,9 @@ def show_source_result(claim: str, response: dict, seconds: float, engine: str =
         for index, item in enumerate(opposing[:2]):
             passage_card(item, f"oppose-{index}", llm)
 
-    section("Nhánh retrieval", "Quá trình tìm kiếm")
-    with st.expander(f"Nhánh retrieval: {response['retrieval']['retrieved_count']} ứng viên, "
-                     f"{len(assessed)} đoạn đã đánh giá", icon=":material/manage_search:"):
+    section("Chi tiết", "Quá trình tìm kiếm")
+    with st.expander(f"Tìm được {response['retrieval']['retrieved_count']} đoạn, "
+                     f"đã đối chiếu {len(assessed)} đoạn", icon=":material/manage_search:"):
         for index, item in enumerate(assessed):
             tone = STATUS_TONE.get(item["status"], "muted")
             head = chip(STATUS_TEXT.get(item["status"], item["status"]), tone, True)
@@ -354,9 +378,15 @@ def show_source_result(claim: str, response: dict, seconds: float, engine: str =
             link_button("Mở URL nguồn", item["url"], type="tertiary", key=f"url-{index}-{item['passage_id']}")
             if index < len(assessed) - 1:
                 st.divider()
-    with st.expander("Truy vấn đã dùng", icon=":material/search:"):
+    with st.expander("Câu đã dùng để tìm kiếm", icon=":material/search:"):
         for query in view["queries"]:
             st.code(query, language=None, wrap_lines=True)
+
+
+def clear_claim() -> None:
+    st.session_state["claim"] = ""
+    st.session_state.pop("result", None)
+    st.query_params.clear()
 
 
 def use_example() -> None:
@@ -385,9 +415,8 @@ with st.sidebar:
     st.caption("Kho ViFactCheck (1.041 bài báo) và, khi có `TAVILY_API_KEY`, web giới hạn trong "
                f"{SOURCE_COUNT} nguồn: cơ quan nhà nước, TTXVN, báo chí chính thống, tingia.gov.vn.")
     st.markdown("### Mô hình")
-    st.caption(f"Truy xuất và xếp hạng: kho cục bộ + web, rerank bằng PhoBERT {SOURCE_MODEL}. Bước chấm cuối chọn "
-               f"PhoBERT {SOURCE_MODEL} (mặc định), {LEGACY_MODEL} (model cũ, để so sánh) hoặc Gemma 4 (Gemini API, "
-               "cần `GEMINI_API_KEY`). Cả ba chấm trên CÙNG các đoạn tìm được và cùng luật quyết định.")
+    st.caption(f"Mặc định dùng PhoBERT {SOURCE_MODEL}, chạy trên máy này. Có thể đổi sang {LEGACY_MODEL} (model cũ) hoặc "
+               "Gemma 4 trong mục Tùy chọn; cách tìm nguồn và luật kết luận không đổi.")
 
 html("""
 <header class="masthead">
@@ -397,16 +426,10 @@ html("""
   bằng mô hình đã chọn, rồi cho biết có nguồn nói cùng nội dung hay không, kèm đoạn trích và đường dẫn để bạn tự kiểm tra.</p>
 </header>""")
 
-status_chips = (chip(f"Web: {SOURCE_COUNT} nguồn chính thống", "found", True) if web_enabled()
-                else chip("Chỉ kho cục bộ (chưa có TAVILY_API_KEY)", "muted", True))
 ENGINE_NAMES = {"phobert": f"PhoBERT {SOURCE_MODEL}", "rt_v2": f"{LEGACY_MODEL} (model cũ)",
                 "gemma": "Gemma 4 (Gemini API)"}
-engine = st.segmented_control("Mô hình chấm", list(ENGINE_NAMES), format_func=ENGINE_NAMES.get,
-                              default="phobert", required=True, key="engine")
-if engine == "gemma" and not gemma_available():
-    st.warning("Chưa có `GEMINI_API_KEY` trong `.env` nên chưa dùng được Gemma 4.", icon=":material/key_off:")
-html(f'<div class="chips">{status_chips}{chip("Retrieval: kho cục bộ + web, rerank PhoBERT " + SOURCE_MODEL)}'
-     f'{chip("Chấm: " + ENGINE_NAMES[engine])}</div>')
+if os.environ.get("VFC_PRELOAD") == "1":
+    preload_models()
 
 # Liên kết chia sẻ được: ?q=<phát biểu> tự điền và tự kiểm tra một lần mỗi phiên.
 auto_run = False
@@ -417,9 +440,23 @@ if st.query_params.get("q") and not st.session_state.get("_deeplink_done"):
 
 st.pills("Thử nhanh", list(EXAMPLES), key="example", on_change=use_example)
 claim = st.text_area("Phát biểu cần kiểm tra", key="claim", height=110, max_chars=2000,
-                     placeholder="Ví dụ: Từ ngày 1/7/2025, cả nước còn 34 tỉnh, thành phố.")
-submitted = st.button("Kiểm tra nguồn", type="primary",
-                      icon=":material/search:", width="stretch") or auto_run
+                     placeholder="Ví dụ: Từ ngày 1/7/2025, cả nước còn 34 tỉnh, thành phố.",
+                     help="Mỗi lần nên nhập một ý, ghi rõ tên, con số và ngày tháng.")
+check_column, clear_column = st.columns([4, 1])
+submitted = check_column.button("Kiểm tra nguồn", type="primary", icon=":material/search:", width="stretch") or auto_run
+clear_column.button("Xóa", icon=":material/close:", width="stretch", on_click=clear_claim)
+
+with st.expander("Tùy chọn", icon=":material/tune:"):
+    local_only = st.toggle("Chỉ tra kho trên máy", key="local_only", disabled=not web_enabled(),
+                           help="Không tìm trên web nên không tốn lượt Tavily, nhưng tin mới sẽ thường báo không tìm thấy nguồn.")
+    engine = st.segmented_control("Mô hình chấm", list(ENGINE_NAMES), format_func=ENGINE_NAMES.get,
+                                  default="phobert", required=True, key="engine",
+                                  help="Nên giữ mặc định. Gemma 4 chậm hơn và gửi phát biểu cùng các đoạn báo tới Google.")
+if engine == "gemma" and not gemma_available():
+    st.warning("Chưa có `GEMINI_API_KEY` trong `.env` nên chưa dùng được Gemma 4.", icon=":material/key_off:")
+searches_web = web_enabled() and not local_only
+html(f'<div class="chips">{chip(f"Tìm trên web: {SOURCE_COUNT} nguồn chính thống", "found", True) if searches_web else chip("Chỉ tra kho trên máy" + ("" if web_enabled() else " (chưa có TAVILY_API_KEY)"), "muted", True)}'
+     f'{chip("Chấm bằng " + ENGINE_NAMES[engine])}</div>')
 
 if submitted:
     text = (claim or "").strip()
@@ -429,8 +466,8 @@ if submitted:
         try:
             started = time.perf_counter()
             with st.spinner("Đang tìm và đối chiếu nguồn… lần đầu cần nạp mô hình, có thể mất 20–40 giây."):
-                response = run_source(text, engine)
-            st.session_state["result"] = {"engine": engine, "claim": text, "response": response,
+                response = run_source(text, engine, local_only)
+            st.session_state["result"] = {"engine": engine, "local_only": local_only, "claim": text, "response": response,
                                           "seconds": time.perf_counter() - started}
             st.query_params["q"] = text
             # URL ?q= do app tự ghi (để chia sẻ link) – đánh dấu đã xử lý, nếu không lần bấm sau
@@ -441,9 +478,8 @@ if submitted:
             st.error(f"Không kiểm tra được: {error}", icon=":material/error:")
 
 result = st.session_state.get("result")
-if result and result.get("engine") == engine:
+if result and (result.get("engine"), result.get("local_only")) == (engine, local_only):
     show_source_result(result["claim"], result["response"], result["seconds"], engine)
 
 html('<div class="footnote">Kết quả chỉ để tham khảo, không thay thế việc đọc nguồn gốc. "Không tìm thấy nguồn" nghĩa là '
-     'hệ thống không tìm được nguồn trong phạm vi tra cứu, không chứng minh phát biểu là sai. '
-     'Pipeline và kết quả được cache; sửa config hoặc model cần chọn Clear cache rồi chạy lại.</div>')
+     'hệ thống không tìm được nguồn trong phạm vi tra cứu, không chứng minh phát biểu là sai.</div>')

@@ -213,3 +213,33 @@ def test_gemma_engine_is_selectable_and_shows_labels_not_probabilities(monkeypat
     assert calls == ["gemma"] and response["verdict"]["label"] == "SOURCE_FOUND"
     page = " ".join(block.value for block in at.markdown)
     assert "Gemma 4 chấm: <b>Xác nhận</b>" in page and "Xác nhận <b>1.00</b>" not in page
+
+
+def test_result_card_suggests_next_step_and_clear_button_resets(monkeypatch):
+    at, _web = start_app(monkeypatch)
+    check(at, "Giá xăng RON 95 giảm 500 đồng mỗi lít")
+    assert "Nên làm gì tiếp?" in " ".join(block.value for block in at.markdown)
+    next(button for button in at.button if button.label == "Xóa").click()
+    at.run()
+    assert not at.exception and at.text_area(key="claim").value == "" and "result" not in at.session_state
+
+
+def test_local_only_option_builds_pipeline_without_web(monkeypatch):
+    import src.source_service as service
+
+    options = []
+
+    def build_source_pipeline(engine="phobert", phobert=None, legacy=None, use_web=None):
+        options.append(use_web)
+        return SourceAttributionPipeline(HybridSourceRetriever(CORPUS, window=1), LexicalSourceScorer(), None,
+                                         AttributionThresholds(relevance=0.4, lexical_support=0.6))
+
+    monkeypatch.setattr(service, "build_source_pipeline", build_source_pipeline)
+    monkeypatch.setattr(factory, "build_verifier", lambda *_a, **_k: None)
+    monkeypatch.setenv("TAVILY_API_KEY", "test-key")
+    at = AppTest.from_file(APP, default_timeout=60)
+    at.run()
+    at.toggle(key="local_only").set_value(True)
+    at.run()
+    response = check(at, "Giá xăng RON 95 giảm 500 đồng mỗi lít")
+    assert options == [False] and response["verdict"]["label"] == "SOURCE_FOUND"

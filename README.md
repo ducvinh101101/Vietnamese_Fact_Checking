@@ -107,6 +107,12 @@ python scripts/kiem_tra_gemini.py       # kết nối Gemma 4, cần GEMINI_API_
 
 ### Giao diện
 
+**Cách nhanh nhất trên Windows:** sau khi cài đặt, bấm đúp `chay_app.bat`. File này kiểm tra thư viện, model và Java, mở trình duyệt và nạp sẵn mô hình. Giữ cửa sổ đen mở trong lúc dùng; đóng cửa sổ để tắt. App chỉ truy cập được từ máy đang chạy.
+
+Trong app, mục **Tùy chọn → Chỉ tra kho trên máy** tắt tìm kiếm web để không tốn credit Tavily.
+
+Hoặc chạy bằng lệnh:
+
 | Lệnh | Giao diện | Địa chỉ |
 |---|---|---|
 | `python -m streamlit run app.py` | **Kiểm tra nguồn** (Streamlit, nên dùng) | http://localhost:8501 |
