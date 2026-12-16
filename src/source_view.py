@@ -1,4 +1,4 @@
-"""Phần diễn giải kết quả kiểm tra nguồn dùng chung cho hai giao diện (Streamlit app.py, Gradio app_gradio.py).
+"""Phần diễn giải kết quả kiểm tra nguồn dùng chung cho hai giao diện (Streamlit app.py, Gradio app_gradio_nguon.py).
 
 Chỉ đổi cách HIỂN THỊ (cờ "Cần kiểm tra thêm", cảnh báo web, ô điểm); nhãn SOURCE_* trong response giữ nguyên.
 """

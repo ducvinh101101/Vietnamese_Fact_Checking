@@ -1,7 +1,7 @@
 """Giao diện Gradio cho bài toán KIỂM TRA NGUỒN: phát biểu này có nguồn thật không?
 
-    py -3.13 app_gradio.py            # mở http://127.0.0.1:7860
-    py -3.13 app_gradio.py --share    # link công khai tạm thời để demo
+    py -3.13 app_gradio_nguon.py            # mở http://127.0.0.1:7860
+    py -3.13 app_gradio_nguon.py --share    # link công khai tạm thời để demo
 
 Dùng chung pipeline (src/source_service.py) và phần diễn giải kết quả (src/source_view.py) với app.py (Streamlit),
 nên cùng một phát biểu cho cùng nhãn ở hai giao diện. Hai mô hình chấm: PhoBERT (máy cục bộ) hoặc Gemma 4 (Gemini API).

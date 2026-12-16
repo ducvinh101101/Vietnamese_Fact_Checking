@@ -1,4 +1,4 @@
-"""Dựng pipeline kiểm tra nguồn cho giao diện (Streamlit app.py và Gradio app_gradio.py dùng chung).
+"""Dựng pipeline kiểm tra nguồn cho giao diện (Streamlit app.py và Gradio app_gradio_nguon.py dùng chung).
 
 Ba lựa chọn cho bước chấm cuối, CÙNG một nhánh truy xuất (kho cục bộ cửa sổ 3 câu + web Tavily/RSS → rerank bằng
 PhoBERT của chế độ kiểm tra nguồn) và cùng luật quyết định, nên khác biệt chỉ do mô hình chấm:
