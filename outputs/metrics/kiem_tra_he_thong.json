@@ -1,0 +1,166 @@
+{
+  "python": "3.13.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "files": [
+    {
+      "item": "RT-V2 (chế độ cũ): models/rt_v2_balanced/best_model",
+      "ok": true,
+      "detail": "540 MB"
+    },
+    {
+      "item": "Model kiểm tra nguồn: models/rt_v4_augmented/best_model",
+      "ok": true,
+      "detail": "540 MB"
+    },
+    {
+      "item": "VnCoreNLP jar",
+      "ok": true,
+      "detail": "27 MB"
+    },
+    {
+      "item": "Java",
+      "ok": true,
+      "detail": "D:\\user\\Desktop\\Github\\XLNNTN\\tools\\java17\\jdk-17.0.20.1+1\\bin\\java.dll"
+    }
+  ],
+  "modes": [
+    {
+      "mode": "PhoBERT RT-V4 (kho cục bộ)",
+      "cases": [
+        {
+          "case": "Nguyên văn trong kho",
+          "claim": "Tổng thống Brazil Lula hoãn chuyến thăm 6 ngày tới Trung Quốc do bệnh viêm phổi chưa khỏi hẳn.",
+          "expected": "SOURCE_FOUND",
+          "got": "SOURCE_FOUND",
+          "ok": true,
+          "citations": 1,
+          "seconds": 4.31,
+          "error": null
+        },
+        {
+          "case": "Đổi một con số",
+          "claim": "Tổng thống Brazil Lula hoãn chuyến thăm 10 ngày tới Trung Quốc do bệnh viêm phổi chưa khỏi hẳn.",
+          "expected": "SOURCE_CONFLICT",
+          "got": "SOURCE_CONFLICT",
+          "ok": true,
+          "citations": 3,
+          "seconds": 3.48,
+          "error": null
+        },
+        {
+          "case": "Thêm phủ định",
+          "claim": "Tổng thống Brazil Lula không hoãn chuyến thăm 6 ngày tới Trung Quốc do bệnh viêm phổi chưa khỏi hẳn.",
+          "expected": "SOURCE_CONFLICT",
+          "got": "SOURCE_CONFLICT",
+          "ok": true,
+          "citations": 3,
+          "seconds": 3.59,
+          "error": null
+        },
+        {
+          "case": "Tin bịa, kho không có",
+          "claim": "Bộ Y tế khuyến cáo uống nước chanh ấm mỗi sáng giúp chữa khỏi ung thư gan.",
+          "expected": "NO_SOURCE",
+          "got": "NO_SOURCE",
+          "ok": true,
+          "citations": 0,
+          "seconds": 2.28,
+          "error": null
+        }
+      ],
+      "load_seconds": 10.8
+    },
+    {
+      "mode": "RT-V2 cũ, cùng retrieval (kho cục bộ)",
+      "cases": [
+        {
+          "case": "Nguyên văn trong kho",
+          "claim": "Tổng thống Brazil Lula hoãn chuyến thăm 6 ngày tới Trung Quốc do bệnh viêm phổi chưa khỏi hẳn.",
+          "expected": "SOURCE_FOUND",
+          "got": "SOURCE_FOUND",
+          "ok": true,
+          "citations": 1,
+          "seconds": 4.05,
+          "error": null
+        },
+        {
+          "case": "Đổi một con số",
+          "claim": "Tổng thống Brazil Lula hoãn chuyến thăm 10 ngày tới Trung Quốc do bệnh viêm phổi chưa khỏi hẳn.",
+          "expected": "SOURCE_CONFLICT",
+          "got": "SOURCE_CONFLICT",
+          "ok": true,
+          "citations": 3,
+          "seconds": 3.71,
+          "error": null
+        },
+        {
+          "case": "Thêm phủ định",
+          "claim": "Tổng thống Brazil Lula không hoãn chuyến thăm 6 ngày tới Trung Quốc do bệnh viêm phổi chưa khỏi hẳn.",
+          "expected": "SOURCE_CONFLICT",
+          "got": "SOURCE_FOUND",
+          "ok": false,
+          "citations": 1,
+          "seconds": 4.32,
+          "error": null
+        },
+        {
+          "case": "Tin bịa, kho không có",
+          "claim": "Bộ Y tế khuyến cáo uống nước chanh ấm mỗi sáng giúp chữa khỏi ung thư gan.",
+          "expected": "NO_SOURCE",
+          "got": "NO_SOURCE",
+          "ok": true,
+          "citations": 0,
+          "seconds": 2.66,
+          "error": null
+        }
+      ],
+      "load_seconds": 4.0
+    },
+    {
+      "mode": "Gemma 4 (Gemini API) (kho cục bộ)",
+      "cases": [
+        {
+          "case": "Nguyên văn trong kho",
+          "claim": "Tổng thống Brazil Lula hoãn chuyến thăm 6 ngày tới Trung Quốc do bệnh viêm phổi chưa khỏi hẳn.",
+          "expected": "SOURCE_FOUND",
+          "got": null,
+          "ok": false,
+          "citations": 0,
+          "seconds": 63.18,
+          "error": "RuntimeError: Không kết nối được Gemini API (mạng hoặc quá thời gian)."
+        },
+        {
+          "case": "Đổi một con số",
+          "claim": "Tổng thống Brazil Lula hoãn chuyến thăm 10 ngày tới Trung Quốc do bệnh viêm phổi chưa khỏi hẳn.",
+          "expected": "SOURCE_CONFLICT",
+          "got": "SOURCE_CONFLICT",
+          "ok": true,
+          "citations": 3,
+          "seconds": 40.35,
+          "error": null
+        },
+        {
+          "case": "Thêm phủ định",
+          "claim": "Tổng thống Brazil Lula không hoãn chuyến thăm 6 ngày tới Trung Quốc do bệnh viêm phổi chưa khỏi hẳn.",
+          "expected": "SOURCE_CONFLICT",
+          "got": null,
+          "ok": false,
+          "citations": 0,
+          "seconds": 63.06,
+          "error": "RuntimeError: Không kết nối được Gemini API (mạng hoặc quá thời gian)."
+        },
+        {
+          "case": "Tin bịa, kho không có",
+          "claim": "Bộ Y tế khuyến cáo uống nước chanh ấm mỗi sáng giúp chữa khỏi ung thư gan.",
+          "expected": "NO_SOURCE",
+          "got": "NO_SOURCE",
+          "ok": true,
+          "citations": 0,
+          "seconds": 2.44,
+          "error": null
+        }
+      ],
+      "load_seconds": 3.7
+    }
+  ]
+}

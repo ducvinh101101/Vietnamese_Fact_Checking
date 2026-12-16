@@ -8,7 +8,7 @@
   (số liệu/ngày tháng khác, hoặc verifier đánh giá mâu thuẫn);
 * ``NO_SOURCE`` – không có đoạn nào vượt ngưỡng liên quan/xác nhận.
 
-Các model đã train được tái sử dụng: verifier PhoBERT RT-V2 (3 lớp
+Verifier PhoBERT do nhóm fine-tune (hiện là RT-V4, xem configs/source_attribution.yaml; 3 lớp
 SUPPORTED/REFUTED/NEI) chấm từng cặp claim–đoạn sau khi rerank; ánh xạ
 SUPPORTED→xác nhận, REFUTED→mâu thuẫn, NEI→không đủ. Reranker có thể là
 PhoBERT nhị phân do nhóm fine-tune hoặc cross-encoder đa ngữ.

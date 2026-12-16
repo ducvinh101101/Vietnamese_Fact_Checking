@@ -173,3 +173,43 @@ def test_partial_web_failure_warns_and_is_not_cached(monkeypatch):
     assert web.calls == 1 and any("chỉ tra được một phần" in item.value for item in at.warning)
     check(at, "Giá xăng RON 95 giảm 500 đồng mỗi lít")
     assert web.calls == 2
+
+
+def test_no_source_shows_relevance_not_match_score_and_only_used_queries(monkeypatch):
+    """NO_SOURCE: confidence = 1 − liên quan cao nhất, không được hiện thành "Điểm khớp" cao."""
+    at, _web = start_app(monkeypatch)
+    response = check(at, "Bộ Y tế khuyến cáo uống nước chanh ấm mỗi sáng giúp chữa khỏi ung thư gan.")
+    assert response["verdict"]["label"] == "NO_SOURCE"
+    page = " ".join(block.value for block in at.markdown)
+    assert "Liên quan cao nhất" in page and "Điểm khớp</div>" not in page
+    used = [block.value for block in at.code]
+    assert used and len(used) <= 2 and used == response["queries"][: len(used)]
+
+
+def test_gemma_engine_is_selectable_and_shows_labels_not_probabilities(monkeypatch):
+    import src.source_service as service
+
+    calls = []
+
+    def build_source_pipeline(engine="phobert", phobert=None, legacy=None):
+        calls.append(engine)
+        retriever = FusedRetriever([HybridSourceRetriever(CORPUS, window=1), WebRetriever(("ok",))])
+
+        class Fake:
+            def predict_probabilities_batch(self, claim, evidences):
+                return [[1.0, 0.0, 0.0] for _ in evidences]
+
+        return SourceAttributionPipeline(retriever, LexicalSourceScorer(), Fake(),
+                                         AttributionThresholds(relevance=0.4, support=0.8))
+
+    monkeypatch.setattr(service, "build_source_pipeline", build_source_pipeline)
+    monkeypatch.setattr(factory, "build_verifier", lambda *_a, **_k: None)
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    at = AppTest.from_file(APP, default_timeout=60)
+    at.run()
+    at.segmented_control(key="engine").set_value("gemma")
+    at.run()
+    response = check(at, "Giá xăng RON 95 giảm 500 đồng mỗi lít")
+    assert calls == ["gemma"] and response["verdict"]["label"] == "SOURCE_FOUND"
+    page = " ".join(block.value for block in at.markdown)
+    assert "Gemma 4 chấm: <b>Xác nhận</b>" in page and "Xác nhận <b>1.00</b>" not in page

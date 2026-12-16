@@ -1,12 +1,24 @@
 """Tin mới từ RSS: đọc ngày, chọn bài khớp, đọc trước kết quả tìm kiếm, vẫn chạy khi provider lỗi (không dùng mạng)."""
 
+from copy import deepcopy
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 import pytest
+import yaml
 
 from src.news_feeds import NewsFeeds, parse_feed, parse_feed_date
 from src.web_retriever import WebRetrievalError, WebRetriever
-from tests.test_web_retriever import config
+
+
+def config(tmp_path):
+    """Giống tests/test_web_retriever.config. Không import chéo "tests.…": trên máy có gói `tests` khác trong
+    site-packages (một số thư viện cài kèm), import đó trỏ nhầm gói và pytest lỗi khi thu thập."""
+    loaded = deepcopy(yaml.safe_load((Path(__file__).resolve().parents[1] / "configs/web_retrieval.yaml")
+                                     .read_text(encoding="utf-8")))
+    loaded["enabled"] = True
+    loaded["cache"]["directory"] = str(tmp_path / "cache")
+    return loaded
 
 NOW = datetime.now(timezone.utc)
 FEED = "https://vnexpress.net/rss/tin-moi-nhat.rss"

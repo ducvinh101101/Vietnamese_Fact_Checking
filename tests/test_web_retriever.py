@@ -43,7 +43,9 @@ def test_web_retriever_filters_allowlist_and_records_required_metadata(tmp_path)
     assert all(item.evidence.authority_score == 0.7 for item in results)
 
 
-def test_web_retriever_falls_back_without_key_or_enablement(tmp_path):
+def test_web_retriever_falls_back_without_key_or_enablement(tmp_path, monkeypatch):
+    # Máy có .env chứa TAVILY_API_KEY: xóa để test không gọi web thật.
+    monkeypatch.delenv(config(tmp_path)["provider"]["api_key_env"], raising=False)
     disabled = config(tmp_path)
     disabled["enabled"] = False
     retriever = WebRetriever(disabled, api_key="key")

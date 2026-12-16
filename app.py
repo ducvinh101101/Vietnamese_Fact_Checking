@@ -9,15 +9,13 @@ import streamlit as st
 import yaml
 
 from src.env_loader import load_dotenv
-from src.pipeline import FactCheckingPipeline
-from src.review_flag import opposing_passages, stale_conflict_date, stale_support
+from src.source_service import gemma_available
+from src.source_view import summarize
 from src.web_retriever import WEB_FAILURE_MESSAGES, WEB_RETRYABLE_STATUSES
 
 
 ROOT = Path(__file__).parent
 load_dotenv(ROOT / ".env")
-SOURCE_MODE = "Kiểm tra nguồn"
-LEGACY_MODE = "Kiểm chứng RT-V2 (cũ)"
 EXAMPLES = {
     "Tin thật 2025": "Từ ngày 1/7/2025, cả nước vận hành chính quyền địa phương hai cấp và còn 34 tỉnh, thành phố.",
     "Tin bịa": "Bộ Y tế khuyến cáo uống nước chanh ấm mỗi sáng giúp chữa khỏi ung thư gan.",
@@ -131,52 +129,27 @@ def load_yaml(name: str) -> dict:
 
 
 @st.cache_resource(show_spinner=False)
-def get_checker():
-    """Một instance PhoBERT RT-V2 cho chế độ cũ (VnCoreNLP dùng chung qua shared_vncorenlp)."""
-    from src.phobert_fact_checker import PhoBERTFactChecker
+def get_source_verifier():
+    """PhoBERT của chế độ kiểm tra nguồn (RT-V4) – dùng chung cho mọi lựa chọn mô hình, luôn làm reranker."""
+    from src.source_attribution_factory import build_verifier, load_config
 
-    verification = load_yaml("config.yaml")["verification"]
-    return PhoBERTFactChecker(
-        ROOT / verification["model_path"], ROOT / verification["vncorenlp_dir"], verification["max_length"],
-        verification.get("temperature", 1.0), verification.get("decisive_min_confidence", 0.0),
-        verification.get("retrieval_rank_bias", 0.0),
-        aggregation_model_path=str(ROOT / verification["aggregation_model_path"]) if verification.get("aggregation_model_path") else None,
-    )
+    return build_verifier(load_config())
 
 
 @st.cache_resource(show_spinner=False)
-def get_pipeline() -> FactCheckingPipeline:
-    config = load_yaml("config.yaml")
-    verification = config["verification"]
-    checker = get_checker() if verification["engine"] == "phobert" else None
-    return FactCheckingPipeline(
-        evidence_path=str(ROOT / config["paths"]["evidence_path"]),
-        top_k=config["retrieval"]["top_k"],
-        support_threshold=verification["support_threshold"],
-        refute_markers=verification["refute_markers"],
-        engine=verification["engine"],
-        checker=checker,
-    )
+def get_legacy_verifier():
+    """RT-V2 cũ, chấm trên CÙNG các đoạn mà nhánh retrieval kiểm tra nguồn tìm được."""
+    from src.source_service import build_legacy_verifier
+
+    return build_legacy_verifier()
 
 
 @st.cache_resource(show_spinner=False)
-def get_source_pipeline():
-    from src.source_attribution_factory import build_pipeline, build_verifier, load_config
+def get_source_pipeline(engine: str = "phobert"):
+    from src.source_service import build_source_pipeline
 
-    config = load_config()
-    verifier = None
-    if config["verifier"].get("enabled"):
-        legacy_model = load_yaml("config.yaml")["verification"]["model_path"]
-        # Cùng model với pipeline cũ thì dùng chung instance; khác (vd. RT-V3) thì nạp riêng.
-        same = Path(config["verifier"]["model_path"]) == Path(legacy_model)
-        verifier = get_checker() if same else build_verifier(config)
-    return build_pipeline(config, verifier=verifier, use_verifier=verifier is not None)
-
-
-@st.cache_data(show_spinner=False)
-def run_cached(claim: str) -> dict[str, object]:
-    """Cache a JSON-safe response; the model resource remains cached separately."""
-    return get_pipeline().run_json(claim)
+    return build_source_pipeline(engine, phobert=get_source_verifier(),
+                                 legacy=get_legacy_verifier() if engine == "rt_v2" else None)
 
 
 class WebUnavailable(Exception):
@@ -193,22 +166,22 @@ def web_status(response: dict[str, object]) -> str | None:
 
 
 @st.cache_data(show_spinner=False)
-def run_source_cached(claim: str) -> dict[str, object]:
-    response = get_source_pipeline().run_json(claim)
+def run_source_cached(claim: str, engine: str = "phobert") -> dict[str, object]:
+    response = get_source_pipeline(engine).run_json(claim)
     if web_status(response) in WEB_FAILURE_MESSAGES or response["retrieval"].get("web_warning"):
         raise WebUnavailable(response)  # kể cả khi chỉ một phần truy vấn lỗi: hiển thị nhưng không cache
     return response
 
 
-def run_source(claim: str) -> dict[str, object]:
+def run_source(claim: str, engine: str = "phobert") -> dict[str, object]:
     """Chạy kiểm tra nguồn; web lỗi tạm thời thì tự thử lại một lần, vẫn lỗi thì trả kết quả kèm trạng thái lỗi."""
     try:
-        return run_source_cached(claim)
+        return run_source_cached(claim, engine)
     except WebUnavailable as failure:
         response = failure.response
     if web_status(response) in WEB_RETRYABLE_STATUSES:
         try:
-            return run_source_cached(claim)
+            return run_source_cached(claim, engine)
         except WebUnavailable as failure:
             response = failure.response
     return response
@@ -221,6 +194,13 @@ def web_enabled() -> bool:
                     and os.environ.get("TAVILY_API_KEY"))
     except (OSError, KeyError):
         return False
+
+
+def web_query_count() -> int:
+    try:
+        return max(1, int(load_yaml("source_attribution.yaml")["web_retrieval"]["limits"]["requests_per_claim"]))
+    except (OSError, KeyError, TypeError, ValueError):
+        return 1
 
 
 def model_name(model_path: str) -> str:
@@ -302,15 +282,19 @@ def source_header(name: str, domain: str, right: str = "") -> str:
             f'<div class="src-rel">{right}</div></div>')
 
 
-def probabilities_line(probabilities: dict | None) -> str:
+def probabilities_line(probabilities: dict | None, llm: bool = False) -> str:
     if not probabilities:
         return ""
     names = {"SUPPORTED": "Xác nhận", "REFUTED": "Mâu thuẫn", "NOT_ENOUGH_INFO": "Chưa đủ"}
+    if llm:  # Gemma 4 trả nhãn, không trả xác suất → hiện nhãn, không hiện số 1.00/0.00 gây hiểu nhầm.
+        top = max(probabilities, key=lambda k: probabilities[k])
+        return f'<div class="probs" aria-label="Nhãn của Gemma 4"><span>Gemma 4 chấm: <b>{names.get(top, top)}</b></span></div>'
+
     parts = "".join(f"<span>{names.get(k, k)} <b>{v:.2f}</b></span>" for k, v in probabilities.items())
     return f'<div class="probs" aria-label="Xác suất của verifier">{parts}</div>'
 
 
-def passage_card(item: dict, key: str) -> None:
+def passage_card(item: dict, key: str, llm: bool = False) -> None:
     with st.container(border=True):
         relevance = chip(f"Liên quan {item['relevance']:.2f}", "accent")
         html(source_header(str(item["source"]), str(item.get("domain") or ""), relevance))
@@ -320,49 +304,30 @@ def passage_card(item: dict, key: str) -> None:
                   + [chip(f"Không nhắc tới: {d}", "muted", True) for d in item["missing_details"]])
         if facets:
             html(f'<div class="chips">{"".join(facets)}</div>')
-        html(probabilities_line(item.get("verifier_probabilities")))
+        html(probabilities_line(item.get("verifier_probabilities"), llm))
         html(f'<div class="meta">Xuất bản: {format_date(item.get("published_at"))} · '
              f'Truy xuất: {format_date(item.get("retrieved_at")) if item.get("retrieved_at") else "kho cục bộ"}</div>')
         link_button("Mở bài gốc", item["url"], key=f"{key}-{item['passage_id']}")
 
 
-def show_source_result(claim: str, response: dict, seconds: float) -> None:
-    verdict = response["verdict"]
-    status = web_status(response)
-    if status in WEB_FAILURE_MESSAGES:
-        retry = " Bấm “Kiểm tra nguồn” để thử lại." if status in WEB_RETRYABLE_STATUSES else ""
-        st.warning(f"**Lần này chưa tra được web – kết quả chỉ dựa trên kho dữ liệu cục bộ**, nên có thể báo "
-                   f"“Không tìm thấy nguồn” dù tin có thật. {WEB_FAILURE_MESSAGES[status]}{retry}",
-                   icon=":material/wifi_off:")
-    elif warning := response["retrieval"].get("web_warning"):
-        st.warning(f"**Lần này web chỉ tra được một phần**, kết quả có thể thiếu nguồn. "
-                   f"{WEB_FAILURE_MESSAGES.get(warning, '')}", icon=":material/wifi_off:")
-    sources = verdict["independent_sources"]
+def show_source_result(claim: str, response: dict, seconds: float, engine: str = "phobert") -> None:
+    llm = engine == "gemma"
+    view = summarize(claim, response, web_query_count())
+    for kind, text in view["notices"]:
+        (st.warning if kind == "warning" else st.info)(
+            text, icon=":material/wifi_off:" if kind == "warning" else ":material/schedule:")
+    sources, opposing = view["sources"], view["opposing"]
     assessed = response["retrieval"]["assessed"]
     domains = "".join(chip(domain, "accent") for domain in sources)
-    label, title, explanation = str(verdict["label"]), str(verdict["label_text"]), str(verdict["explanation"])
-    opposing = opposing_passages(response)
-    if opposing:
-        label, title = "NEEDS_REVIEW", "Cần kiểm tra thêm"
-        explanation = ("Chỉ một bài có vẻ khớp với phát biểu, trong khi có đoạn khác mâu thuẫn mạnh hơn. "
-                       "Hệ thống chưa đủ chắc để kết luận; hãy đọc cả hai phía bên dưới.")
-    old_support, newest = stale_support(claim, response)
-    if old_support:
-        label, title = "NEEDS_REVIEW", "Cần kiểm tra thêm"
-        when = f"bài mới nhất đăng ngày {newest:%d/%m/%Y}" if newest else "các bài đó không ghi ngày đăng"
-        explanation = (f"Có bài khớp nội dung, nhưng phát biểu nói về thời điểm hiện tại còn {when}. "
-                       "Đó có thể là một sự việc cũ; hãy kiểm tra ngày của bài gốc.")
-    if stale := stale_conflict_date(response):
-        st.info(f"**Có thể chưa thấy bài mới nhất.** Bài mâu thuẫn mới nhất tìm được đăng ngày {stale:%d/%m/%Y}. "
-                "Nếu sự việc xảy ra sau ngày đó, hãy tìm thêm trước khi kết luận.", icon=":material/schedule:")
+    score_name, score = view["score"]
     verdict_card(
-        label, title, explanation, claim,
-        [("Điểm khớp", f"{float(verdict['confidence']):.2f}", float(verdict["confidence"])),
+        view["label"], view["title"], view["explanation"], claim,
+        [(score_name, f"{score:.2f}", score),
          ("Nguồn độc lập", str(len(sources)), None),
          ("Đoạn đã đánh giá", str(len(assessed)), None)],
         footer=f'<div class="chips" style="margin-top:.8rem">{domains}</div>' if domains else "",
     )
-    st.caption(f"Xử lý trong {seconds:.1f} giây. Điểm khớp đo mức độ đoạn trích khớp phát biểu, "
+    st.caption(f"Xử lý trong {seconds:.1f} giây, chấm bằng {ENGINE_NAMES.get(engine, engine)}. Điểm khớp đo mức độ đoạn trích khớp phát biểu, "
                "không phải xác suất phát biểu đúng; hãy mở nguồn để đọc đối chiếu.")
 
     section("Nhánh verifier", "Nguồn được dùng để kết luận")
@@ -370,11 +335,11 @@ def show_source_result(claim: str, response: dict, seconds: float) -> None:
         html('<div class="empty">Không có đoạn nào đủ liên quan và được verifier xác nhận để làm nguồn cho phát biểu này. '
              'Có thể thông tin chưa được báo chí chính thống đăng, hoặc phát biểu đã bị diễn đạt sai lệch.</div>')
     for index, item in enumerate(response["citations"]):
-        passage_card(item, f"cite-{index}")
+        passage_card(item, f"cite-{index}", llm)
     if opposing:
         section("Phía ngược lại", "Đoạn mâu thuẫn với phát biểu")
         for index, item in enumerate(opposing[:2]):
-            passage_card(item, f"oppose-{index}")
+            passage_card(item, f"oppose-{index}", llm)
 
     section("Nhánh retrieval", "Quá trình tìm kiếm")
     with st.expander(f"Nhánh retrieval: {response['retrieval']['retrieved_count']} ứng viên, "
@@ -384,53 +349,14 @@ def show_source_result(claim: str, response: dict, seconds: float) -> None:
             head = chip(STATUS_TEXT.get(item["status"], item["status"]), tone, True)
             html(source_header(str(item["source"]), str(item.get("domain") or ""),
                                head + " " + chip(f"Liên quan {item['relevance']:.2f}")))
-            html(probabilities_line(item.get("verifier_probabilities")))
+            html(probabilities_line(item.get("verifier_probabilities"), llm))
             html(f'<div class="passage">{escape(str(item["content"]))}</div>')
             link_button("Mở URL nguồn", item["url"], type="tertiary", key=f"url-{index}-{item['passage_id']}")
             if index < len(assessed) - 1:
                 st.divider()
     with st.expander("Truy vấn đã dùng", icon=":material/search:"):
-        for query in response["queries"]:
+        for query in view["queries"]:
             st.code(query, language=None, wrap_lines=True)
-
-
-def show_legacy_result(claim: str, response: dict, seconds: float) -> None:
-    verdict = response["verdict"]
-    retrieval = response["retrieval"]
-    citations = response["citations"]
-    titles = {"SUPPORTED": "Được bằng chứng ủng hộ", "REFUTED": "Bị bằng chứng bác bỏ",
-              "NOT_ENOUGH_INFO": "Chưa đủ bằng chứng"}
-    label = str(verdict["label"])
-    verdict_card(label, titles.get(label, label), str(verdict["explanation"]), claim,
-                 [("Điểm mô hình", f"{float(verdict['confidence']):.2f}", float(verdict["confidence"])),
-                  ("Citation", str(len(citations)), None),
-                  ("Passage tìm thấy", str(retrieval["retrieved_count"]), None)])
-    st.caption(f"Xử lý trong {seconds:.1f} giây. Điểm mô hình không phải xác suất thông tin đúng trong thực tế.")
-
-    section("Nhánh verifier", "Citation dùng cho kết luận")
-    if not citations:
-        html('<div class="empty">Chưa có đoạn được dùng để xác nhận hoặc bác bỏ phát biểu.</div>')
-    cited_ids = {str(item["passage_id"]) for item in citations}
-    for index, item in enumerate(citations):
-        with st.container(border=True):
-            html(source_header(str(item["source"]), str(item.get("domain") or ""),
-                               chip(f"Retrieval {float(item['score']):.2f}", "accent")))
-            html(f'<div class="quote">{escape(str(item["content"]))}</div>')
-            html(f'<div class="meta">Truy xuất: {format_date(item.get("retrieved_at"))}</div>')
-            link_button("Mở nguồn", item["url"], key=f"lcite-{index}")
-
-    section("Nhánh retrieval", "Các passage đã tìm thấy")
-    with st.expander(f"Nhánh retrieval: {retrieval['retrieved_count']} passage đã tìm thấy", icon=":material/manage_search:"):
-        for index, item in enumerate(retrieval["evidence"]):
-            cited = item["passage_id"] in cited_ids
-            marker = chip("Được verifier trích dẫn" if cited else "Ứng viên, chưa trích dẫn", "found" if cited else "muted", True)
-            html(source_header(str(item["source"]), str(item.get("domain") or ""),
-                               marker + " " + chip(f"Score {float(item['score']):.2f}")))
-            html(f'<div class="passage">{escape(str(item["content"]))}</div>')
-            html(f'<div class="meta">{escape(str(item.get("source_type") or ""))} · xuất bản: {format_date(item.get("published_at"))}</div>')
-            link_button("Mở URL nguồn", item["url"], type="tertiary", key=f"lurl-{index}")
-            if index < len(retrieval["evidence"]) - 1:
-                st.divider()
 
 
 def use_example() -> None:
@@ -459,25 +385,28 @@ with st.sidebar:
     st.caption("Kho ViFactCheck (1.041 bài báo) và, khi có `TAVILY_API_KEY`, web giới hạn trong "
                f"{SOURCE_COUNT} nguồn: cơ quan nhà nước, TTXVN, báo chí chính thống, tingia.gov.vn.")
     st.markdown("### Mô hình")
-    st.caption(f"PhoBERT {SOURCE_MODEL} (xác nhận / mâu thuẫn / chưa đủ) và VnCoreNLP tách từ. "
-               f"Chế độ cũ dùng {LEGACY_MODEL} với nhãn SUPPORTED / REFUTED / NEI.")
+    st.caption(f"Truy xuất và xếp hạng: kho cục bộ + web, rerank bằng PhoBERT {SOURCE_MODEL}. Bước chấm cuối chọn "
+               f"PhoBERT {SOURCE_MODEL} (mặc định), {LEGACY_MODEL} (model cũ, để so sánh) hoặc Gemma 4 (Gemini API, "
+               "cần `GEMINI_API_KEY`). Cả ba chấm trên CÙNG các đoạn tìm được và cùng luật quyết định.")
 
 html("""
 <header class="masthead">
-  <div class="kicker">Kiểm chứng nguồn tin tiếng Việt</div>
+  <div class="kicker">Kiểm tra nguồn tin tiếng Việt</div>
   <h1>Phát biểu này có nguồn thật không?</h1>
   <p class="lede">Nhập một phát biểu. Hệ thống tìm trong báo chí chính thống và cơ quan nhà nước, đối chiếu từng đoạn
-  bằng mô hình PhoBERT, rồi cho biết có nguồn nói cùng nội dung hay không, kèm đoạn trích và đường dẫn để bạn tự kiểm tra.</p>
+  bằng mô hình đã chọn, rồi cho biết có nguồn nói cùng nội dung hay không, kèm đoạn trích và đường dẫn để bạn tự kiểm tra.</p>
 </header>""")
 
-mode = st.segmented_control("Chế độ", [SOURCE_MODE, LEGACY_MODE], default=SOURCE_MODE, required=True,
-                            label_visibility="collapsed", key="mode")
 status_chips = (chip(f"Web: {SOURCE_COUNT} nguồn chính thống", "found", True) if web_enabled()
                 else chip("Chỉ kho cục bộ (chưa có TAVILY_API_KEY)", "muted", True))
-if mode == SOURCE_MODE:
-    html(f'<div class="chips">{status_chips}{chip(f"Verifier: PhoBERT {SOURCE_MODEL}")}</div>')
-else:
-    html(f'<div class="chips">{chip("Kho cục bộ · BM25 top-3")}{chip(f"Verifier: PhoBERT {LEGACY_MODEL}")}</div>')
+ENGINE_NAMES = {"phobert": f"PhoBERT {SOURCE_MODEL}", "rt_v2": f"{LEGACY_MODEL} (model cũ)",
+                "gemma": "Gemma 4 (Gemini API)"}
+engine = st.segmented_control("Mô hình chấm", list(ENGINE_NAMES), format_func=ENGINE_NAMES.get,
+                              default="phobert", required=True, key="engine")
+if engine == "gemma" and not gemma_available():
+    st.warning("Chưa có `GEMINI_API_KEY` trong `.env` nên chưa dùng được Gemma 4.", icon=":material/key_off:")
+html(f'<div class="chips">{status_chips}{chip("Retrieval: kho cục bộ + web, rerank PhoBERT " + SOURCE_MODEL)}'
+     f'{chip("Chấm: " + ENGINE_NAMES[engine])}</div>')
 
 # Liên kết chia sẻ được: ?q=<phát biểu> tự điền và tự kiểm tra một lần mỗi phiên.
 auto_run = False
@@ -489,7 +418,7 @@ if st.query_params.get("q") and not st.session_state.get("_deeplink_done"):
 st.pills("Thử nhanh", list(EXAMPLES), key="example", on_change=use_example)
 claim = st.text_area("Phát biểu cần kiểm tra", key="claim", height=110, max_chars=2000,
                      placeholder="Ví dụ: Từ ngày 1/7/2025, cả nước còn 34 tỉnh, thành phố.")
-submitted = st.button("Kiểm tra nguồn" if mode == SOURCE_MODE else "Kiểm chứng", type="primary",
+submitted = st.button("Kiểm tra nguồn", type="primary",
                       icon=":material/search:", width="stretch") or auto_run
 
 if submitted:
@@ -500,8 +429,8 @@ if submitted:
         try:
             started = time.perf_counter()
             with st.spinner("Đang tìm và đối chiếu nguồn… lần đầu cần nạp mô hình, có thể mất 20–40 giây."):
-                response = run_source(text) if mode == SOURCE_MODE else run_cached(text)
-            st.session_state["result"] = {"mode": mode, "claim": text, "response": response,
+                response = run_source(text, engine)
+            st.session_state["result"] = {"engine": engine, "claim": text, "response": response,
                                           "seconds": time.perf_counter() - started}
             st.query_params["q"] = text
             # URL ?q= do app tự ghi (để chia sẻ link) – đánh dấu đã xử lý, nếu không lần bấm sau
@@ -512,11 +441,8 @@ if submitted:
             st.error(f"Không kiểm tra được: {error}", icon=":material/error:")
 
 result = st.session_state.get("result")
-if result and result["mode"] == mode:
-    if mode == SOURCE_MODE:
-        show_source_result(result["claim"], result["response"], result["seconds"])
-    else:
-        show_legacy_result(result["claim"], result["response"], result["seconds"])
+if result and result.get("engine") == engine:
+    show_source_result(result["claim"], result["response"], result["seconds"], engine)
 
 html('<div class="footnote">Kết quả chỉ để tham khảo, không thay thế việc đọc nguồn gốc. "Không tìm thấy nguồn" nghĩa là '
      'hệ thống không tìm được nguồn trong phạm vi tra cứu, không chứng minh phát biểu là sai. '

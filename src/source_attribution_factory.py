@@ -107,8 +107,13 @@ def build_verifier(config: dict[str, Any]):
 
 
 def build_pipeline(config: dict[str, Any] | None = None, *, use_web: bool | None = None,
-                   use_verifier: bool | None = None, corpus_items=None, verifier=None) -> SourceAttributionPipeline:
-    """``verifier``: truyền instance PhoBERT đã nạp để dùng chung với pipeline cũ."""
+                   use_verifier: bool | None = None, corpus_items=None, verifier=None,
+                   scorer_verifier=None) -> SourceAttributionPipeline:
+    """``verifier``: truyền instance PhoBERT đã nạp để dùng chung với pipeline cũ.
+
+    ``scorer_verifier``: verifier riêng cho reranker (mặc định dùng ``verifier``). Khi verifier cuối là LLM
+    (Gemma 4), reranker vẫn là PhoBERT để thứ tự đoạn và ngưỡng liên quan giữ nguyên như đã đo.
+    """
     load_dotenv()  # TAVILY_API_KEY trong .env
     config = config or load_config()
     local = build_local_retriever(config, corpus_items)
@@ -136,7 +141,7 @@ def build_pipeline(config: dict[str, Any] | None = None, *, use_web: bool | None
         if decision.get("web_thresholds") else None
     )
     return SourceAttributionPipeline(
-        retriever, build_scorer(config, verifier), verifier, base_thresholds,
+        retriever, build_scorer(config, scorer_verifier or verifier), verifier, base_thresholds,
         candidate_k=int(decision["candidate_k"]), assess_k=int(decision["assess_k"]),
         max_citations=int(decision["max_citations"]),
         require_claim_numbers=bool(decision.get("require_claim_numbers", False)),
