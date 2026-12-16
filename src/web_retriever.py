@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from concurrent.futures import Future, ThreadPoolExecutor
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 import gzip
 from io import BytesIO
 from hashlib import sha256
@@ -116,9 +116,31 @@ class _PageTextParser(HTMLParser):
         self._in_title = False
         self._skip_depth = 0
         self._parts: list[str] = []
+        # Tín hiệu ngày đăng: meta tags (name/property/itemprop -> content),
+        # thuộc tính datetime của <time>, và các blob JSON-LD (<script ld+json>).
+        self.meta: dict[str, str] = {}
+        self.time_values: list[str] = []
+        self.ldjson_blobs: list[str] = []
+        self._in_ldjson = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         tag = tag.lower()
+        if tag == "meta":
+            attr = {k.lower(): (v or "") for k, v in attrs}
+            key = attr.get("property") or attr.get("name") or attr.get("itemprop")
+            content = attr.get("content")
+            if key and content:
+                # Giữ tín hiệu đầu tiên cho mỗi khóa (thường là tag chuẩn ở <head>).
+                self.meta.setdefault(key.lower().strip(), content.strip())
+        if tag == "time":
+            attr = {k.lower(): (v or "") for k, v in attrs}
+            # Bỏ <time> trong header/nav/footer/aside: đó là đồng hồ 'hôm nay' của trang, không phải ngày bài.
+            if attr.get("datetime") and self._skip_depth == 0:
+                self.time_values.append(attr["datetime"].strip())
+        if tag == "script":
+            attr = {k.lower(): (v or "") for k, v in attrs}
+            if "ld+json" in attr.get("type", "").lower():
+                self._in_ldjson = True
         if tag in self._SKIP:
             self._skip_depth += 1
         if tag == "title":
@@ -130,6 +152,8 @@ class _PageTextParser(HTMLParser):
         tag = tag.lower()
         if tag == "title":
             self._in_title = False
+        if tag == "script":
+            self._in_ldjson = False
         if tag in self._SKIP and self._skip_depth:
             self._skip_depth -= 1
         if self._skip_depth == 0 and tag in self._BLOCKS:
@@ -138,6 +162,8 @@ class _PageTextParser(HTMLParser):
     def handle_data(self, data: str) -> None:
         if self._in_title:
             self.title += data
+        if self._in_ldjson:
+            self.ldjson_blobs.append(data)
         if self._skip_depth == 0:
             self._parts.append(data)
 
@@ -312,6 +338,135 @@ def extract_passages(html: str, minimum_chars: int, maximum_chars: int, max_pass
     return title, passages[:max_passages]
 
 
+# --- Trích xuất ngày đăng (published_at) cho bằng chứng web -------------------
+#
+# Bằng chứng web trước đây chỉ có ``retrieved_at`` (thời điểm ta tải trang), nên
+# không thể neo thời gian: một bài 2023 trông "mới" như bài hôm nay. Ở đây ta rút
+# NGÀY ĐĂNG thật từ trang, theo thứ tự tín hiệu đáng tin cậy giảm dần. Chỉ đọc,
+# không bịa: không có tín hiệu hợp lệ thì trả None (verifier/neo thời gian tự xử).
+
+# Thứ tự ưu tiên khóa meta: tín hiệu "published" chuẩn trước, "modified" sau cùng.
+_PUBLISHED_META_KEYS = (
+    "article:published_time",
+    "datepublished",
+    "og:published_time",
+    "pubdate",
+    "publishdate",
+    "publish-date",
+    "publication_date",
+    "parsely-pub-date",
+    "sailthru.date",
+    "dc.date.issued",
+    "dc.date",
+    "date",
+    "article:modified_time",
+    "og:updated_time",
+    "lastmod",
+)
+
+_DMY = re.compile(r"\b(\d{1,2})[/-](\d{1,2})[/-](\d{4})\b")
+_YMD = re.compile(r"\b(\d{4})[/-](\d{1,2})[/-](\d{1,2})\b")
+
+
+def _normalize_date(raw: str | None) -> str | None:
+    """Chuẩn hóa một chuỗi ngày về ISO (giữ nguyên độ chính xác sẵn có).
+
+    Chấp nhận ISO 8601 (có/không giờ, có 'Z'), dd/mm/yyyy và yyyy/mm/dd. Trả None
+    nếu không parse được hoặc năm vô lý (ngoài 2000..năm sau)."""
+    if not raw:
+        return None
+    text = raw.strip()
+    if not text:
+        return None
+    parsed: datetime | None = None
+    # 1) ISO 8601 trực tiếp (ưu tiên vì giữ cả timezone/giờ).
+    try:
+        parsed = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        parsed = None
+    # 2) yyyy-mm-dd / yyyy/mm/dd ở đầu chuỗi (một số trang gắn thêm chữ phía sau).
+    if parsed is None:
+        match = _YMD.search(text)
+        if match:
+            year, month, day = (int(g) for g in match.groups())
+            try:
+                parsed = datetime(year, month, day)
+            except ValueError:
+                parsed = None
+    # 3) dd/mm/yyyy (định dạng VN phổ biến).
+    if parsed is None:
+        match = _DMY.search(text)
+        if match:
+            day, month, year = (int(g) for g in match.groups())
+            try:
+                parsed = datetime(year, month, day)
+            except ValueError:
+                parsed = None
+    if parsed is None:
+        return None
+    upper = datetime.now(parsed.tzinfo).year + 1 if parsed.tzinfo else datetime.now().year + 1
+    if not (2000 <= parsed.year <= upper):
+        return None
+    return parsed.isoformat()
+
+
+def _ldjson_dates(blobs: list[str]) -> list[str]:
+    """Rút mọi giá trị datePublished/dateCreated từ các blob JSON-LD."""
+    dates: list[str] = []
+    for blob in blobs:
+        text = blob.strip()
+        if not text:
+            continue
+        try:
+            data = json.loads(text)
+        except (json.JSONDecodeError, ValueError):
+            # Vài trang chèn nhiều object nối nhau; bắt bằng regex làm phương án dự phòng.
+            for match in re.finditer(r'"date(?:Published|Created)"\s*:\s*"([^"]+)"', text):
+                dates.append(match.group(1))
+            continue
+
+        def walk(node: object) -> None:
+            if isinstance(node, dict):
+                for field in ("datePublished", "dateCreated"):
+                    value = node.get(field)
+                    if isinstance(value, str):
+                        dates.append(value)
+                for value in node.values():
+                    walk(value)
+            elif isinstance(node, list):
+                for value in node:
+                    walk(value)
+
+        walk(data)
+    return dates
+
+
+def extract_published_at(html: str) -> str | None:
+    """Trả ngày đăng (ISO) tốt nhất tìm được trên trang, hoặc None.
+
+    Thứ tự: meta tag chuẩn -> JSON-LD datePublished -> thẻ <time datetime=...>.
+    Luôn ưu tiên tín hiệu 'published' hơn 'modified'."""
+    parser = _PageTextParser()
+    parser.feed(html)
+    parser.close()
+
+    for key in _PUBLISHED_META_KEYS:
+        normalized = _normalize_date(parser.meta.get(key))
+        if normalized:
+            return normalized
+    for candidate in _ldjson_dates(parser.ldjson_blobs):
+        normalized = _normalize_date(candidate)
+        if normalized:
+            return normalized
+    for candidate in parser.time_values:
+        normalized = _normalize_date(candidate)
+        if normalized:
+            return normalized
+    return None
+
+
+class UsageLedger:
+    """Small local, process-safe counter. It never stores claims, keys or page text."""
 def key_fingerprint(api_key: str | None) -> str:
     """Định danh ngắn của API key cho sổ đếm (không đảo ngược được, không lộ key)."""
     return sha256((api_key or "").encode("utf-8")).hexdigest()[:12]
@@ -567,6 +722,33 @@ class WebRetriever:
         return f"{error} ({type(cause).__name__}: {cause})" if cause is not None else str(error)
 
     def search(self, claim: str, top_k: int = 3) -> list[RetrievedEvidence]:
+        """Search without a publication-date restriction."""
+        return self._search(claim, top_k)
+
+    def search_time_window(self, claim: str, top_k: int, start_date: date,
+                           end_date: date, *, language: str | None = None) -> list[RetrievedEvidence]:
+        """Search fresh news only, using Tavily's server-side date filter.
+
+        The page is still fetched and its own publication metadata is extracted;
+        the provider's date is used only to avoid spending candidates on pages
+        outside the requested window.
+        """
+        if start_date > end_date:
+            raise ValueError("start_date phải không muộn hơn end_date")
+        options: dict[str, object] = {
+            "topic": "news",
+            "start_date": start_date.isoformat(),
+            "end_date": end_date.isoformat(),
+            "include_published_date": True,
+            "filter_by_published_date": True,
+        }
+        if language:
+            options["language"] = language
+            options["filter_by_language"] = True
+        return self._search(claim, top_k, options)
+
+    def _search(self, claim: str, top_k: int,
+                provider_overrides: dict[str, object] | None = None) -> list[RetrievedEvidence]:
         if top_k < 1:
             raise ValueError("top_k phải lớn hơn 0")
         self.last_trace = trace = self._new_trace()
@@ -602,6 +784,8 @@ class WebRetriever:
             extra = overrides[query_index] if query_index < len(overrides) else None
             if isinstance(extra, dict):
                 payload.update({key: value for key, value in extra.items() if key in ALLOWED_QUERY_OVERRIDES})
+            if provider_overrides:
+                payload.update(provider_overrides)
             try:
                 def request_once():
                     self.ledger.reserve()  # mỗi lần gọi (kể cả thử lại) đều tính vào hạn mức
@@ -754,7 +938,9 @@ class WebRetriever:
             pages_used += 1
             source = self.allowed_sources[urlsplit(final_url).hostname or ""]
             fetched_at = datetime.now(timezone.utc).isoformat()
-            published_at = published_date(html)
+            # Kiểm tra nguồn (trafilatura) chỉ hiển thị ngày; nhánh RT-V2 dùng ngày để neo thời gian nên
+            # chỉ nhận metadata rõ ràng của trang, không nhận ngày trafilatura suy đoán.
+            published_at = published_date(html) if main_content else extract_published_at(html)
             document_id = f"web-{sha256(final_url.encode('utf-8')).hexdigest()[:16]}"
             from src.source_reranker import LexicalSourceScorer
 
