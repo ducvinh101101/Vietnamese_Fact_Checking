@@ -770,7 +770,10 @@ class WebRetriever:
         limit_status: str | None = None
         # Tham số Tavily riêng cho từng truy vấn (vd. truy vấn từ khóa chỉ lấy tin gần đây: time_range=month).
         overrides = list(self.provider.get("query_overrides") or [])  # type: ignore[union-attr]
+        from src.progress import report
+
         for query_index, query in enumerate(queries):
+            report(f"Tìm trên web: truy vấn {query_index + 1}/{len(queries)}")
             payload = {
                 "query": query[:400],
                 "search_depth": self.provider["search_depth"],
@@ -859,6 +862,9 @@ class WebRetriever:
         return int(self.extraction.get("max_pages", len(results) or 1)) + fresh  # type: ignore[union-attr]
 
     def read_pages(self, claim: str, results: list[object], top_k: int) -> list[RetrievedEvidence]:
+        from src.progress import report
+
+        report(f"Đọc {min(len(results), self._page_limit(results))} bài báo tìm được trên web")
         workers = int(self.extraction.get("fetch_workers", 1))  # type: ignore[union-attr]
         if workers <= 1:
             return self._read_pages(claim, results, top_k, {})

@@ -196,13 +196,16 @@ class FusedRetriever:
     """Gộp nhiều retriever (vd. kho cục bộ + web) bằng RRF, khử trùng theo nội dung."""
 
     def __init__(self, retrievers: Sequence[object], weights: Sequence[float] | None = None,
-                 candidates_per_retriever: int = 30, rrf_k: int = 60) -> None:
+                 candidates_per_retriever: int = 30, rrf_k: int = 60, reserve_per_retriever: int = 0) -> None:
         if not retrievers:
             raise ValueError("Cần ít nhất một retriever")
         self.retrievers = list(retrievers)
         self.weights = list(weights) if weights is not None else [1.0] * len(self.retrievers)
         self.candidates_per_retriever = candidates_per_retriever
         self.rrf_k = rrf_k
+        # Số chỗ tối thiểu giữ cho top đầu của MỖI nguồn. Không có nó, web (trọng số 1,5) trả ≥ 20 đoạn là đẩy hết
+        # kho cục bộ ra khỏi top_k: hạng 20 của web 1,5/80 > hạng 1 của kho 1/61.
+        self.reserve_per_retriever = max(0, int(reserve_per_retriever))
         self.last_errors: list[str] = []
 
     def article_passages(self, document_id: str) -> list[str]:
@@ -221,7 +224,11 @@ class FusedRetriever:
         rankings: list[list[str]] = []
         weights: list[float] = []
         self.last_errors = []
+        from src.progress import report
+
         for retriever, weight in zip(self.retrievers, self.weights):
+            web = type(retriever).__name__ == "WebRetriever" or getattr(retriever, "is_web_retriever", False)
+            report("Tìm trên web (báo chí chính thống, tin mới qua RSS)" if web else "Tìm trong kho bài báo trên máy")
             try:
                 results = retriever.search(claim, self.candidates_per_retriever)  # type: ignore[attr-defined]
             except Exception as error:  # một nguồn lỗi không được làm hỏng nguồn còn lại
@@ -238,5 +245,18 @@ class FusedRetriever:
                 weights.append(weight)
         if not rankings:
             return []
-        fused = reciprocal_rank_fusion(rankings, self.rrf_k, weights)[:top_k]
+        ranked = reciprocal_rank_fusion(rankings, self.rrf_k, weights)
+        fused = ranked[:top_k]
+        if self.reserve_per_retriever and len(rankings) > 1:
+            fused = self._with_reserved(ranked, rankings, top_k)
         return [RetrievedEvidence(by_key[key], score) for key, score in fused]
+
+    def _with_reserved(self, ranked: list[tuple[str, float]], rankings: list[list[str]],
+                       top_k: int) -> list[tuple[str, float]]:
+        """top_k theo RRF, nhưng thay các đoạn cuối bằng top ``reserve_per_retriever`` của nguồn bị thiếu."""
+        reserve = min(self.reserve_per_retriever, top_k // len(rankings))
+        required = {key for ranking in rankings for key in ranking[:reserve]}
+        chosen = [item for item in ranked if item[0] in required]
+        chosen += [item for item in ranked if item[0] not in required][: max(0, top_k - len(chosen))]
+        chosen.sort(key=lambda item: -item[1])
+        return chosen[:top_k]

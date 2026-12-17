@@ -40,8 +40,9 @@ Không dùng kiến thức ngoài, không đoán. Đánh giá TỪNG đoạn m�
 - "khong_du": đoạn không nói về sự việc này, hoặc chỉ liên quan chủ đề mà không đủ để xác nhận hay bác bỏ.
 
 Trả đúng một object JSON, không thêm chữ nào khác:
-{"ket_qua": [{"id": <số thứ tự đoạn>, "nhan": "xac_nhan" | "mau_thuan" | "khong_du", "ly_do": "<ngắn gọn>"}]}
-Phải có đủ mỗi đoạn một phần tử."""
+{"ket_qua": [{"id": <số thứ tự đoạn>, "nhan": "xac_nhan" | "mau_thuan" | "khong_du", "ly_do": "<tối đa 15 từ>"}]}
+Phải có đủ mỗi đoạn một phần tử. Suy nghĩ ngắn gọn; chú ý ai làm gì với ai (đội nào thắng đội nào, con số thuộc về
+đối tượng nào)."""
 
 
 class TransientApiError(RuntimeError):
@@ -64,10 +65,16 @@ def parse_labels(raw: dict, count: int) -> tuple[list[list[float]], list[str]]:
         parts = candidate["content"]["parts"]
     except (KeyError, IndexError, TypeError):
         raise ValueError("Phản hồi của LLM không có nội dung (bị chặn hoặc lỗi)") from None
-    if candidate.get("finishReason") not in (None, "STOP"):
-        raise ValueError(f"LLM dừng bất thường ({candidate.get('finishReason')})")
+    finish = candidate.get("finishReason")
+    if finish not in (None, "STOP", "MAX_TOKENS"):
+        raise ValueError(f"LLM dừng bất thường ({finish})")
     text = "".join(part.get("text", "") for part in parts if not part.get("thought"))
-    rows = _extract_json(text).get("ket_qua")
+    try:
+        rows = _extract_json(text).get("ket_qua")
+    except (ValueError, json.JSONDecodeError):
+        if finish == "MAX_TOKENS":  # Gemma 4 nghĩ quá dài, hết token trước khi viết xong JSON
+            raise ValueError("Gemma 4 hết giới hạn token trước khi trả lời xong; thử lại hoặc tăng GEMINI_MAX_TOKENS") from None
+        raise
     if not isinstance(rows, list):
         raise ValueError("JSON của LLM thiếu trường ket_qua")
     vectors = [list(LABEL_TO_VECTOR["khong_du"]) for _ in range(count)]
@@ -117,7 +124,9 @@ class GemmaSourceVerifier:
             "systemInstruction": {"parts": [{"text": PROMPT}]},
             "contents": [{"role": "user", "parts": [{"text": f"Phát biểu: {claim}\n\n{passages}"}]}],
             # Gemma qua Gemini API không nhận JSON mode → prompt tự yêu cầu JSON.
-            "generationConfig": {"temperature": 0, "candidateCount": 1, "maxOutputTokens": 4096},
+            # Gemma 4 suy nghĩ trước khi trả lời và phần suy nghĩ cũng tính token: 4.096 từng bị hết giữa chừng (MAX_TOKENS).
+            "generationConfig": {"temperature": 0, "candidateCount": 1,
+                                 "maxOutputTokens": int(os.environ.get("GEMINI_MAX_TOKENS") or 16384)},
         }
         return Request(ENDPOINT.format(model=model or self.model), data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
                        headers={"Content-Type": "application/json", "x-goog-api-key": self.api_key}, method="POST")
@@ -156,11 +165,17 @@ class GemmaSourceVerifier:
 
     def _call(self, claim: str, evidences: list[str]) -> dict:
         """Thử model chính tối đa 3 lần khi Google báo quá tải/giới hạn, rồi tới model dự phòng."""
+        from src.progress import report
+
         last: TransientApiError | None = None
-        for model in self.models:
-            for delay in RETRY_DELAYS:
+        for model_index, model in enumerate(self.models):
+            if model_index:
+                report(f"{self.models[model_index - 1]} đang quá tải, chuyển sang {model}")
+            for attempt, delay in enumerate(RETRY_DELAYS):
                 if delay:
+                    report(f"Google đang quá tải, thử lại lần {attempt + 1} sau {delay:.0f} giây")
                     self.sleep(delay)
+                report(f"Gemma 4 ({model}) đang đọc {len(evidences)} đoạn, thường mất 20–60 giây")
                 try:
                     raw = self.transport(self.make_request(claim, evidences, model), self.timeout)
                 except TransientApiError as error:

@@ -27,6 +27,10 @@ local:
 web:
   enabled: true              # cần TAVILY_API_KEY; thiếu key → tự động chỉ dùng kho cục bộ
   weight: 1.5                # web là nguồn chính cho claim ngoài kho
+  # Giữ tối thiểu N chỗ (trong candidate_k) cho top đầu của MỖI nguồn. 0 = như cũ: khi web trả ≥ 20 đoạn, RRF
+  # (web ×1,5) đẩy hết kho cục bộ ra ngoài, nên claim có nguyên văn trong kho vẫn ra NO_SOURCE khi bật web (thử
+  # 17/12/2026: claim Lula). Số đo 300 claim trong báo cáo được chạy với 0, cần chạy lại nếu dùng giá trị này.
+  reserve_per_source: 5
 
 reranker:
   # "verifier" = dùng verifier đã train (RT-V3, mục verifier bên dưới): P(SUPPORTED)+P(REFUTED),

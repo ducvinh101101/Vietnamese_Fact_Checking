@@ -54,6 +54,8 @@ DATE_DMY = re.compile(r"(?<!\d)(\d{1,2})[/\-.](\d{1,2})(?:[/\-.](\d{2,4}))?(?!\d
 # bằng "." hoặc "-", và chỉ loại khi có dấu hiệu rõ: báo hay ghi "21-11", "(21.11)" nên mặc định vẫn là ngày.
 _TIME_BEFORE = re.compile(r"(?<!\w)(?:ngày|sáng|trưa|chiều|tối|đêm|khuya|hôm)\s+$", re.IGNORECASE)
 _SCORE_BEFORE = re.compile(r"(?<!\w)(?:t[ỉỷ] số|thắng|thua|h[òo][aà]|dẫn(?: trước)?|chung cuộc)\s+$", re.IGNORECASE)
+# "thắng Việt Nam 3-2", "hòa Thái Lan 2-2": giữa từ chỉ kết quả và tỉ số là tên đội (các âm tiết viết hoa).
+_SCORE_TEAM_BEFORE = re.compile(r"(?<!\w)(?:thắng|thua|h[òo][aà]|đánh bại|vượt qua)\s+(?:[A-ZĐÀ-Ỹ][\w.]*\s+){1,5}$")
 _UNIT_AFTER = re.compile(
     r"\s*(?:lần|nghìn|ngàn|vạn|triệu|tỷ|tỉ|phần trăm|điểm(?!\s+lại)|độ|tuổi|kg|km|ha|cm|mm|m[²³23]?|tấn|tạ|lít|USD|"
     r"giờ|phút|giây|ngày|tuần|tháng|năm(?!\s*(?:\d|nay|ngoái|sau|trước|tới)))(?!\w)", re.IGNORECASE)
@@ -65,7 +67,7 @@ def _number_context(match: re.Match) -> bool:
     before, after = match.string[:match.start()], match.string[match.end():]
     if _TIME_BEFORE.search(before):
         return False
-    return bool(_SCORE_BEFORE.search(before) or _UNIT_AFTER.match(after))
+    return bool(_SCORE_BEFORE.search(before) or _SCORE_TEAM_BEFORE.search(before) or _UNIT_AFTER.match(after))
 
 
 def _valid_dmy(match: re.Match) -> bool:

@@ -104,3 +104,12 @@ def test_non_transient_http_error_is_not_retried():
     with pytest.raises(RuntimeError, match="403"):
         verifier.predict_probabilities_batch("c", ["a"])
     assert calls == [1]
+
+
+def test_max_tokens_with_complete_json_is_accepted_and_without_json_is_explained():
+    ok = GemmaSourceVerifier(api_key="k", transport=lambda *_: reply('{"ket_qua": [{"id": 1, "nhan": "xac_nhan"}]}',
+                                                                     finish="MAX_TOKENS"))
+    assert ok.predict_probabilities_batch("c", ["a"]) == [[1.0, 0.0, 0.0]]
+    cut = GemmaSourceVerifier(api_key="k", transport=lambda *_: reply('{"ket_qua": [{"id": 1, "nh', finish="MAX_TOKENS"))
+    with pytest.raises(RuntimeError, match="token"):
+        cut.predict_probabilities_batch("c", ["a"])

@@ -52,3 +52,18 @@ def test_stale_support_only_for_relative_time_claims():
     assert stale_support("Ông A hiện nay là chủ tịch", response("SOURCE_FOUND", dict(WEAK, published_at="2026-12-01")), today) == (False, None)
     assert stale_support("Từ 1/7/2025 còn 34 tỉnh", response("SOURCE_FOUND", old), today) == (False, None)
     assert stale_support("Giá xăng giảm hôm nay", response("SOURCE_CONFLICT", old), today) == (False, None)
+
+
+def test_stale_conflict_notice_only_for_claims_about_now():
+    from src.source_view import summarize
+
+    old = dict(STRONG, published_at="2025-03-07")
+    data = response("SOURCE_CONFLICT", old)
+    data.setdefault("queries", [])
+    data["verdict"].setdefault("label_text", "x")
+    data["verdict"].setdefault("explanation", "x")
+    data["verdict"].setdefault("independent_sources", [])
+    data["verdict"].setdefault("confidence", 0.5)
+    today = date(2026, 12, 17)
+    assert not summarize("Bộ Y tế khuyến cáo uống nước chanh chữa ung thư.", data, today=today)["notices"]
+    assert summarize("Hôm nay Bộ Y tế khuyến cáo uống nước chanh.", data, today=today)["notices"]

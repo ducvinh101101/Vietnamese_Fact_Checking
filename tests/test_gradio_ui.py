@@ -13,7 +13,7 @@ from src.system_builder import SystemOptions, build_system  # noqa: E402
 @pytest.fixture
 def rule_based(monkeypatch):
     system = build_system(SystemOptions(mode="local", engine="rule_based"))
-    monkeypatch.setattr(app_gradio, "get_system", lambda mode, as_of: system)
+    monkeypatch.setattr(app_gradio, "get_system", lambda mode, engine, as_of: system)
     return system
 
 
@@ -23,16 +23,19 @@ def test_ui_builds_with_all_modes_and_examples():
     assert set(app_gradio.MODES.values()) == {"local", "hybrid"}
 
 
+PHOBERT = next(label for label, engine in app_gradio.MODELS.items() if engine == "phobert")
+
+
 def test_check_renders_verdict_citations_and_details(rule_based):
     claim = "Tổng thống Brazil Lula hoãn chuyến thăm 10 ngày tới Trung Quốc do bệnh viêm phổi chưa khỏi hẳn."
-    verdict, citations, retrieved, summary, details = app_gradio.check(claim, "Kho local (đã đánh giá)", False, "")
+    verdict, citations, retrieved, summary, details = app_gradio.check(claim, "Kho local (đã đánh giá)", PHOBERT, False, "")
     assert "verdict" in verdict and "BÁC BỎ" in verdict
     assert "Được trích dẫn" in citations and "vnexpress.net" in citations
     assert "Tìm thấy" in summary and details["settings"]["minimal_pair"] is True
 
 
 def test_blank_claim_returns_empty_outputs(rule_based):
-    assert app_gradio.check("   ", "Kho local (đã đánh giá)", False, "") == ("", "", "", "", {})
+    assert app_gradio.check("   ", "Kho local (đã đánh giá)", PHOBERT, False, "") == ("", "", "", "", {})
 
 
 def test_evidence_html_is_escaped():

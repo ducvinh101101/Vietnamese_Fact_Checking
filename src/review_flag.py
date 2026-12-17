@@ -57,6 +57,11 @@ def stale_support(claim: str, response: dict, today: date | None = None) -> tupl
     return True, newest
 
 
+def mentions_recent(claim: str) -> bool:
+    """Phát biểu có mốc thời gian tương đối ("hôm nay", "hiện nay", "tuần này"…)."""
+    return bool(_DAY_WORDS.search(claim) or _RECENT_WORDS.search(claim))
+
+
 def stale_conflict_date(response: dict, today: date | None = None, max_age_days: int = 2) -> date | None:
     """Nhãn SOURCE_CONFLICT mà bài mâu thuẫn mới nhất đã cũ hơn ``max_age_days`` ngày → ngày của bài đó.
 

@@ -153,8 +153,11 @@ def test_strong_support_keeps_original_verdict(monkeypatch):
 
 
 def test_conflict_from_old_articles_warns_about_missing_news(monkeypatch):
+    """Chỉ nhắc "có thể chưa thấy bài mới nhất" khi phát biểu nói về hiện tại."""
     at, _text = show_response(monkeypatch, fixed_response("SOURCE_CONFLICT", [
         fixed_passage("cu", "conflicts", 0.8, 0.0, 0.98)]))
+    assert not any("02/01/2026" in info.value for info in at.info)
+    check(at, "Hôm nay Bộ Giáo dục quyết định bỏ môn Toán khỏi kỳ thi")
     assert any("02/01/2026" in info.value for info in at.info)
 
 
@@ -243,3 +246,27 @@ def test_local_only_option_builds_pipeline_without_web(monkeypatch):
     at.run()
     response = check(at, "Giá xăng RON 95 giảm 500 đồng mỗi lít")
     assert options == [False] and response["verdict"]["label"] == "SOURCE_FOUND"
+
+
+def test_progress_steps_are_shown_and_cached_rerun_says_so(monkeypatch):
+    at, _web = start_app(monkeypatch)
+    check(at, "Giá xăng RON 95 giảm 500 đồng mỗi lít")
+    labels = [block.label for block in at.get("expander")] + [str(block.proto) for block in at.get("status")]
+    page = " ".join(labels)
+    assert "Đã xong sau" in page
+    check(at, "Giá xăng RON 95 giảm 500 đồng mỗi lít")
+    page = " ".join([block.label for block in at.get("expander")] + [str(block.proto) for block in at.get("status")])
+    assert "Đã kiểm tra câu này trước đó" in page
+
+
+def test_pipeline_reports_each_step():
+    from src.hybrid_retriever import FusedRetriever, HybridSourceRetriever
+    from src.progress import reporting
+
+    steps = []
+    pipeline = SourceAttributionPipeline(FusedRetriever([HybridSourceRetriever(CORPUS, window=1), WebRetriever(("ok",))]),
+                                         LexicalSourceScorer(), None, AttributionThresholds(relevance=0.4))
+    with reporting(steps.append):
+        pipeline.run("Giá xăng RON 95 giảm 500 đồng mỗi lít")
+    assert steps[0] == "Tìm bài báo liên quan" and "Tìm trong kho bài báo trên máy" in steps
+    assert any(step.startswith("Chấm độ liên quan") for step in steps) and steps[-1].startswith("So số liệu")

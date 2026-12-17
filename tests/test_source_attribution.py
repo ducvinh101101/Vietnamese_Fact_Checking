@@ -336,3 +336,31 @@ def test_web_warning_reaches_output():
     source = SourceAttributionPipeline(fused, LexicalSourceScorer(), None, AttributionThresholds(relevance=0.4))
     retrieval = source.run_json("Giá xăng RON 95 giảm 500 đồng mỗi lít")["retrieval"]
     assert retrieval["web_status"] == "ok" and retrieval["web_warning"] == "rate_limited"
+
+
+def test_fused_retriever_keeps_local_candidates_when_web_floods_top_k():
+    """Web ×1,5 trả ≥ 20 đoạn từng đẩy hết kho cục bộ ra khỏi top 20 (claim nguyên văn trong kho → NO_SOURCE)."""
+    from src.schemas import Evidence as E, RetrievedEvidence as R
+
+    class Source:
+        def __init__(self, prefix):
+            self.prefix = prefix
+
+        def search(self, claim, top_k=3):
+            return [R(E(document_id=f"{self.prefix}{i}", passage_id=f"{self.prefix}{i}", source="s",
+                        content=f"{self.prefix} đoạn {i}"), 1.0) for i in range(top_k)]
+
+    def local_count(reserve):
+        fused = FusedRetriever([Source("local"), Source("web")], [1.0, 1.5], candidates_per_retriever=20,
+                               reserve_per_retriever=reserve)
+        return sum(item.evidence.passage_id.startswith("local") for item in fused.search("x", 20))
+
+    assert local_count(0) == 0
+    assert local_count(5) == 5
+
+
+def test_football_score_is_not_a_date():
+    from src.vi_text import extract_dates
+
+    assert extract_dates("Thái Lan thắng Việt Nam 3-2 ở chung kết") == set()
+    assert extract_dates("Tối 5-1, Việt Nam thắng Thái Lan 3-2") == {"05/01"}

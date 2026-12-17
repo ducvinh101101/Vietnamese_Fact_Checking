@@ -375,7 +375,8 @@ def main() -> None:
         replay = ReplayWeb(load_snapshot(args.replay))
         print(f"Phát lại web từ {args.replay} ({len(replay.snapshot)} claim đã ghi).")
         pipeline.retriever = FusedRetriever([pipeline.retriever, replay], [1.0, float(config["web"].get("weight", 1.0))],
-                                            candidates_per_retriever=pipeline.candidate_k)
+                                            candidates_per_retriever=pipeline.candidate_k,
+                                            reserve_per_retriever=int(config["web"].get("reserve_per_source", 0)))
     elif live_web:
         fused = pipeline.retriever
         index = next(i for i, r in enumerate(fused.retrievers) if is_web_retriever(r))

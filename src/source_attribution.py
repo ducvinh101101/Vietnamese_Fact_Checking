@@ -303,9 +303,13 @@ class SourceAttributionPipeline:
             raise ValueError("Phát biểu không được để trống")
         from src.query_generation import generate_queries
 
+        from src.progress import report
+
         queries = [query.text for query in generate_queries(text)]
+        report("Tìm bài báo liên quan")
         candidates = self.retriever.search(text, self.candidate_k)  # type: ignore[attr-defined]
         candidates = [item for item in candidates if isfinite(item.score) and item.evidence.content.strip()]
+        report(f"Chấm độ liên quan của {len(candidates)} đoạn tìm được")
         reranked = rerank(self.scorer, text, candidates, self.assess_k)
         reranked = self._with_article_digests(text, candidates, reranked)
         # Chỉ chạy verifier trên các đoạn đạt ngưỡng liên quan của nguồn tương ứng (local hoặc web).
@@ -315,11 +319,13 @@ class SourceAttributionPipeline:
         ]
         probabilities: list[list[float] | None] = [None] * len(reranked)
         if self.verifier is not None and relevant_indices:
+            report(f"Đối chiếu {len(relevant_indices)} đoạn sát nhất với phát biểu")
             scored = self.verifier.predict_probabilities_batch(
                 text, [reranked[i].evidence.content for i in relevant_indices]
             )
             for index, value in zip(relevant_indices, scored):
                 probabilities[index] = [float(v) for v in value]
+        report("So số liệu, ngày tháng, tên riêng và đưa ra kết luận")
         assessed = self.assign_statuses([
             PassageAssessment(item, item.score, probabilities[index], facets, "",
                               self._article_matched(item.evidence, facets))
@@ -409,7 +415,7 @@ class SourceAttributionPipeline:
             conflicts.sort(key=lambda a: -strength(a, 1))
             citations = conflicts[: self.max_citations]
             confidence = citations[0].relevance
-            detail = ", ".join(citations[0].facets.conflicting) or "nội dung bị verifier đánh giá mâu thuẫn"
+            detail = ", ".join(citations[0].facets.conflicting) or "nguồn nói khác hoặc ngược lại với phát biểu"
             explanation = f"Có nguồn nói về cùng sự việc nhưng lệch chi tiết ({detail})."
             label = "SOURCE_CONFLICT"
         else:

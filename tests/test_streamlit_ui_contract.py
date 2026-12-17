@@ -4,7 +4,8 @@ from pathlib import Path
 def test_streamlit_ui_exposes_cached_branches_and_source_links():
     app = (Path(__file__).resolve().parents[1] / "app.py").read_text(encoding="utf-8")
     assert "@st.cache_resource" in app
-    assert "@st.cache_data" in app
+    assert "def result_store" in app  # kết quả đã kiểm tra được lưu lại (thay cho st.cache_data, xem app.py)
+    assert "st.status" in app  # hiện từng bước đang xử lý
     assert "Nguồn được dùng để kết luận" in app
     assert "Quá trình tìm kiếm" in app
     assert "st.link_button" in app

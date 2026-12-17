@@ -174,38 +174,77 @@ def preload_models() -> None:
     threading.Thread(target=load, daemon=True).start()
 
 
-class WebUnavailable(Exception):
-    """Ném ra BÊN TRONG hàm cache khi web lỗi: st.cache_data không lưu ngoại lệ, nên kết quả
-    "chỉ kho cục bộ" do lỗi mạng tạm thời không bị ghi nhớ và lần sau sẽ tra web lại."""
-
-    def __init__(self, response: dict[str, object]) -> None:
-        super().__init__(str(response["retrieval"]["web_status"]))  # type: ignore[index]
-        self.response = response
-
-
 def web_status(response: dict[str, object]) -> str | None:
     return response.get("retrieval", {}).get("web_status")  # type: ignore[union-attr]
 
 
-@st.cache_data(show_spinner=False)
-def run_source_cached(claim: str, engine: str = "phobert", local_only: bool = False) -> dict[str, object]:
-    response = get_source_pipeline(engine, local_only).run_json(claim)
-    if web_status(response) in WEB_FAILURE_MESSAGES or response["retrieval"].get("web_warning"):
-        raise WebUnavailable(response)  # kể cả khi chỉ một phần truy vấn lỗi: hiển thị nhưng không cache
+@st.cache_resource(show_spinner=False)
+def result_store() -> dict:
+    """Kết quả đã kiểm tra, dùng chung mọi phiên. Không dùng st.cache_data vì lượt chạy còn báo tiến trình ra
+    giao diện (st.status), mà hàm cache_data không được ghi vào khung tạo bên ngoài nó."""
+    return {}
+
+
+def run_source_once(claim: str, engine: str, local_only: bool) -> dict[str, object]:
+    store, key = result_store(), (claim, engine, local_only)
+    if key in store:
+        return store[key]
+    from src.progress import report
+
+    report("Chuẩn bị mô hình (lần đầu cần 20–40 giây)")
+    pipeline = get_source_pipeline(engine, local_only)
+    response = pipeline.run_json(claim)
+    # Web lỗi (kể cả chỉ một phần truy vấn): hiển thị nhưng không lưu, lần sau tra web lại.
+    if not (web_status(response) in WEB_FAILURE_MESSAGES or response["retrieval"].get("web_warning")):
+        if len(store) >= 500:
+            store.pop(next(iter(store)))
+        store[key] = response
     return response
 
 
 def run_source(claim: str, engine: str = "phobert", local_only: bool = False) -> dict[str, object]:
     """Chạy kiểm tra nguồn; web lỗi tạm thời thì tự thử lại một lần, vẫn lỗi thì trả kết quả kèm trạng thái lỗi."""
-    try:
-        return run_source_cached(claim, engine, local_only)
-    except WebUnavailable as failure:
-        response = failure.response
+    response = run_source_once(claim, engine, local_only)
     if web_status(response) in WEB_RETRYABLE_STATUSES:
+        from src.progress import report
+
+        report("Web chưa phản hồi, thử lại một lần")
+        response = run_source_once(claim, engine, local_only)
+    return response
+
+
+def run_with_progress(claim: str, engine: str, local_only: bool) -> dict[str, object]:
+    """Chạy kiểm tra và hiện từng bước đang làm (tìm bài, đọc trang, đối chiếu…) kèm thời gian mỗi bước."""
+    from src.progress import reporting
+
+    started = time.perf_counter()
+    steps: list[tuple[str, float]] = []
+    with st.status("Đang bắt đầu…", expanded=True) as box:
+        def close_step(now: float) -> None:
+            label, began = steps[-1]
+            if now - began >= 0.3:  # bước tức thì (mô hình đã nạp sẵn…) không cần ghi
+                box.write(f":material/check_circle: {label} · {now - began:.1f} giây")
+
+        def on_step(label: str) -> None:
+            now = time.perf_counter()
+            if steps and steps[-1][0] == label:
+                return
+            if steps:
+                close_step(now)
+            steps.append((label, now))
+            box.update(label=f"{label}…")
+
         try:
-            return run_source_cached(claim, engine, local_only)
-        except WebUnavailable as failure:
-            response = failure.response
+            with reporting(on_step):
+                response = run_source(claim, engine, local_only)
+        except Exception:
+            box.update(label="Không kiểm tra được", state="error", expanded=False)
+            raise
+        if steps:
+            close_step(time.perf_counter())
+            box.update(label=f"Đã xong sau {time.perf_counter() - started:.1f} giây", state="complete", expanded=False)
+        else:
+            box.update(label="Đã kiểm tra câu này trước đó, hiện lại kết quả", state="complete", expanded=False)
     return response
 
 
@@ -465,8 +504,7 @@ if submitted:
     else:
         try:
             started = time.perf_counter()
-            with st.spinner("Đang tìm và đối chiếu nguồn… lần đầu cần nạp mô hình, có thể mất 20–40 giây."):
-                response = run_source(text, engine, local_only)
+            response = run_with_progress(text, engine, local_only)
             st.session_state["result"] = {"engine": engine, "local_only": local_only, "claim": text, "response": response,
                                           "seconds": time.perf_counter() - started}
             st.query_params["q"] = text

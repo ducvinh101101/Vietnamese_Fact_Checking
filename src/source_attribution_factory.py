@@ -129,7 +129,8 @@ def build_pipeline(config: dict[str, Any] | None = None, *, use_web: bool | None
         if web.api_key:
             retrievers.append(web)
             weights.append(float(web_cfg.get("weight", 1.0)))
-    retriever = FusedRetriever(retrievers, weights, candidates_per_retriever=int(config["decision"]["candidate_k"])) \
+    retriever = FusedRetriever(retrievers, weights, candidates_per_retriever=int(config["decision"]["candidate_k"]),
+                               reserve_per_retriever=int(web_cfg.get("reserve_per_source", 0))) \
         if len(retrievers) > 1 else local
     if verifier is None and (use_verifier is None or use_verifier):
         if use_verifier or config["verifier"].get("enabled"):

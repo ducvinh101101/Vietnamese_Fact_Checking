@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from datetime import date
 
-from src.review_flag import opposing_passages, stale_conflict_date, stale_support
+from src.review_flag import mentions_recent, opposing_passages, stale_conflict_date, stale_support
 from src.web_retriever import WEB_FAILURE_MESSAGES, WEB_RETRYABLE_STATUSES
 
 STATUS_TEXT = {"supports": "Xác nhận", "conflicts": "Lệch / mâu thuẫn", "related": "Liên quan, chưa đủ",
@@ -40,7 +40,9 @@ def summarize(claim: str, response: dict, web_queries: int = 2, today: date | No
         when = f"bài mới nhất đăng ngày {newest:%d/%m/%Y}" if newest else "các bài đó không ghi ngày đăng"
         explanation = (f"Có bài khớp nội dung, nhưng phát biểu nói về thời điểm hiện tại còn {when}. "
                        "Đó có thể là một sự việc cũ; hãy kiểm tra ngày của bài gốc.")
-    if stale := stale_conflict_date(response, today):
+    # Chỉ nhắc "có thể chưa thấy bài mới nhất" khi phát biểu nói về hiện tại; với sự việc đã có ngày rõ ràng
+    # (vd. "năm 2025"), bài cũ mâu thuẫn là bằng chứng bình thường, không phải dấu hiệu thiếu tin mới.
+    if mentions_recent(claim) and (stale := stale_conflict_date(response, today)):
         notices.append(("info", f"**Có thể chưa thấy bài mới nhất.** Bài mâu thuẫn mới nhất tìm được đăng ngày "
                                 f"{stale:%d/%m/%Y}. Nếu sự việc xảy ra sau ngày đó, hãy tìm thêm trước khi kết luận."))
     if verdict["label"] == "NO_SOURCE":

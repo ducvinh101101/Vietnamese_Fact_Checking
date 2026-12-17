@@ -115,7 +115,8 @@ def main() -> None:
             edit(config)
         pipeline = make_pipeline(config, verifier_of(model) if use_model else None)
         pipeline.retriever = FusedRetriever([local, ReplayWeb(snapshot)], [1.0, float(config["web"]["weight"])],
-                                            candidates_per_retriever=pipeline.candidate_k)
+                                            candidates_per_retriever=pipeline.candidate_k,
+                                            reserve_per_retriever=int(config["web"].get("reserve_per_source", 0)))
         sa.check_facets = ORIGINAL_CHECK if rule else check_without_number_rule
         try:
             rows = []
